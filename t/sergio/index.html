@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio — G&amp;G Elcano</title>
+<meta name="description" content="Tarjeta de visita de Sergio, CEO de G&G Elcano. Estudio digital en Bizkaia: webs profesionales, apps a medida y reservas con IA.">
+<meta name="theme-color" content="#223f83">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta property="og:title" content="Sergio — G&amp;G Elcano">
+<meta property="og:description" content="Tecnología con rumbo para tu negocio. Guarda el contacto de Sergio, CEO de G&G Elcano (Bizkaia).">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://ggelcano-web.pages.dev/t/sergio/">
+<meta property="og:image" content="https://ggelcano-web.pages.dev/assets/logo-original.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,420;1,9..144,560&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   G&G ELCANO — Tarjeta de visita online · misma carta náutica
+   que la web corporativa (index.html raíz)
+   ============================================================ */
+:root{
+  --azul:#223f83;
+  --noche:#101c3c;
+  --abismo:#070d20;
+  --paper:#f4efe2;
+  --cream:#faf7ee;
+  --ink:#1b2238;
+  --mute:#4c536b;
+  --gold:#b08d57;
+  --gold-deep:#73592f;
+  --gold-light:#c9b07e;
+  --line-gold:rgba(176,141,87,.35);
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'Inter', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--sans);color:var(--ink);
+  background:var(--abismo);
+  background-image:radial-gradient(rgba(201,176,126,.09) 1px,transparent 1.4px);
+  background-size:27px 27px;
+  display:grid;place-items:center;min-height:100svh;
+  padding:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--azul);color:var(--cream)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* --- líneas de rumbo del fondo --- */
+.sea{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sea .dash{animation:navegar 80s linear infinite}
+@keyframes navegar{to{stroke-dashoffset:-960}}
+
+/* ============ LA TARJETA ============ */
+.card{
+  position:relative;z-index:1;width:min(420px,100%);
+  background:var(--paper);border:1px solid var(--line-gold);
+  box-shadow:0 36px 90px rgba(0,0,0,.6),0 4px 18px rgba(0,0,0,.4);
+  padding:24px 26px 16px;
+}
+.card::before{
+  content:'';position:absolute;inset:7px;border:1px solid rgba(34,63,131,.15);
+  pointer-events:none;
+}
+/* rosa de los vientos: el detalle, girando despacio */
+.rosa{
+  position:absolute;top:84px;right:22px;width:86px;height:86px;
+  opacity:.5;pointer-events:none;
+}
+.rosa.spin{animation:rosaspin 90s linear infinite}
+@keyframes rosaspin{to{transform:rotate(360deg)}}
+
+/* cabecera tipo carta de navegación */
+.c-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.c-logo{
+  width:46px;height:46px;flex:0 0 auto;display:block;
+  border:1px solid var(--line-gold);
+}
+.c-meta{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;
+  color:var(--gold-deep);text-transform:uppercase;
+  display:flex;flex-direction:column;gap:5px;padding-top:5px;
+}
+.c-meta i{font-style:normal;color:var(--mute)}
+
+/* identidad */
+.c-id{position:relative;padding-right:72px}
+.cargo{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold-deep);
+  display:flex;align-items:center;gap:12px;margin-bottom:10px;
+}
+.cargo::before{content:'';width:34px;height:1px;background:var(--gold);flex:0 0 auto}
+h1{
+  font-family:var(--serif);font-weight:560;letter-spacing:-.01em;
+  font-size:clamp(38px,11vw,46px);line-height:1.04;color:var(--ink);
+}
+.org{font-size:13.5px;color:var(--mute);margin-top:7px}
+.org b{color:var(--azul);font-weight:600}
+.eslogan{
+  font-family:var(--serif);font-style:italic;font-weight:420;
+  font-size:16.5px;line-height:1.45;color:var(--azul);
+  border-left:2px solid var(--gold);padding-left:13px;margin-top:16px;
+}
+
+/* acciones */
+.c-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;border-radius:2px;border:1.5px solid transparent;
+  font:600 15px var(--sans);padding:14px 18px;min-height:50px;width:100%;
+  cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .15s var(--ease);
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:0 0 auto}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:var(--noche)}
+.btn-ghost{border-color:var(--azul);color:var(--azul);background:transparent}
+.btn-ghost:hover{background:rgba(34,63,131,.07)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn{font-size:13.5px;padding:12px 10px;min-height:48px}
+
+/* bloque QR */
+.c-qr{
+  display:flex;align-items:center;gap:16px;
+  border-top:1px solid var(--line-gold);margin-top:20px;padding-top:16px;
+}
+#qrBox{flex:0 0 auto;width:104px;height:104px;border:1px solid var(--line-gold);background:var(--cream)}
+#qrBox svg{display:block;width:100%;height:100%}
+.c-qr-txt p{font-size:13.5px;color:var(--ink);font-weight:500;line-height:1.4}
+.c-qr-txt small{
+  display:block;margin-top:7px;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);
+}
+
+/* pie de la tarjeta */
+.c-foot{
+  margin-top:16px;padding-top:11px;border-top:1px solid var(--line-gold);
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold-deep);
+  display:flex;justify-content:space-between;gap:10px;
+}
+
+@media (min-width:720px){
+  body{padding:40px}
+  .card{padding:30px 32px 18px}
+}
+@media (max-height:740px){
+  .c-top{margin-bottom:14px}
+  .eslogan{margin-top:12px}
+  .c-actions{margin-top:16px}
+  .c-qr{margin-top:14px;padding-top:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rosa.spin,.sea .dash{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- líneas de rumbo en el abismo -->
+<svg class="sea" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="dash" d="M-40 660 C 280 540, 520 740, 840 590 S 1280 500, 1500 410"
+    fill="none" stroke="rgba(176,141,87,.30)" stroke-width="1.4" stroke-dasharray="3 9"/>
+  <path class="dash" d="M-40 200 C 340 290, 640 140, 960 250 S 1340 190, 1500 250"
+    fill="none" stroke="rgba(58,90,168,.40)" stroke-width="1.2" stroke-dasharray="3 9"/>
+  <g fill="rgba(201,176,126,.40)">
+    <circle cx="280" cy="563" r="2.6"/><circle cx="840" cy="590" r="2.6"/>
+    <circle cx="340" cy="277" r="2.6"/><circle cx="960" cy="250" r="2.6"/>
+  </g>
+</svg>
+
+<main class="card">
+  <!-- rosa de los vientos (misma que la web) -->
+  <svg class="rosa spin" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="96" stroke="#b08d57" stroke-width="1.5" opacity=".5"/>
+    <circle cx="100" cy="100" r="78" stroke="#b08d57" stroke-width="1" opacity=".35" stroke-dasharray="2 5"/>
+    <circle cx="100" cy="100" r="30" stroke="#223f83" stroke-width="1.2" opacity=".5"/>
+    <g fill="#223f83">
+      <path d="M100 8 L107 93 L100 100 L93 93 Z" opacity=".9"/>
+      <path d="M100 192 L107 107 L100 100 L93 107 Z" opacity=".45"/>
+      <path d="M8 100 L93 93 L100 100 L93 107 Z" opacity=".45"/>
+      <path d="M192 100 L107 93 L100 100 L107 107 Z" opacity=".45"/>
+    </g>
+    <g fill="#b08d57" opacity=".6">
+      <path d="M165 35 L104 96 L100 100 L104 104 Z"/>
+      <path d="M35 35 L96 96 L100 100 L96 104 Z"/>
+      <path d="M35 165 L96 104 L100 100 L104 104 Z"/>
+      <path d="M165 165 L104 104 L100 100 L104 96 Z"/>
+    </g>
+    <circle cx="100" cy="100" r="4.5" fill="#223f83"/>
+  </svg>
+
+  <header class="c-top">
+    <img class="c-logo" src="../../assets/logo.svg" alt="G&amp;G Elcano" width="46" height="46">
+    <p class="c-meta">
+      <span>Tarjeta · Nº 01</span>
+      <span>43°15′N · 2°55′O <i>— Bizkaia</i></span>
+    </p>
+  </header>
+
+  <section class="c-id" aria-label="Identidad">
+    <p class="cargo">CEO</p>
+    <h1 id="nombre">Sergio</h1>
+    <p class="org"><b>G&amp;G Elcano</b> · Estudio digital, Bizkaia</p>
+    <p class="eslogan">«Tecnología con rumbo para tu negocio.»</p>
+  </section>
+
+  <section class="c-actions" aria-label="Contacto">
+    <button id="saveBtn" class="btn btn-azul" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
+      <span id="saveTxt">Guardar contacto</span>
+    </button>
+    <div class="row2">
+      <a id="mailBtn" class="btn btn-ghost" href="mailto:accounting@ggelcano.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>
+        Enviar email</a>
+      <a class="btn btn-ghost" href="https://ggelcano-web.pages.dev" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        Visitar la web</a>
+    </div>
+  </section>
+
+  <section class="c-qr" aria-label="Código QR de esta tarjeta">
+    <div id="qrBox"></div>
+    <div class="c-qr-txt">
+      <p>Escanéame para guardar el contacto.</p>
+      <small>QR · esta tarjeta</small>
+    </div>
+  </section>
+
+  <footer class="c-foot">
+    <span>G&amp;G Elcano</span>
+    <span>1519 → 2026</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+/* ============================================================
+   CONFIG — las 4 constantes de cada comercial (ver t/PLANTILLA.md)
+   ============================================================ */
+const NOMBRE = 'Sergio';
+const CARGO  = 'CEO';
+const PHONE  = '';        /* ej. '+34 600 000 000' — VACÍO = sin TEL en la vCard. No inventar. */
+const SLUG   = 'sergio';   /* carpeta /t/<slug>/ */
+
+const EMAIL    = 'accounting@ggelcano.com';
+const WEB_URL  = 'https://ggelcano-web.pages.dev';
+const CARD_URL = WEB_URL + '/t/' + SLUG + '/';
+
+/* ---------- email con asunto prellenado ---------- */
+document.getElementById('mailBtn').href =
+  'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Contacto con ' + NOMBRE + ' — G&G Elcano');
+
+/* ---------- vCard 3.0 generada en el navegador ---------- */
+function vcard(){
+  const L = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:;' + NOMBRE + ';;;',
+    'FN:' + NOMBRE,
+    'ORG:G&G Elcano',
+    'TITLE:' + CARGO,
+    'EMAIL;TYPE=INTERNET,WORK:' + EMAIL
+  ];
+  if (PHONE) L.push('TEL;TYPE=CELL,VOICE:' + PHONE);
+  L.push('URL:' + CARD_URL, 'END:VCARD');
+  return L.join('\r\n') + '\r\n';
+}
+document.getElementById('saveBtn').addEventListener('click', () => {
+  const blob = new Blob([vcard()], {type:'text/vcard;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = NOMBRE.toLowerCase() + '-ggelcano.vcf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const t = document.getElementById('saveTxt');
+  t.textContent = 'Contacto guardado ✓';
+  setTimeout(() => { t.textContent = 'Guardar contacto'; }, 2600);
+});
+
+/* ============================================================
+   Codificador QR — modelo 2, ECC M, modo byte. Vanilla, 0 dep.
+   Algoritmo clásico estilo qrcode-generator (K. Arase, MIT).
+   ============================================================ */
+function qrMatrix(text){
+  const EXP=new Array(256),LOG=new Array(256);
+  for(let i=0,x=1;i<256;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d}
+  const gm=(a,b)=>(a&&b)?EXP[(LOG[a]+LOG[b])%255]:0;
+  const BL=[[[1,16]],[[1,28]],[[1,44]],[[2,32]],[[2,43]],[[4,27]],[[4,31]],
+    [[2,38],[2,39]],[[3,36],[2,37]],[[4,43],[1,44]]];
+  const EC=[10,16,26,18,24,16,18,22,22,26];
+  const AL=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  const bytes=[];for(const ch of unescape(encodeURIComponent(text)))bytes.push(ch.charCodeAt(0));
+  let ver=-1,dcw=0;
+  for(let v=0;v<10;v++){
+    dcw=BL[v].reduce((s,g)=>s+g[0]*g[1],0);
+    if(4+((v+1<10)?8:16)+bytes.length*8<=dcw*8){ver=v;break}
+  }
+  if(ver<0)throw new Error('texto demasiado largo');
+  const size=17+(ver+1)*4,bits=[];
+  const push=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>i)&1)};
+  push(4,4);push(bytes.length,(ver+1<10)?8:16);
+  for(const b of bytes)push(b,8);
+  for(let i=0;i<4&&bits.length<dcw*8;i++)bits.push(0);
+  while(bits.length%8)bits.push(0);
+  const data=[];
+  for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+  for(let p=0;data.length<dcw;p^=1)data.push(p?0x11:0xec);
+  const el=EC[ver];let gen=[1];
+  for(let i=0;i<el;i++){
+    const nx=new Array(gen.length+1).fill(0);
+    for(let j=0;j<gen.length;j++){nx[j]^=gm(gen[j],EXP[i]);nx[j+1]^=gen[j]}
+    gen=nx;
+  }
+  gen.reverse();
+  const dB=[],eB=[];let off=0;
+  for(const [n,dc] of BL[ver])for(let b=0;b<n;b++){
+    const d=data.slice(off,off+dc);off+=dc;
+    const rem=d.concat(new Array(el).fill(0));
+    for(let i=0;i<dc;i++){const f=rem[i];if(!f)continue;
+      for(let j=1;j<=el;j++)rem[i+j]^=gm(gen[j],f)}
+    dB.push(d);eB.push(rem.slice(dc));
+  }
+  const all=[],mD=Math.max(...dB.map(b=>b.length));
+  for(let i=0;i<mD;i++)for(const b of dB)if(i<b.length)all.push(b[i]);
+  for(let i=0;i<el;i++)for(const b of eB)all.push(b[i]);
+  const M=Array.from({length:size},()=>new Array(size).fill(null));
+  function finder(row,col){
+    for(let r=-1;r<=7;r++){if(row+r<0||row+r>=size)continue;
+      for(let c=-1;c<=7;c++){if(col+c<0||col+c>=size)continue;
+        M[row+r][col+c]=(r>=0&&r<=6&&(c===0||c===6))||(c>=0&&c<=6&&(r===0||r===6))||(r>=2&&r<=4&&c>=2&&c<=4)}}
+  }
+  finder(0,0);finder(size-7,0);finder(0,size-7);
+  for(const r of AL[ver])for(const c of AL[ver]){
+    if(M[r][c]!==null)continue;
+    for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)
+      M[r+a][c+b]=Math.max(Math.abs(a),Math.abs(b))!==1;
+  }
+  for(let i=8;i<size-8;i++){
+    if(M[i][6]===null)M[i][6]=i%2===0;
+    if(M[6][i]===null)M[6][i]=i%2===0;
+  }
+  const FP=[];
+  for(let i=0;i<15;i++){
+    let r1,c2;
+    r1=i<6?i:(i<8?i+1:size-15+i);
+    c2=i<8?size-i-1:(i<9?15-i:14-i);
+    FP.push([r1,8,8,c2]);M[r1][8]=false;M[8][c2]=false;
+  }
+  M[size-8][8]=true;
+  if(ver+1>=7){
+    let d=(ver+1)<<12;
+    while(d>=(1<<12)){
+      let hb=0;for(let i=17;i>=0;i--)if(d>>i&1){hb=i;break}
+      d^=0x1f25<<(hb-12);
+    }
+    const vb=((ver+1)<<12)|d;
+    for(let i=0;i<18;i++){
+      const bit=(vb>>i&1)===1;
+      M[Math.floor(i/3)][i%3+size-11]=bit;
+      M[i%3+size-11][Math.floor(i/3)]=bit;
+    }
+  }
+  const MK=[(r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,
+    (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>(r*c)%2+(r*c)%3===0,
+    (r,c)=>((r*c)%2+(r*c)%3)%2===0,(r,c)=>((r+c)%2+(r*c)%3)%2===0];
+  function place(mask){
+    const G=M.map(r=>r.slice());
+    let inc=-1,row=size-1,bi=7,by=0;
+    for(let col=size-1;col>0;col-=2){
+      if(col===6)col--;
+      for(;;){
+        for(let c=0;c<2;c++){
+          if(G[row][col-c]===null){
+            let dk=by<all.length?((all[by]>>bi)&1)===1:false;
+            if(MK[mask](row,col-c))dk=!dk;
+            G[row][col-c]=dk;
+            if(--bi===-1){by++;bi=7}
+          }
+        }
+        row+=inc;
+        if(row<0||row>=size){row-=inc;inc=-inc;break}
+      }
+    }
+    let dd=mask<<10;
+    while(dd>=(1<<10)){
+      let hb=0;for(let i=14;i>=0;i--)if(dd>>i&1){hb=i;break}
+      dd^=0x537<<(hb-10);
+    }
+    const fb=((mask<<10)|dd)^0x5412;
+    for(let i=0;i<15;i++){
+      const bit=(fb>>i&1)===1,[r1,c1,r2,c2]=FP[i];
+      G[r1][c1]=bit;G[r2][c2]=bit;
+    }
+    G[size-8][8]=true;
+    return G;
+  }
+  function penalty(G){
+    let s=0;
+    for(let d=0;d<2;d++)for(let i=0;i<size;i++){
+      let run=1,prev=null;
+      for(let j=0;j<size;j++){
+        const v=d?G[j][i]:G[i][j];
+        if(v===prev)run++;else{if(run>=5)s+=3+run-5;run=1;prev=v}
+      }
+      if(run>=5)s+=3+run-5;
+    }
+    for(let r=0;r<size-1;r++)for(let c=0;c<size-1;c++){
+      const v=G[r][c];
+      if(G[r][c+1]===v&&G[r+1][c]===v&&G[r+1][c+1]===v)s+=3;
+    }
+    const P1=[true,false,true,true,true,false,true,false,false,false,false],P2=P1.slice().reverse();
+    for(let d=0;d<2;d++)for(let i=0;i<size;i++)for(let j=0;j<=size-11;j++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){
+        const v=d?G[j+k][i]:G[i][j+k];
+        if(v!==P1[k])m1=false;if(v!==P2[k])m2=false;
+      }
+      if(m1)s+=40;if(m2)s+=40;
+    }
+    let dark=0;for(const row of G)for(const v of row)if(v)dark++;
+    s+=Math.floor(Math.abs(dark*100/(size*size)-50)/5)*10;
+    return s;
+  }
+  let best=null,bs=Infinity;
+  for(let m=0;m<8;m++){const G=place(m),sc=penalty(G);if(sc<bs){bs=sc;best=G}}
+  return best;
+}
+
+/* ---------- QR de esta tarjeta como SVG nítido ---------- */
+(function(){
+  const m = qrMatrix(CARD_URL), n = m.length, q = 3, t = n + q*2;
+  let d = '';
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++)
+      if (m[r][c]) d += 'M' + (c+q) + ' ' + (r+q) + 'h1v1h-1z';
+  document.getElementById('qrBox').innerHTML =
+    '<svg viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges" role="img"' +
+    ' aria-label="Código QR con la dirección de esta tarjeta">' +
+    '<rect width="' + t + '" height="' + t + '" fill="#faf7ee"/>' +
+    '<path d="' + d + '" fill="#101c3c"/></svg>';
+})();
+</script>
+</body>
+</html>

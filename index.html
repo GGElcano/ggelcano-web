@@ -363,17 +363,30 @@ h2.display em,h1 em{font-style:italic;font-weight:560;color:var(--azul)}
 .port p{font-size:13.5px;color:var(--mute)}
 .ports-note{margin-top:30px;font-size:13px;color:var(--mute);font-style:italic}
 
-/* ============ CONTACTO ============ */
-#contacto{background:linear-gradient(165deg,var(--azul) 0%,var(--noche) 70%)}
-#contacto .sec-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,90px);align-items:center}
+/* ============ CONTACTO + GLOBO ============ */
+#contacto{
+  background:linear-gradient(168deg,#16295e 0%,var(--noche) 32%,var(--abismo) 100%);
+  overflow:hidden;
+}
+#contacto .sec-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5.2fr);gap:clamp(36px,5vw,76px);align-items:center}
 #contacto .label{color:var(--gold-light)}
 #contacto .label::before{background:var(--gold-light)}
 #contacto h2.display{color:var(--cream)}
 #contacto h2.display em{color:var(--gold-light)}
 #contacto .lead{color:#c3cbe2}
 .con-card{
-  background:rgba(7,13,32,.45);border:1px solid var(--line-dark);padding:clamp(28px,3vw,44px);
+  background:rgba(7,13,32,.62);border:1px solid var(--line-dark);padding:clamp(26px,2.6vw,40px);
+  margin-top:40px;max-width:540px;
 }
+/* globo de puntos */
+.con-globe{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+#globeC{width:100%;max-width:580px;aspect-ratio:1/1;display:block}
+.globe-cap{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold-light);text-align:center;
+  display:flex;align-items:center;gap:14px;white-space:nowrap;
+}
+.globe-cap::before,.globe-cap::after{content:'';width:30px;height:1px;background:var(--line-dark);flex:0 0 auto}
 .con-card h3{color:var(--cream);font-size:22px;margin-bottom:24px}
 .con-actions{display:flex;flex-direction:column;gap:14px}
 .con-actions .btn{justify-content:space-between;width:100%}
@@ -409,6 +422,57 @@ footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 
 }
 .f-base .mono{font-family:var(--mono);letter-spacing:.1em;font-size:11px}
 
+/* ============ INTRO DE CARGA ============ */
+#intro{
+  position:fixed;inset:0;z-index:400;background:var(--abismo);
+  display:grid;place-items:center;transition:opacity .45s var(--ease);
+}
+#intro.out{opacity:0;pointer-events:none}
+.intro-inner{display:flex;flex-direction:column;align-items:center;gap:15px}
+#intro .brand-mark{width:46px;height:46px;background:var(--azul);display:grid;place-items:center;
+  opacity:0;animation:introFade .55s var(--ease-out) .05s forwards}
+#intro .brand-mark span{font-size:16px}
+.intro-name{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--cream);
+  letter-spacing:.34em;font-size:14px;text-indent:.34em;
+  opacity:0;animation:introFade .55s var(--ease-out) .18s forwards}
+.intro-line{
+  width:min(210px,52vw);height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--gold) 75%,transparent);
+  transform:scaleX(0);animation:introLine .75s var(--ease-out) .3s forwards;
+}
+.intro-coord{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--gold-light);
+  opacity:0;animation:introFade .5s var(--ease-out) .55s forwards}
+@keyframes introFade{to{opacity:1}}
+@keyframes introLine{to{transform:scaleX(1)}}
+
+/* ============ REVELADO POR LÍNEAS (titulares display) ============ */
+.lr{display:block;overflow:hidden;padding:0 .08em .14em;margin:0 -.08em -.14em}
+.lr-i{display:block;transform:translateY(118%);transition:transform 1.05s var(--ease-out)}
+h2.display.lr-in .lr-i{transform:translateY(0)}
+
+/* ============ BRÚJULA DE PROGRESO (desktop) ============ */
+#sprog{
+  position:fixed;left:30px;bottom:22px;z-index:90;display:none;align-items:center;gap:13px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;
+  color:var(--gold-deep);transition:color .45s;pointer-events:none;
+}
+#sprog .sp-track{position:relative;width:64px;height:1px;background:var(--line-gold)}
+#sprog .sp-track i{
+  position:absolute;left:0;top:-1px;width:18px;height:3px;background:var(--gold);
+  transition:transform .25s linear;
+}
+#sprog.sp-dark{color:var(--gold-light)}
+@media (min-width:1081px){#sprog{display:flex}}
+
+/* ============ DESTELLO NÁUTICO EN EL NAV ============ */
+nav.main a:not(.nav-cta)::before{
+  content:'✦';position:absolute;right:-15px;top:-5px;font-size:8.5px;color:var(--gold);
+  opacity:0;transform:scale(.3) rotate(-60deg);
+  transition:opacity .3s,transform .5s var(--ease-out);pointer-events:none;
+}
+nav.main a:not(.nav-cta):hover::before,
+nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rotate(0deg)}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width:1080px){
   nav.main{display:none}
@@ -426,6 +490,8 @@ footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 
   .route::before{display:none}
   .ports{grid-template-columns:1fr 1fr}
   #contacto .sec-inner{grid-template-columns:1fr}
+  .con-globe{margin-top:14px}
+  #globeC{max-width:340px}
   .f-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:880px){
@@ -456,6 +522,8 @@ footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 
   }
   .rv{opacity:1!important;transform:none!important}
   #inicio h1 .w>span{transform:none!important}
+  #intro{display:none}
+  .lr-i{transform:none!important}
   .mq-track{animation:none}
   /* La Expedición sin animación: los 4 capítulos apilados como contenido estático */
   #expedicion{height:auto}
@@ -467,6 +535,29 @@ footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 
 </style>
 </head>
 <body>
+<!-- intro de carga breve (se salta con sessionStorage o reduced-motion) -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <span class="brand-mark"><span>G&amp;G</span></span>
+    <span class="intro-name">ELCANO</span>
+    <span class="intro-line"></span>
+    <span class="intro-coord">43°15′N · 2°55′O</span>
+  </div>
+</div>
+<script>
+/* quitar la intro ANTES de pintar si ya se vio en esta sesión o hay reduced-motion */
+(function(){
+  var el = document.getElementById('intro');
+  try{
+    if (sessionStorage.getItem('ggIntro') || matchMedia('(prefers-reduced-motion: reduce)').matches){
+      el.parentNode.removeChild(el); return;
+    }
+    sessionStorage.setItem('ggIntro','1');
+  }catch(e){ if (el && el.parentNode) el.parentNode.removeChild(el); }
+})();
+</script>
+<noscript><style>#intro{display:none}</style></noscript>
+
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <!-- ================= HEADER ================= -->
@@ -745,25 +836,37 @@ footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 
 <!-- ================= CONTACTO ================= -->
 <section id="contacto" class="sec" aria-labelledby="contacto-t">
   <div class="sec-inner">
-    <div class="rv rv-l">
+    <div class="con-left rv rv-l">
       <p class="label">06 · Zarpamos</p>
       <h2 class="display" id="contacto-t">Dinos el nombre de tu negocio. <em>En pocos días lo ves navegar.</em></h2>
       <p class="lead">Una propuesta real, gratis y sin compromiso. Si nos escribes y luego
         no sigues, aquí no ha pasado nada.</p>
-    </div>
-    <div class="con-card rv rv-r">
-      <h3>Escríbenos un email y te contestamos</h3>
-      <div class="con-actions">
-        <a class="btn btn-cream" href="mailto:accounting@ggelcano.com?subject=Propuesta%20para%20mi%20negocio&amp;body=Hola%2C%20mi%20negocio%20se%20llama%20">accounting@ggelcano.com
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="con-card">
+        <h3>Escríbenos un email y te contestamos</h3>
+        <div class="con-actions">
+          <a class="btn btn-cream" href="mailto:accounting@ggelcano.com?subject=Propuesta%20para%20mi%20negocio&amp;body=Hola%2C%20mi%20negocio%20se%20llama%20">accounting@ggelcano.com
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="con-small">Te respondemos <b>lo antes posible</b>, en días laborables.
+          Tus datos solo se usan para contestarte; no se comparten con nadie.</p>
       </div>
-      <p class="con-small">Te respondemos <b>lo antes posible</b>, en días laborables.
-        Tus datos solo se usan para contestarte; no se comparten con nadie.</p>
+    </div>
+    <!-- globo terráqueo de puntos con la ruta de la primera circunnavegación (1519-1522) -->
+    <div class="con-globe rv" aria-hidden="true">
+      <canvas id="globeC"></canvas>
+      <p class="globe-cap">Primus circumdedisti me · 1519–1522</p>
     </div>
   </div>
 </section>
 
 </main>
+
+<!-- brújula de progreso (solo desktop) -->
+<div id="sprog" aria-hidden="true">
+  <span class="sp-num">01</span>
+  <span class="sp-track"><i></i></span>
+  <span class="sp-total">/ 06</span>
+</div>
 
 <!-- ================= FOOTER ================= -->
 <footer>
@@ -872,6 +975,15 @@ document.getElementById('anio').textContent = new Date().getFullYear();
   });
 })();
 
+/* ---------- intro de carga (si sigue en el DOM: primera visita) ---------- */
+const INTRO_HOLD = (function(){
+  const el = document.getElementById('intro');
+  if (!el) return 0;
+  setTimeout(() => el.classList.add('out'), 1150);
+  setTimeout(() => el.remove(), 1650);
+  return 950; /* el hero arranca cuando la intro empieza a fundirse */
+})();
+
 /* ---------- titular del hero: entrada por palabras ---------- */
 (function(){
   const h1 = document.getElementById('heroTitle');
@@ -883,8 +995,54 @@ document.getElementById('anio').textContent = new Date().getFullYear();
   });
   h1.innerHTML = parts.map(p => `<span class="w"><span>${p}</span></span>`).join(' ');
   h1.querySelectorAll('.w > span').forEach((s,i) => s.style.transitionDelay = (0.25 + i*0.075) + 's');
-  requestAnimationFrame(() => requestAnimationFrame(() =>
-    document.getElementById('inicio').classList.add('loaded')));
+  setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.getElementById('inicio').classList.add('loaded'))), INTRO_HOLD);
+})();
+
+/* ---------- titulares display: revelado por líneas ---------- */
+(function(){
+  if (REDUCED || !('IntersectionObserver' in window)) return;
+  const hs = [...document.querySelectorAll('h2.display')];
+  if (!hs.length) return;
+  function build(h){
+    /* trocear en palabras conservando los <em> palabra a palabra;
+       la puntuación suelta (": , ." tras un <em>) se pega a la palabra anterior */
+    const tmp = document.createElement('div'); tmp.innerHTML = h.dataset.orig;
+    const words = [];
+    tmp.childNodes.forEach(n => {
+      const em = n.nodeName === 'EM';
+      (n.textContent || '').split(/\s+/).filter(Boolean).forEach(w => {
+        const piece = em ? `<em>${w}</em>` : w;
+        if (/^[:;,.!?…»)\]]+$/.test(w) && words.length) words[words.length-1] += piece;
+        else words.push(piece);
+      });
+    });
+    h.innerHTML = words.map(w => `<span class="lw">${w}</span>`).join(' ');
+    /* agrupar por línea visual midiendo offsetTop */
+    const lines = []; let top = null;
+    h.querySelectorAll('.lw').forEach(w => {
+      if (top === null || Math.abs(w.offsetTop - top) > 4){ lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.outerHTML.replace(' class="lw"',''));
+    });
+    h.innerHTML = lines.map((ln,i) =>
+      `<span class="lr"><span class="lr-i" style="transition-delay:${(i*0.09).toFixed(2)}s">${ln.join(' ')}</span></span>`
+    ).join('');
+  }
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting){ en.target.classList.add('lr-in'); io.unobserve(en.target); }
+  }), {rootMargin:'0px 0px -12% 0px'});
+  hs.forEach(h => {
+    h.dataset.orig = h.innerHTML.trim();
+    h.classList.remove('rv','rv-l','rv-r'); /* el revelado de líneas sustituye al fade .rv */
+    build(h);
+    io.observe(h);
+  });
+  /* re-trocear si cambia el ancho y el titular aún no se ha revelado */
+  let pw = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === pw) return; pw = innerWidth;
+    hs.forEach(h => { if (!h.classList.contains('lr-in')) build(h); });
+  });
 })();
 
 /* ---------- reveals on-scroll ---------- */
@@ -920,6 +1078,34 @@ document.getElementById('anio').textContent = new Date().getFullYear();
       b.style.transform = '';
     });
   });
+})();
+
+/* ---------- brújula de progreso (01–06, solo desktop) ---------- */
+(function(){
+  const el = document.getElementById('sprog');
+  if (!el) return;
+  const num = el.querySelector('.sp-num');
+  const bar = el.querySelector('.sp-track i');
+  const ids = ['quienes','servicios','expedicion-intro','metodo','sectores','contacto'];
+  const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const exp = document.getElementById('expedicion');
+  let cur = -1;
+  function up(){
+    const mid = scrollY + innerHeight * .5;
+    let i = 0;
+    secs.forEach((s,k) => { if (s.offsetTop <= mid) i = k; });
+    if (i !== cur){ cur = i; num.textContent = String(i+1).padStart(2,'0'); }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    bar.style.transform = `translateX(${(p * 46).toFixed(1)}px)`; /* track 64px − marcador 18px */
+    const id = ids[i];
+    const dark = id === 'servicios' || id === 'contacto' ||
+      (id === 'expedicion-intro' && exp && mid > exp.offsetTop + innerHeight * .6);
+    el.classList.toggle('sp-dark', dark);
+  }
+  addEventListener('scroll', up, {passive:true});
+  addEventListener('resize', up);
+  up();
 })();
 
 /* ============================================================
@@ -1305,6 +1491,216 @@ document.getElementById('anio').textContent = new Date().getFullYear();
       q.x += q.vx; q.y += q.vy;
       ctx.fillRect(q.x + wob, q.y + Math.cos(time + q.ph)*1.6, q.s, q.s);
     }
+  })(0);
+})();
+
+/* ============================================================
+   GLOBO TERRÁQUEO DE PUNTOS — sección contacto
+   Proyección ortográfica en canvas 2D, sin librerías.
+   Tierra muestreada en rejilla de 2,5° (144×72, 1 bit/celda, base64)
+   a partir del mapa equirectangular de Wikimedia Commons:
+   https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg
+   Encima, la ruta de la primera circunnavegación (Magallanes–Elcano, 1519-1522).
+   ============================================================ */
+(function(){
+  const cv = document.getElementById('globeC');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const DPR = Math.min(devicePixelRatio || 1, 1.5);
+  const RAD = Math.PI / 180;
+
+  /* máscara de tierra (ver cabecera del bloque) */
+  const LAND = (
+    'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+A+oAAAAAAAAAAAAA' +
+    'AAAAAD/j//8AAkAAACYAAAAAAAAAQAeP//+AAgAAAABAAAAAAAAAEAAAf/8AAAADAD/4A9gAAAADfO9AP/4AAAAEH///8/gA' +
+    'Af//PiN4L/wAAfgR3//////u4f////8eH8AAA/9/////////A/////p8HwHAD///////////A////+BkDgAAPv/////////8' +
+    'AeD//8ByAAAAP3///////+yAAGA///h/AAAGFv///////gOAAAAP//7/gAAPH//////v/gMAAAAH////wAAL/////////4IA' +
+    'AAAD///4YAAB/////////4AAAAAB//v8AAAB/////////oAAAAAB//r6AAAB6/Hv/////IAAAAAB///wAAAPlOTn////8AAA' +
+    'AAAB///AAAAPEr/3////4AAAAAAB///AAAAGcB//////owAAAAAA//+AAAAH8AP/////LAAAAAAAP/8AAAAP/MP/////gAAA' +
+    'AAAAP9kAAAAP///v////gAAAAAAAH4EAAAA////1////AAAAAAAAB4AAAAA///3+H//+AAAAAAAAA4iAAAB///7/D//4AAAA' +
+    'AAAAA9gYAAB///7+B8fQAAAAAAAAAPgAAAB///94B4fggAAAAAAAAA4AAAB////gAwHggAAAAAAAAAIYAAB///+QAwFgwAAA' +
+    'AAAAAAH/AAAf///wAgFAAAAAAAAAAAB/4AAPv//wAACCQAAAAAAAAAB/8AAAH//gAAKGAAAAAAAAAAD/+AAAD//AAAHeQAAA' +
+    'AAAAAAD//AAAH/+AAADfiAAAAAAAAAD//4AAD/8AAABFh8AAAAAAAAD//8AAB/8AAAAgBfAAAAAAAAB//8AAB/8AAAACAKAA' +
+    'AAAAAAB//4AAB/8AAAAACIAAEAAAAAA//4AAB/8QAAAAPIAAAAAAAAAf/4AAB/8wAAAAfsABAAAAAAAP/wAAB/xwAAAA/8AA' +
+    'AAAAAAAP/wAAB/xgAAAD/+AAAAAAAAAP/AAAA/xgAAAH//AAAAAAAAAP+AAAA/gAAAAH//gAAAAAAAAP8AAAAfgAAAAD//gA' +
+    'AAAAAAAP8AAAAfAAAAAD//gAAAAAAAAf4AAAAYAAAAADAfAAAAAAAAAfwAAAAAAAAAAAAPAEAAAAAAAfAAAAAAAAAAAAAAAG' +
+    'AAAAAAAcAAAAAAAAAAAAACAIAAAAAAA8AAAAAAAAAAAAAAAQAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAEAAAAAAA' +
+    'AAAAAAA4gAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' +
+    'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAOAH///5AAAAAAAAAXAAAAAA7//f////4A' +
+    'AAAAAcAfAAA////////////wAABf+///AAP///////////+AAH//////4B////////////+g////////////////////////' +
+    '////////////////////////////////////////////////////////////////////////////////////////////////'
+  );
+  const bin = atob(LAND);
+  const SMALL = innerWidth < 700; /* móvil: la mitad de puntos */
+  const dots = [];
+  for (let j = 0; j < 72; j++)
+    for (let i = 0; i < 144; i++){
+      const idx = j*144 + i;
+      if (!((bin.charCodeAt(idx >> 3) >> (7 - (idx & 7))) & 1)) continue;
+      if (SMALL && ((i + j) & 1)) continue;
+      const lat = (90 - (j + .5) * 2.5) * RAD;
+      /* hacia los polos la rejilla lon/lat se compacta: aclarar columnas
+         para que la Antártida no forme anillos densos en el limbo */
+      const th = Math.max(1, Math.round(.45 / Math.cos(lat)));
+      if (th > 1 && (i + j*3) % th) continue;
+      dots.push({r: Math.cos(lat), y: Math.sin(lat), l: (-180 + (i + .5) * 2.5) * RAD});
+    }
+
+  /* ruta de la primera circunnavegación: waypoints aproximados [lat,lon] */
+  const WAY = [
+    [36.8,-6.4],   /* Sanlúcar de Barrameda, 1519 */
+    [28,-15.5],    /* Canarias */
+    [15,-23.5],    /* Cabo Verde */
+    [-22.9,-43.2], /* Río de Janeiro */
+    [-53.5,-70.9], /* estrecho de Magallanes */
+    [13.5,144.8],  /* Guam, tras cruzar el Pacífico */
+    [10.3,123.9],  /* Cebú, Filipinas */
+    [-0.8,127.4],  /* Molucas */
+    [-34.4,18.5],  /* cabo de Buena Esperanza */
+    [36.8,-6.4]    /* Sanlúcar, 1522: la vuelta completa */
+  ].map(w => {
+    const f = w[0]*RAD, m = w[1]*RAD;
+    return [Math.cos(f)*Math.sin(m), Math.sin(f), Math.cos(f)*Math.cos(m)];
+  });
+  /* interpolación por círculo máximo (slerp) a pasos de ~2° */
+  const route = [];
+  for (let s = 0; s < WAY.length - 1; s++){
+    const A = WAY[s], B = WAY[s+1];
+    const ang = Math.acos(Math.min(1, Math.max(-1, A[0]*B[0] + A[1]*B[1] + A[2]*B[2])));
+    const n = Math.max(2, Math.ceil(ang / (2*RAD))), sa = Math.sin(ang);
+    for (let k = (s === 0 ? 0 : 1); k <= n; k++){
+      const tt = k/n, w1 = Math.sin((1-tt)*ang)/sa, w2 = Math.sin(tt*ang)/sa;
+      const x = A[0]*w1 + B[0]*w2, y = A[1]*w1 + B[1]*w2, z = A[2]*w1 + B[2]*w2;
+      route.push({r: Math.hypot(x, z), y: y, l: Math.atan2(x, z)});
+    }
+  }
+  const RL = route.length;
+  const rX = new Float32Array(RL), rY = new Float32Array(RL), rZ = new Float32Array(RL);
+
+  /* inclinación del eje: el hemisferio sur (Magallanes, Buena Esperanza) un poco hacia el espectador */
+  const TILT = -0.20, cT = Math.cos(TILT), sT = Math.sin(TILT);
+  const TH0 = 0.55; /* arranque mirando al Atlántico */
+
+  let SZ = 0, C = 0, R = 0, bg = null;
+  function buildBg(){
+    bg = document.createElement('canvas');
+    bg.width = SZ*DPR; bg.height = SZ*DPR;
+    const g = bg.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    /* halo exterior muy sutil */
+    const h = g.createRadialGradient(C, C, R*.88, C, C, R*1.42);
+    h.addColorStop(0, 'rgba(176,141,87,.13)');
+    h.addColorStop(.4, 'rgba(176,141,87,.045)');
+    h.addColorStop(1, 'rgba(176,141,87,0)');
+    g.fillStyle = h; g.fillRect(0, 0, SZ, SZ);
+    /* cuerpo de la esfera, apenas insinuado */
+    const s = g.createRadialGradient(C - R*.35, C - R*.35, R*.1, C, C, R);
+    s.addColorStop(0, 'rgba(40,68,130,.28)');
+    s.addColorStop(.65, 'rgba(17,31,70,.26)');
+    s.addColorStop(1, 'rgba(7,13,32,.04)');
+    g.fillStyle = s;
+    g.beginPath(); g.arc(C, C, R, 0, 7); g.fill();
+    /* limbo */
+    g.strokeStyle = 'rgba(201,176,126,.26)'; g.lineWidth = 1;
+    g.beginPath(); g.arc(C, C, R, 0, 7); g.stroke();
+  }
+  function resize(){
+    const w = cv.clientWidth;
+    if (!w) return;
+    SZ = w; C = w/2; R = w*.42;
+    cv.width = w*DPR; cv.height = w*DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildBg();
+    if (REDUCED) frame(0);
+  }
+
+  function strokeRoute(width, color, dash, off){
+    ctx.lineWidth = width; ctx.strokeStyle = color;
+    if (dash){ ctx.setLineDash(dash); ctx.lineDashOffset = off; }
+    let open = false;
+    ctx.beginPath();
+    for (let i = 0; i < RL; i++){
+      if (rZ[i] > .02){
+        if (!open){ ctx.moveTo(rX[i], rY[i]); open = true; }
+        else ctx.lineTo(rX[i], rY[i]);
+      } else open = false;
+    }
+    ctx.stroke();
+    if (dash) ctx.setLineDash([]);
+  }
+  function shipAt(u){
+    const i0 = Math.floor(u) % RL, i1 = (i0 + 1) % RL, k = u - Math.floor(u);
+    if (rZ[i0] < .03 || rZ[i1] < .03) return null;
+    return [rX[i0] + (rX[i1]-rX[i0])*k, rY[i0] + (rY[i1]-rY[i0])*k];
+  }
+
+  function frame(t){
+    ctx.clearRect(0, 0, SZ, SZ);
+    ctx.drawImage(bg, 0, 0, SZ, SZ);
+    const th = TH0 + (REDUCED ? 0 : t * Math.PI*2 / 80000); /* una vuelta cada ~80 s */
+
+    /* puntos de tierra: latón, más tenues y pequeños hacia el limbo */
+    ctx.fillStyle = '#b08d57';
+    const ds = Math.max(1, R/200);
+    for (let i = 0; i < dots.length; i++){
+      const d = dots[i], a = d.l + th;
+      const x = d.r * Math.sin(a), z = d.r * Math.cos(a);
+      const y2 = d.y*cT - z*sT, z2 = d.y*sT + z*cT;
+      if (z2 < 0) continue; /* cara oculta: invisible */
+      const s = ds * (.55 + z2*.8);
+      ctx.globalAlpha = .13 + z2*.65;
+      ctx.fillRect(C + R*x - s/2, C - R*y2 - s/2, s, s);
+    }
+    ctx.globalAlpha = 1;
+
+    /* proyectar la ruta */
+    for (let i = 0; i < RL; i++){
+      const q = route[i], a = q.l + th;
+      const x = q.r * Math.sin(a), z = q.r * Math.cos(a);
+      rX[i] = C + R*x;
+      rY[i] = C - R*(q.y*cT - z*sT);
+      rZ[i] = q.y*sT + z*cT;
+    }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    strokeRoute(3, 'rgba(216,180,112,.14)', null, 0);                 /* aura del trazo */
+    strokeRoute(1.25, 'rgba(235,205,140,.85)', [5,7], -t*.007);       /* derrota dorada, dash lento */
+
+    /* la nao: un punto brillante recorriendo la ruta (~30 s/vuelta) con estela */
+    if (!REDUCED){
+      const u = (t % 30000) / 30000 * RL;
+      for (let k = 8; k >= 1; k--){
+        const p = shipAt((u - k*.7 + RL) % RL);
+        if (!p) continue;
+        const sw = 1.7 - k*.13;
+        ctx.globalAlpha = (1 - k/9) * .45;
+        ctx.fillStyle = '#ffe9b8';
+        ctx.fillRect(p[0]-sw/2, p[1]-sw/2, sw, sw);
+      }
+      ctx.globalAlpha = 1;
+      const p = shipAt(u);
+      if (p){
+        const gl = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 7);
+        gl.addColorStop(0, 'rgba(255,233,178,.45)');
+        gl.addColorStop(1, 'rgba(255,233,178,0)');
+        ctx.fillStyle = gl;
+        ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffeec4';
+        ctx.beginPath(); ctx.arc(p[0], p[1], 1.9, 0, 7); ctx.fill();
+      }
+    }
+  }
+
+  resize(); addEventListener('resize', resize);
+  if (REDUCED) return; /* globo estático: sin rotación ni nave */
+
+  let active = false;
+  new IntersectionObserver(es => es.forEach(en => active = en.isIntersecting), {threshold:.05}).observe(cv);
+  (function loop(t){
+    requestAnimationFrame(loop);
+    if (!active) return;
+    if (SZ < 2) resize();
+    if (SZ < 2) return;
+    frame(t);
   })(0);
 })();
 </script>
