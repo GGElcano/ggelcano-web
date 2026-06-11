@@ -283,7 +283,7 @@ document.getElementById('saveBtn').addEventListener('click', () => {
   const blob = new Blob([vcard()], {type:'text/vcard;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = NOMBRE.toLowerCase() + '-ggelcano.vcf';
+  a.download = SLUG + '-ggelcano.vcf';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   const t = document.getElementById('saveTxt');
