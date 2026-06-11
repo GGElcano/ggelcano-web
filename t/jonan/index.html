@@ -125,6 +125,7 @@ h1{
 .btn-ghost:hover{background:rgba(34,63,131,.07)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row2 .btn{font-size:13.5px;padding:12px 10px;min-height:48px}
+.btn-wide{width:100%;font-size:13.5px;padding:12px 10px;min-height:48px}
 
 /* bloque QR */
 .c-qr{
@@ -219,13 +220,16 @@ h1{
       <span id="saveTxt">Guardar contacto</span>
     </button>
     <div class="row2">
-      <a id="mailBtn" class="btn btn-ghost" href="mailto:accounting@ggelcano.com">
+      <a id="callBtn" class="btn btn-ghost" href="tel:+34688636135">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Llamar</a>
+      <a id="mailBtn" class="btn btn-ghost" href="mailto:comercialesggelcano@gmail.com">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>
         Enviar email</a>
-      <a class="btn btn-ghost" href="https://ggelcano-web.pages.dev" rel="noopener">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
-        Visitar la web</a>
     </div>
+    <a class="btn btn-ghost btn-wide" href="https://ggelcano-web.pages.dev" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      Visitar la web</a>
   </section>
 
   <section class="c-qr" aria-label="Código QR de esta tarjeta">
@@ -249,10 +253,10 @@ h1{
    ============================================================ */
 const NOMBRE = 'Jonan';
 const CARGO  = 'Comercial';
-const PHONE  = '';        /* ej. '+34 600 000 000' — VACÍO = sin TEL en la vCard. No inventar. */
+const PHONE  = '+34 688 636 135'; /* VACÍO = sin TEL en la vCard. No inventar. */
 const SLUG   = 'jonan';   /* carpeta /t/<slug>/ */
 
-const EMAIL    = 'accounting@ggelcano.com';
+const EMAIL    = 'comercialesggelcano@gmail.com';
 const WEB_URL  = 'https://ggelcano-web.pages.dev';
 const CARD_URL = WEB_URL + '/t/' + SLUG + '/';
 

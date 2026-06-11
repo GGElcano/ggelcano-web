@@ -31,6 +31,6 @@ Cada tarjeta es una carpeta con un único `index.html` autocontenido (HTML + CSS
 ## Notas
 
 - El botón **Guardar contacto** descarga `maria-ggelcano.vcf` (vCard 3.0) generada en el navegador; el teléfono solo se incluye si `PHONE` no está vacío.
-- El email de contacto es común a todos: `accounting@ggelcano.com` (constante `EMAIL`).
+- Email de los comerciales: `comercialesggelcano@gmail.com` (constante `EMAIL`). La tarjeta del CEO usa `accounting@ggelcano.com`.
 - **No tocar** `index.html` de la raíz ni `assets/logo.svg`: la tarjeta los referencia con rutas relativas (`../../assets/`).
 - Numeración actual: Nº 01 Sergio (CEO) · Nº 02 Jonan (Comercial).
