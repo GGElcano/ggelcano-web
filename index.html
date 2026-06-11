@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G&amp;G Elcano — Estudio digital en Bizkaia · Webs, apps y reservas con IA</title>
+<meta name="description" content="G&G Elcano es un estudio digital de Bizkaia. Diseñamos webs profesionales para negocios locales, apps a medida y sistemas de reservas autónomos con IA. Te enseñamos una propuesta real antes de cobrar, sin permanencia.">
+<meta name="theme-color" content="#223f83">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:title" content="G&amp;G Elcano — Estudio digital en Bizkaia">
+<meta property="og:description" content="Webs profesionales, apps a medida y reservas autónomas con IA para negocios locales. Te enseñamos una propuesta real antes de cobrar, sin permanencia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://www.ggelcano.com/">
+<meta property="og:image" content="https://www.ggelcano.com/assets/logo-original.jpg">
+<link rel="canonical" href="https://www.ggelcano.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,640;1,9..144,420;1,9..144,560&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "G&G Elcano",
+  "url": "https://www.ggelcano.com/",
+  "description": "Estudio digital en Bizkaia: webs profesionales para negocios locales, apps a medida y sistemas de reservas autónomos con IA.",
+  "email": "accounting@ggelcano.com",
+  "logo": "https://www.ggelcano.com/assets/logo-original.jpg",
+  "areaServed": "Bizkaia, España",
+  "founder": { "@type": "Person", "name": "Sergio" }
+}
+</script>
+<style>
+/* ============================================================
+   G&G ELCANO — Web corporativa · carta náutica premium
+   ============================================================ */
+:root{
+  --azul:#223f83;          /* azul del logo */
+  --azul-soft:#3a5aa8;
+  --noche:#101c3c;         /* azul noche */
+  --abismo:#070d20;        /* azul abismo */
+  --paper:#f4efe2;         /* pergamino */
+  --paper-2:#ebe4d1;
+  --cream:#faf7ee;
+  --ink:#1b2238;
+  --mute:#4c536b;
+  --gold:#b08d57;          /* latón de instrumentos */
+  --gold-deep:#73592f;     /* latón para texto pequeño en claro (AA real: 5.72:1 sobre paper, 5.17:1 sobre paper-2) */
+  --gold-light:#c9b07e;
+  --line:rgba(34,63,131,.18);
+  --line-gold:rgba(176,141,87,.35);
+  --line-dark:rgba(201,176,126,.22);
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'Inter', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--azul);color:var(--cream)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+
+/* --- accesibilidad --- */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--azul);color:#fff;
+  padding:10px 18px;z-index:300;font-weight:600;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:120;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,4vw,52px);height:86px;
+  transition:transform .45s var(--ease),background .35s,height .35s,box-shadow .35s;
+  background:transparent;
+}
+header.scrolled{
+  background:rgba(244,239,226,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  height:66px;box-shadow:0 1px 0 var(--line);
+}
+header.hide{transform:translateY(-101%)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{width:36px;height:36px;background:var(--azul);display:grid;place-items:center;flex:0 0 auto}
+.brand-mark span{color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:14px;letter-spacing:-.5px;transform:scaleX(.92)}
+.brand-name{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--azul);
+  font-size:17px;letter-spacing:.22em}
+nav.main{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+nav.main a{
+  text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink);
+  letter-spacing:.04em;position:relative;padding:4px 0;
+}
+nav.main a::after{
+  content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease);
+}
+nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav-cta,nav.main a.nav-cta{
+  background:var(--azul);color:#fff!important;padding:10px 22px;border-radius:3px;
+  font-weight:600;transition:background .3s,transform .3s var(--ease);
+}
+.nav-cta::after,nav.main a.nav-cta::after{display:none}
+.nav-cta:hover{background:var(--noche)}
+
+/* burger + overlay móvil */
+#burger{display:none;background:none;border:0;width:44px;height:44px;position:relative;z-index:130}
+#burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--azul);
+  transition:transform .4s var(--ease),opacity .3s}
+#burger span:nth-child(1){top:15px}#burger span:nth-child(2){top:22px}#burger span:nth-child(3){top:29px}
+body.nav-open #burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.nav-open #burger span:nth-child(2){opacity:0}
+body.nav-open #burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mnav{
+  position:fixed;inset:0;z-index:125;background:var(--noche);
+  display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,9vw,80px);gap:6px;
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+}
+body.nav-open{overflow:hidden}
+body.nav-open #mnav{opacity:1;visibility:visible}
+#mnav a{
+  color:var(--cream);text-decoration:none;font-family:var(--serif);
+  font-size:clamp(30px,8vw,44px);font-weight:560;padding:8px 0;
+  border-bottom:1px solid var(--line-dark);
+  opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .5s var(--ease);
+}
+body.nav-open #mnav a{opacity:1;transform:none}
+body.nav-open #mnav a:nth-child(1){transition-delay:.08s}
+body.nav-open #mnav a:nth-child(2){transition-delay:.14s}
+body.nav-open #mnav a:nth-child(3){transition-delay:.2s}
+body.nav-open #mnav a:nth-child(4){transition-delay:.26s}
+body.nav-open #mnav a:nth-child(5){transition-delay:.32s}
+#mnav .mnav-foot{margin-top:34px;font-family:var(--mono);font-size:12px;color:var(--gold-light);letter-spacing:.14em}
+
+/* ============ SCAFFOLD DE SECCIÓN ============ */
+section{scroll-margin-top:80px}
+.sec{padding:clamp(80px,11vw,140px) clamp(20px,5vw,64px);position:relative}
+.sec-inner{max-width:1240px;margin:0 auto;position:relative}
+.label{
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold-deep);display:flex;align-items:center;gap:14px;margin-bottom:26px;
+}
+.label::before{content:'';width:42px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:560;line-height:1.08;letter-spacing:-.01em}
+h2.display{font-size:clamp(34px,4.6vw,58px);max-width:17em}
+h2.display em,h1 em{font-style:italic;font-weight:560;color:var(--azul)}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:620px;margin-top:22px}
+.dark{background:var(--noche);color:var(--cream)}
+.dark .label{color:var(--gold-light)}
+.dark .label::before{background:var(--gold-light)}
+.dark h2.display{color:var(--cream)}
+.dark h2.display em{color:var(--gold-light)}
+.dark .lead{color:#b9c1d8}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.rv-l{transform:translateX(-64px)}
+.rv-r{transform:translateX(64px)}
+.rv.in{opacity:1;transform:none}
+
+/* botones */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:2px;
+  font-weight:600;font-size:15px;padding:15px 30px;transition:background .3s,color .3s,border-color .3s;
+  border:1.5px solid transparent;will-change:transform;
+}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:var(--noche)}
+.btn-ghost{border-color:var(--azul);color:var(--azul);background:transparent}
+.btn-ghost:hover{background:rgba(34,63,131,.07)}
+.btn-cream{background:var(--cream);color:var(--azul)}
+.btn-cream:hover{background:var(--gold-light);color:var(--noche)}
+.btn-gold{border-color:var(--gold-light);color:var(--gold-light);background:transparent}
+.btn-gold:hover{background:rgba(201,176,126,.12)}
+.btn svg{flex:0 0 auto}
+
+/* ============ HERO ============ */
+#inicio{
+  min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;
+  padding:130px clamp(20px,5vw,64px) 90px;background:var(--paper);
+}
+#chartC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 120px);
+  mask-image:linear-gradient(180deg,transparent,#000 120px)}
+.hero-grid{
+  position:relative;max-width:1240px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,3.4fr);gap:clamp(30px,5vw,80px);align-items:center;
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-deep);display:flex;align-items:center;gap:14px;margin-bottom:30px;
+}
+.hero-eyebrow::before{content:'';width:54px;height:1px;background:var(--gold)}
+#inicio h1{
+  font-size:clamp(42px,6.4vw,84px);color:var(--ink);max-width:11.5em;
+}
+#inicio h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+#inicio h1 .w>span{display:inline-block;transform:translateY(112%);transition:transform 1.15s var(--ease-out)}
+#inicio.loaded h1 .w>span{transform:translateY(0)}
+.hero-lead{font-size:clamp(16px,1.5vw,19.5px);color:var(--mute);max-width:560px;margin-top:28px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:38px}
+.hero-trust{
+  display:flex;gap:26px;flex-wrap:wrap;margin-top:44px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute);
+}
+.hero-trust span{display:flex;align-items:center;gap:8px}
+.hero-trust b{color:var(--gold-deep);font-weight:600}
+/* tarjeta de instrumentos a la derecha */
+.hero-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px}
+.rosa{width:clamp(150px,14vw,210px);height:auto;opacity:.85}
+.rosa.spin{animation:rosaspin 90s linear infinite}
+@keyframes rosaspin{to{transform:rotate(360deg)}}
+.hero-card{
+  border:1px solid var(--line-gold);background:rgba(250,247,238,.72);backdrop-filter:blur(4px);
+  padding:22px 24px;width:100%;max-width:280px;
+}
+.hero-card dl{display:flex;flex-direction:column;gap:9px;font-size:12.5px}
+.hero-card dl>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.hero-card dl>div+div{border-top:1px solid var(--line-gold);padding-top:9px}
+.hero-card dt{font-family:var(--mono);font-weight:600;letter-spacing:.14em;color:var(--gold-deep)}
+.hero-card dd{color:var(--ink);font-weight:500;text-align:right}
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--mute);
+  display:flex;flex-direction:column;align-items:center;gap:9px;text-transform:uppercase;
+}
+.scroll-cue::after{content:'';width:1px;height:42px;background:linear-gradient(var(--gold),transparent);
+  animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ MARQUESINA ============ */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--paper-2);padding:15px 0}
+.mq-track{display:flex;width:max-content;animation:mq 36s linear infinite;gap:0}
+.mq span{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--azul);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:26px;
+}
+.mq span::after{content:'✦';color:var(--gold);font-size:9px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ QUIÉNES SOMOS ============ */
+#quienes .sec-inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px)}
+.q-left{position:relative}
+.coords{
+  font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--gold-deep);
+  margin-top:34px;display:flex;flex-direction:column;gap:8px;
+}
+.coords i{font-style:normal;color:var(--mute)}
+.q-rule{width:64px;height:1px;background:var(--gold);margin-top:34px}
+.q-right p{color:var(--mute);font-size:clamp(15.5px,1.3vw,17.5px);margin-bottom:20px}
+.q-right p b{color:var(--ink)}
+.q-claims{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.q-claims div{background:var(--paper);padding:20px 22px}
+.q-claims strong{font-family:var(--serif);font-size:19px;font-weight:560;color:var(--azul);display:block;margin-bottom:5px}
+.q-claims small{font-size:12.5px;color:var(--mute);line-height:1.5;display:block}
+
+/* ============ SERVICIOS (FLOTA) ============ */
+#servicios{background:linear-gradient(180deg,var(--noche),#0c1530)}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px);margin-top:64px}
+.ship{
+  background:rgba(250,247,238,.035);border:1px solid var(--line-dark);padding:38px 32px 34px;
+  position:relative;transition:transform .5s var(--ease),border-color .4s,background .4s;
+  display:flex;flex-direction:column;
+}
+.ship:hover{transform:translateY(-9px);border-color:var(--gold-light);background:rgba(250,247,238,.06)}
+.ship:nth-child(2){transform:translateY(30px)}
+.ship:nth-child(2):hover{transform:translateY(21px)}
+.ship-num{
+  font-family:var(--serif);font-size:15px;color:var(--gold-light);
+  letter-spacing:.1em;display:flex;align-items:center;gap:12px;margin-bottom:26px;
+}
+.ship-num::after{content:'';flex:1;height:1px;background:var(--line-dark)}
+.ship h3{font-size:clamp(23px,2vw,28px);color:var(--cream);margin-bottom:14px}
+.ship p{font-size:14.5px;color:#b9c1d8;flex:1}
+.ship ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:9px}
+.ship li{font-size:13.5px;color:#cdd4e6;display:flex;gap:10px;align-items:baseline}
+.ship li::before{content:'—';color:var(--gold);flex:0 0 auto}
+.ship .badge{
+  align-self:flex-start;margin-top:24px;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);
+  border:1px solid var(--line-dark);padding:6px 12px;
+}
+.fleet-note{
+  margin-top:64px;font-size:13px;color:#9aa3bf;max-width:620px;
+  border-left:2px solid var(--gold);padding-left:18px;
+}
+
+/* ============ LA EXPEDICIÓN (partículas) ============ */
+#expedicion{height:600svh;position:relative}
+.exp-stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;background:var(--paper);
+}
+#expCanvas{position:absolute;inset:0;width:100%;height:100%}
+.exp-cap{
+  position:absolute;left:clamp(24px,7vw,110px);top:50%;transform:translateY(-50%);
+  max-width:350px;opacity:0;pointer-events:none;
+}
+.exp-cap .k{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-deep);display:block;margin-bottom:14px;
+}
+.exp-cap h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:13px;color:var(--ink)}
+.exp-cap p{font-size:14.5px;line-height:1.65;color:var(--mute)}
+.exp-stage.dark-ch .exp-cap .k{color:var(--gold-light)}
+.exp-stage.dark-ch .exp-cap h3{color:var(--cream)}
+.exp-stage.dark-ch .exp-cap p{color:#b9c1d8}
+.exp-progress{
+  position:absolute;right:clamp(18px,4vw,52px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:13px;
+}
+.exp-progress span{
+  width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold);transition:background .4s;
+}
+.exp-progress span.on{background:var(--gold)}
+.exp-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-deep);transition:opacity .5s;white-space:nowrap;
+}
+.exp-stage.dark-ch .exp-hint{color:var(--gold-light)}
+/* intro de la sección, antes del pin */
+.exp-intro{background:var(--paper);text-align:left}
+.exp-intro .sec-inner{max-width:880px}
+
+/* ============ CÓMO TRABAJAMOS (DERROTA) ============ */
+#metodo{background:var(--paper)}
+.route{position:relative;margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,34px)}
+.route::before{
+  content:'';position:absolute;top:25px;left:4%;right:4%;height:0;
+  border-top:2px dashed var(--line-gold);z-index:0;
+}
+.step{position:relative;z-index:1}
+.step-dot{
+  width:50px;height:50px;border-radius:50%;background:var(--paper);border:1.5px solid var(--gold);
+  display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:17px;
+  color:var(--azul);margin-bottom:22px;transition:background .35s,color .35s;
+}
+.step:hover .step-dot{background:var(--azul);color:var(--cream);border-color:var(--azul)}
+.step h3{font-size:20.5px;margin-bottom:10px}
+.step p{font-size:14px;color:var(--mute)}
+.metodo-pull{
+  margin-top:80px;max-width:660px;font-family:var(--serif);font-style:italic;
+  font-size:clamp(20px,2.2vw,27px);line-height:1.45;color:var(--azul);
+  border-left:2px solid var(--gold);padding-left:26px;
+}
+
+/* ============ SECTORES (PUERTOS) ============ */
+#sectores{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.port{background:var(--paper-2);padding:28px 26px;transition:background .35s}
+.port:hover{background:var(--cream)}
+.port h3{font-size:19px;display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.port h3 i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold-deep);letter-spacing:.12em}
+.port p{font-size:13.5px;color:var(--mute)}
+.ports-note{margin-top:30px;font-size:13px;color:var(--mute);font-style:italic}
+
+/* ============ CONTACTO ============ */
+#contacto{background:linear-gradient(165deg,var(--azul) 0%,var(--noche) 70%)}
+#contacto .sec-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,90px);align-items:center}
+#contacto .label{color:var(--gold-light)}
+#contacto .label::before{background:var(--gold-light)}
+#contacto h2.display{color:var(--cream)}
+#contacto h2.display em{color:var(--gold-light)}
+#contacto .lead{color:#c3cbe2}
+.con-card{
+  background:rgba(7,13,32,.45);border:1px solid var(--line-dark);padding:clamp(28px,3vw,44px);
+}
+.con-card h3{color:var(--cream);font-size:22px;margin-bottom:24px}
+.con-actions{display:flex;flex-direction:column;gap:14px}
+.con-actions .btn{justify-content:space-between;width:100%}
+.con-small{margin-top:26px;font-size:12.5px;color:#9aa3bf;line-height:1.6}
+.con-small b{color:var(--gold-light);font-weight:600}
+
+/* ============ FOOTER ============ */
+footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 36px}
+.f-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1.4fr;gap:clamp(28px,4vw,60px)}
+.f-brand .brand-mark{width:42px;height:42px}
+.f-brand .brand-mark span{font-size:16px}
+.f-brand-name{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--cream);letter-spacing:.24em;font-size:15px;margin-top:14px;display:block}
+.f-brand p{font-size:13.5px;margin-top:16px;max-width:300px;line-height:1.65}
+.f-col h4{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-light);margin-bottom:18px;
+}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.f-col a{color:#aeb6cf;text-decoration:none;font-size:13.5px;transition:color .3s}
+.f-col a:hover{color:var(--cream)}
+.f-legal details{border-bottom:1px solid rgba(201,176,126,.14);padding:10px 0}
+.f-legal summary{
+  cursor:pointer;font-size:13.5px;color:#aeb6cf;list-style:none;display:flex;justify-content:space-between;align-items:center;
+}
+.f-legal summary::-webkit-details-marker{display:none}
+.f-legal summary::after{content:'+';color:var(--gold-light);font-family:var(--mono);transition:transform .3s}
+.f-legal details[open] summary::after{transform:rotate(45deg)}
+.f-legal details p{font-size:12px;line-height:1.65;color:#8a93b0;padding:10px 0 6px}
+.f-base{
+  max-width:1240px;margin:54px auto 0;padding-top:26px;border-top:1px solid rgba(201,176,126,.14);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:12px;color:#7c85a3;
+}
+.f-base .mono{font-family:var(--mono);letter-spacing:.1em;font-size:11px}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  nav.main{display:none}
+  #burger{display:block}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{flex-direction:row;justify-content:flex-start;align-items:center;gap:30px}
+  .rosa{width:110px}
+  .fleet{grid-template-columns:1fr;margin-top:48px}
+  .ship:nth-child(2){transform:none}
+  .ship:nth-child(2):hover{transform:translateY(-9px)}
+  #quienes .sec-inner{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr 1fr;gap:38px 24px}
+  .route::before{display:none}
+  .ports{grid-template-columns:1fr 1fr}
+  #contacto .sec-inner{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  #expedicion{height:380svh}
+  .exp-cap{left:24px;right:24px;top:auto;bottom:72px;transform:none;max-width:none}
+  .exp-progress{top:auto;bottom:26px;right:24px;flex-direction:row}
+  .exp-hint{left:24px;transform:none}
+}
+@media (max-width:640px){
+  .route{grid-template-columns:1fr}
+  .ports{grid-template-columns:1fr}
+  .q-claims{grid-template-columns:1fr}
+  .hero-side{flex-direction:column;align-items:flex-start}
+  .hero-card{max-width:none}
+  .f-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .con-actions .btn{padding:15px 20px}
+}
+
+/* ============ REDUCED MOTION ============ */
+.no-motion .rv{opacity:1;transform:none}
+.no-motion #inicio h1 .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .rv{opacity:1!important;transform:none!important}
+  #inicio h1 .w>span{transform:none!important}
+  .mq-track{animation:none}
+  /* La Expedición sin animación: los 4 capítulos apilados como contenido estático */
+  #expedicion{height:auto}
+  .exp-stage{position:static;height:auto;padding:80px 24px}
+  .exp-cap{position:static;opacity:1!important;transform:none!important;
+    margin:0 auto 60px;max-width:560px;pointer-events:auto}
+  #expDots,#expHint{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ================= HEADER ================= -->
+<header id="hdr">
+  <a class="brand" href="#inicio" aria-label="G&G Elcano — inicio">
+    <span class="brand-mark" aria-hidden="true"><span>G&amp;G</span></span>
+    <span class="brand-name">ELCANO</span>
+  </a>
+  <nav class="main" aria-label="Principal">
+    <a href="#quienes">Quiénes somos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#expedicion">La Expedición</a>
+    <a href="#metodo">Cómo trabajamos</a>
+    <a class="nav-cta" href="#contacto">Hablamos</a>
+  </nav>
+  <button id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav id="mnav" aria-label="Menú móvil">
+  <a href="#quienes">Quiénes somos</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#expedicion">La Expedición</a>
+  <a href="#metodo">Cómo trabajamos</a>
+  <a href="#contacto">Hablamos</a>
+  <div class="mnav-foot">G&amp;G ELCANO · BIZKAIA · 43°15′N 2°55′O</div>
+</nav>
+
+<main id="contenido">
+
+<!-- ================= HERO ================= -->
+<section id="inicio" aria-label="Presentación">
+  <canvas id="chartC" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">Estudio digital · Bizkaia</p>
+      <h1 id="heroTitle">Tecnología con <em>rumbo</em> para tu negocio.</h1>
+      <p class="hero-lead">Diseñamos webs profesionales para negocios locales, construimos
+        aplicaciones a medida y montamos sistemas de reservas que atienden solos, con
+        inteligencia artificial. Tú te dedicas a lo tuyo; del resto nos ocupamos nosotros.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-azul" href="#contacto">Pide tu propuesta
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#expedicion">La Expedición</a>
+      </div>
+      <div class="hero-trust" role="list">
+        <span role="listitem"><b>Propuesta real</b> antes de pagar</span>
+        <span role="listitem"><b>0</b> permanencia</span>
+        <span role="listitem"><b>RGPD</b> de serie</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <!-- rosa de los vientos -->
+      <svg class="rosa spin" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" stroke="#b08d57" stroke-width="1" opacity=".5"/>
+        <circle cx="100" cy="100" r="78" stroke="#b08d57" stroke-width=".7" opacity=".35" stroke-dasharray="2 5"/>
+        <circle cx="100" cy="100" r="30" stroke="#223f83" stroke-width=".8" opacity=".5"/>
+        <g fill="#223f83">
+          <path d="M100 8 L107 93 L100 100 L93 93 Z" opacity=".9"/>
+          <path d="M100 192 L107 107 L100 100 L93 107 Z" opacity=".45"/>
+          <path d="M8 100 L93 93 L100 100 L93 107 Z" opacity=".45"/>
+          <path d="M192 100 L107 93 L100 100 L107 107 Z" opacity=".45"/>
+        </g>
+        <g fill="#b08d57" opacity=".6">
+          <path d="M165 35 L104 96 L100 100 L104 104 Z" transform="rotate(0 100 100)"/>
+          <path d="M35 35 L96 96 L100 100 L96 104 Z"/>
+          <path d="M35 165 L96 104 L100 100 L104 104 Z"/>
+          <path d="M165 165 L104 104 L100 100 L104 96 Z"/>
+        </g>
+        <circle cx="100" cy="100" r="4.5" fill="#223f83"/>
+      </svg>
+      <div class="hero-card">
+        <dl>
+          <div><dt>BASE</dt><dd>Bizkaia, España</dd></div>
+          <div><dt>FLOTA</dt><dd>Webs · Apps · IA</dd></div>
+          <div><dt>RUMBO</dt><dd>1519 → 2026</dd></div>
+          <div><dt>IDIOMAS</dt><dd>Castellano · Euskera</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Navegar</div>
+</section>
+
+<!-- ================= MARQUESINA ================= -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-track">
+    <span>Webs profesionales</span><span>Apps a medida</span><span>Reservas con IA</span>
+    <span>Propuesta real sin compromiso</span><span>Sin permanencia</span><span>Castellano y euskera</span>
+    <span>Cumplimiento RGPD</span><span>Bizkaia · 43°15′N 2°55′O</span>
+    <span>Webs profesionales</span><span>Apps a medida</span><span>Reservas con IA</span>
+    <span>Propuesta real sin compromiso</span><span>Sin permanencia</span><span>Castellano y euskera</span>
+    <span>Cumplimiento RGPD</span><span>Bizkaia · 43°15′N 2°55′O</span>
+  </div>
+</div>
+
+<!-- ================= QUIÉNES SOMOS ================= -->
+<section id="quienes" class="sec" aria-labelledby="quienes-t">
+  <div class="sec-inner">
+    <div class="q-left rv rv-l">
+      <p class="label">01 · Bitácora</p>
+      <h2 class="display" id="quienes-t">Un estudio pequeño con una ambición <em>enorme</em>.</h2>
+      <div class="q-rule" aria-hidden="true"></div>
+      <div class="coords">
+        <span>43°15′N · 2°55′O <i>— Bizkaia, España</i></span>
+        <span>G&amp;G ELCANO <i>— estudio digital</i></span>
+      </div>
+    </div>
+    <div class="q-right rv rv-r">
+      <p>G&amp;G Elcano es un estudio digital de Bizkaia. Hacemos una cosa y la hacemos bien:
+        <b>tecnología que trae clientes a negocios locales</b> — la web con la que te encuentra Google,
+        la aplicación que te quita trabajo y el sistema de reservas que atiende cuando tú no puedes.</p>
+      <p>Trabajamos al revés que casi todo el mundo: <b>primero te enseñamos el trabajo hecho y
+        después decides si quieres pagarlo</b>. Sin reuniones eternas, sin permanencias ni
+        ataduras. En castellano o en euskera, como prefieras.</p>
+      <div class="q-claims">
+        <div><strong>Trabajo primero</strong><small>Te enseñamos una propuesta real de tu web antes de cobrarte un euro.</small></div>
+        <div><strong>Mes a mes</strong><small>Sin contratos de permanencia. Te quedas porque quieres, no porque firmaste.</small></div>
+        <div><strong>Trato local</strong><small>Estamos en Bizkaia y atendemos en castellano y euskera.</small></div>
+        <div><strong>Legalidad de serie</strong><small>RGPD, LSSI y accesibilidad europea incluidos en cada proyecto.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS / FLOTA ================= -->
+<section id="servicios" class="sec dark" aria-labelledby="servicios-t">
+  <div class="sec-inner">
+    <p class="label rv">02 · La flota</p>
+    <h2 class="display rv" id="servicios-t">Tres naves, <em>un mismo rumbo</em>: que tu negocio venda más.</h2>
+    <p class="lead rv">Cada proyecto embarca en la nave que necesita. Muchos acaban navegando con las tres.</p>
+    <div class="fleet">
+      <article class="ship rv">
+        <p class="ship-num">I</p>
+        <h3>Webs profesionales</h3>
+        <p>Tu negocio, fácil de encontrar. Diseñamos, alojamos y mantenemos la web que tus clientes
+          ven cuando te buscan en Google — y también cuando preguntan a una IA.</p>
+        <ul>
+          <li>Diseño a medida, impecable en el móvil</li>
+          <li>Google Maps, contacto directo y dominio propio</li>
+          <li>Alojamiento, SSL y mantenimiento incluidos</li>
+          <li>Cumplimiento legal europeo y español</li>
+        </ul>
+        <span class="badge">El núcleo de la flota</span>
+      </article>
+      <article class="ship rv">
+        <p class="ship-num">II</p>
+        <h3>Apps a medida</h3>
+        <p>Cuando una web no basta. Herramientas hechas para tu forma de trabajar:
+          paneles de gestión, automatizaciones y aplicaciones que te ahorran horas cada semana.</p>
+        <ul>
+          <li>Desarrollo a medida, sin plantillas</li>
+          <li>Pensadas para tu operativa real</li>
+          <li>De la idea al primer prototipo, rápido</li>
+          <li>Evolucionan contigo, mes a mes</li>
+        </ul>
+        <span class="badge">Construcción a medida</span>
+      </article>
+      <article class="ship rv">
+        <p class="ship-num">III</p>
+        <h3>Reservas autónomas con IA</h3>
+        <p>Tus clientes reservan solos, por web o por teléfono, y todo cae en un único panel.
+          La IA atiende, reserva y filtra; solo te pasa lo que de verdad necesita una persona.</p>
+        <ul>
+          <li>Reservas por web, disponibles 24/7</li>
+          <li>Atención telefónica con IA, en lanzamiento</li>
+          <li>Un único panel para todo el negocio</li>
+          <li>El asistente se identifica siempre como IA</li>
+        </ul>
+        <span class="badge">Web hoy · Voz en lanzamiento</span>
+      </article>
+    </div>
+    <p class="fleet-note rv">Lo que <b>no</b> hacemos (todavía): campañas de anuncios, SEO “mágico”
+      ni gestión de redes sociales. Preferimos hacer pocas cosas y hacerlas de verdad.</p>
+  </div>
+</section>
+
+<!-- ================= LA EXPEDICIÓN: intro ================= -->
+<section class="exp-intro sec" aria-labelledby="exp-t" id="expedicion-intro">
+  <div class="sec-inner">
+    <p class="label rv">03 · La Expedición</p>
+    <h2 class="display rv" id="exp-t">¿Por qué <em>Elcano</em>?</h2>
+    <p class="lead rv">En 1519 una expedición zarpó para intentar lo que nadie había logrado:
+      dar la vuelta al mundo. La terminó un marino vasco. Sigue bajando — la historia se cuenta sola.</p>
+  </div>
+</section>
+
+<!-- ================= LA EXPEDICIÓN: partículas ================= -->
+<section id="expedicion" aria-label="La primera vuelta al mundo, contada con partículas">
+  <div class="exp-stage" id="expStage">
+    <canvas id="expCanvas" aria-hidden="true"></canvas>
+
+    <div class="exp-cap" data-ch="0">
+      <span class="k">Capítulo I · 1519</span>
+      <h3>Zarpa la expedición</h3>
+      <p>Cinco naves y 239 hombres salen de Sanlúcar de Barrameda buscando una ruta
+        que no aparecía en ningún mapa. Nadie sabía si era posible.</p>
+    </div>
+    <div class="exp-cap" data-ch="1">
+      <span class="k">Capítulo II · La nao Victoria</span>
+      <h3>Un barco pequeño, una idea enorme</h3>
+      <p>De las cinco naves, solo una completó el viaje. No la más grande
+        ni la más rápida: la que siguió navegando cuando las demás se quedaron.</p>
+    </div>
+    <div class="exp-cap" data-ch="2">
+      <span class="k">Capítulo III · 1522</span>
+      <h3>La primera vuelta al mundo</h3>
+      <p>Tres años después, 18 hombres regresan al mando de Juan Sebastián Elcano.
+        El rey le concedió un escudo de armas con un globo terráqueo y una leyenda:
+        <em>Primus circumdedisti me</em> — «fuiste el primero en rodearme».</p>
+    </div>
+    <div class="exp-cap" data-ch="3">
+      <span class="k">Capítulo IV · Hoy</span>
+      <h3>La misma ambición</h3>
+      <p>G&amp;G Elcano existe para eso: llevar a los negocios locales a dar
+        la vuelta al mundo digital. Tu negocio es la siguiente expedición.</p>
+    </div>
+
+    <div class="exp-progress" id="expDots" aria-hidden="true">
+      <span class="on"></span><span></span><span></span><span></span>
+    </div>
+    <div class="exp-hint" id="expHint" aria-hidden="true">Sigue navegando</div>
+  </div>
+</section>
+
+<!-- ================= CÓMO TRABAJAMOS ================= -->
+<section id="metodo" class="sec" aria-labelledby="metodo-t">
+  <div class="sec-inner">
+    <p class="label rv">04 · El rumbo</p>
+    <h2 class="display rv" id="metodo-t">Cómo trabajamos: <em>sin sorpresas</em>, sin letra pequeña.</h2>
+    <div class="route">
+      <div class="step rv">
+        <div class="step-dot">i</div>
+        <h3>Nos cuentas tu negocio</h3>
+        <p>Con el nombre nos basta. Nosotros buscamos el resto: fotos, datos públicos, lo que ya existe de ti en internet.</p>
+      </div>
+      <div class="step rv">
+        <div class="step-dot">ii</div>
+        <h3>Te enseñamos una propuesta real</h3>
+        <p>En pocos días tienes un enlace con tu web hecha, con tus datos de verdad. No un boceto: tu web.</p>
+      </div>
+      <div class="step rv">
+        <div class="step-dot">iii</div>
+        <h3>Solo pagas si te convence</h3>
+        <p>La ves, la tocas y decides. Si no te convence, aquí no ha pasado nada.</p>
+      </div>
+      <div class="step rv">
+        <div class="step-dot">iv</div>
+        <h3>Navegamos contigo</h3>
+        <p>Cuota mensual sin permanencia y, según el plan, un único pago inicial de puesta en marcha. El precio exacto, contigo y por adelantado.</p>
+      </div>
+    </div>
+    <p class="metodo-pull rv">«Trabajamos antes de cobrar. Solo pagas cuando la ves,
+      la tocas y la apruebas.»</p>
+  </div>
+</section>
+
+<!-- ================= SECTORES ================= -->
+<section id="sectores" class="sec" aria-labelledby="sectores-t">
+  <div class="sec-inner">
+    <p class="label rv">05 · Puertos donde atracamos</p>
+    <h2 class="display rv" id="sectores-t">Negocios locales, de <em>Bizkaia</em> y alrededores.</h2>
+    <p class="lead rv">Cada sector necesita cosas distintas de su web. Estas son las aguas que mejor conocemos.</p>
+    <div class="ports">
+      <div class="port rv"><h3><i>P·01</i>Hostelería</h3><p>Carta digital, reservas online, alérgenos y pedidos para llevar.</p></div>
+      <div class="port rv"><h3><i>P·02</i>Belleza y peluquería</h3><p>Reservas 24/7 con recordatorio, galería de trabajos y bonos regalo.</p></div>
+      <div class="port rv"><h3><i>P·03</i>Talleres y servicios</h3><p>Cita previa, recordatorios de ITV y canal directo para urgencias.</p></div>
+      <div class="port rv"><h3><i>P·04</i>Salud y profesionales</h3><p>Citas sincronizadas, formularios guiados y presencia que da confianza.</p></div>
+      <div class="port rv"><h3><i>P·05</i>Comercio local</h3><p>Catálogo visible en Google y reserva de producto sin fricción.</p></div>
+      <div class="port rv"><h3><i>P·06</i>Deporte y fitness</h3><p>Horarios de clases, gestión de bonos y captación de nuevos socios.</p></div>
+    </div>
+    <p class="ports-note rv">Sin nombres inventados ni cifras hinchadas: enséñanos tu negocio y te enseñamos lo que haríamos con él.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="sec" aria-labelledby="contacto-t">
+  <div class="sec-inner">
+    <div class="rv rv-l">
+      <p class="label">06 · Zarpamos</p>
+      <h2 class="display" id="contacto-t">Dinos el nombre de tu negocio. <em>En pocos días lo ves navegar.</em></h2>
+      <p class="lead">Una propuesta real, gratis y sin compromiso. Si nos escribes y luego
+        no sigues, aquí no ha pasado nada.</p>
+    </div>
+    <div class="con-card rv rv-r">
+      <h3>Escríbenos un email y te contestamos</h3>
+      <div class="con-actions">
+        <a class="btn btn-cream" href="mailto:accounting@ggelcano.com?subject=Propuesta%20para%20mi%20negocio&amp;body=Hola%2C%20mi%20negocio%20se%20llama%20">accounting@ggelcano.com
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="con-small">Te respondemos <b>lo antes posible</b>, en días laborables.
+        Tus datos solo se usan para contestarte; no se comparten con nadie.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="f-grid">
+    <div class="f-brand">
+      <span class="brand-mark" aria-hidden="true"><span>G&amp;G</span></span>
+      <span class="f-brand-name">ELCANO</span>
+      <p>Estudio digital en Bizkaia. Webs profesionales, apps a medida y reservas
+        autónomas con IA para negocios locales. Diseñamos, alojamos y mantenemos;
+        tú te dedicas a lo tuyo.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#quienes">Quiénes somos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#expedicion">La Expedición</a></li>
+        <li><a href="#metodo">Cómo trabajamos</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:accounting@ggelcano.com">accounting@ggelcano.com</a></li>
+        <li><a href="https://www.ggelcano.com/" rel="noopener">ggelcano.com</a></li>
+      </ul>
+    </div>
+    <div class="f-col f-legal">
+      <h4>Legal</h4>
+      <details>
+        <summary>Aviso legal</summary>
+        <!-- TODO antes de publicar (LSSI art. 10): completar denominación social,
+             NIF (¿B22677132? confirmar con Sergio) y domicilio fiscal -->
+        <p>Titular: G&amp;G Elcano · Bizkaia, España. Contacto: accounting@ggelcano.com.
+          Los contenidos de esta web tienen carácter informativo. Queda prohibida su
+          reproducción sin autorización del titular.</p>
+      </details>
+      <details>
+        <summary>Privacidad</summary>
+        <p>Solo tratamos los datos que tú nos envías por email, con la única
+          finalidad de responderte y preparar tu propuesta (RGPD y LOPDGDD). No se ceden
+          a terceros. Puedes ejercer tus derechos de acceso, rectificación y supresión
+          escribiendo a accounting@ggelcano.com.</p>
+      </details>
+      <details>
+        <summary>Cookies</summary>
+        <p>Esta web no utiliza cookies de seguimiento ni de análisis. Solo se cargan las
+          tipografías desde Google Fonts.</p>
+      </details>
+    </div>
+  </div>
+  <div class="f-base">
+    <span>© <span id="anio">2026</span> G&amp;G Elcano · Bizkaia, España. Todos los derechos reservados.</span>
+    <span class="mono">43°15′N 2°55′O — DISEÑADO CON OFICIO EN BIZKAIA</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   G&G ELCANO — JS (vanilla, sin dependencias)
+   ============================================================ */
+'use strict';
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (REDUCED) document.documentElement.classList.add('no-motion');
+const FINE = matchMedia('(pointer: fine)').matches;
+
+/* ---------- año del footer ---------- */
+document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* ---------- header inteligente ---------- */
+(function(){
+  const hdr = document.getElementById('hdr');
+  let lastY = 0;
+  function onScroll(){
+    const y = scrollY;
+    hdr.classList.toggle('scrolled', y > 40);
+    hdr.classList.toggle('hide', y > 520 && y > lastY && !document.body.classList.contains('nav-open'));
+    lastY = y;
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ---------- menú móvil ---------- */
+(function(){
+  const burger = document.getElementById('burger');
+  const mnav = document.getElementById('mnav');
+  function setOpen(open){
+    if (open === document.body.classList.contains('nav-open')) return;
+    document.body.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    if (open) mnav.querySelector('a').focus();
+    else burger.focus();
+  }
+  burger.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  /* confinar el foco dentro del menú abierto */
+  mnav.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !document.body.classList.contains('nav-open')) return;
+    const links = mnav.querySelectorAll('a');
+    const first = links[0], last = links[links.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+})();
+
+/* ---------- titular del hero: entrada por palabras ---------- */
+(function(){
+  const h1 = document.getElementById('heroTitle');
+  if (!h1 || REDUCED) { document.getElementById('inicio').classList.add('loaded'); return; }
+  const parts = h1.innerHTML.trim().split(/(<em>.*?<\/em>)/).flatMap(seg => {
+    if (!seg) return [];
+    if (seg.startsWith('<em>')) return [seg];
+    return seg.split(/\s+/).filter(Boolean);
+  });
+  h1.innerHTML = parts.map(p => `<span class="w"><span>${p}</span></span>`).join(' ');
+  h1.querySelectorAll('.w > span').forEach((s,i) => s.style.transitionDelay = (0.25 + i*0.075) + 's');
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.getElementById('inicio').classList.add('loaded')));
+})();
+
+/* ---------- reveals on-scroll ---------- */
+(function(){
+  const els = document.querySelectorAll('.rv');
+  if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  /* stagger automático entre hermanos .rv del mismo contenedor */
+  const groups = new Map();
+  els.forEach(el => {
+    const p = el.parentElement;
+    if (!groups.has(p)) groups.set(p, 0);
+    el.style.transitionDelay = (groups.get(p) * 0.1) + 's';
+    groups.set(p, groups.get(p) + 1);
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -10% 0px'});
+  els.forEach(el => io.observe(el));
+})();
+
+/* ---------- botones magnéticos ---------- */
+(function(){
+  if (REDUCED || !FINE) return;
+  document.querySelectorAll('.btn, .nav-cta').forEach(b => {
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+      b.style.transition = 'transform .1s, background .3s, color .3s, border-color .3s';
+      b.style.transform = `translate(${dx*.16}px, ${dy*.24}px)`;
+    });
+    b.addEventListener('mouseleave', () => {
+      b.style.transition = 'transform .5s cubic-bezier(.22,.61,.36,1), background .3s, color .3s, border-color .3s';
+      b.style.transform = '';
+    });
+  });
+})();
+
+/* ============================================================
+   CANVAS DEL HERO — carta de derrota animada (barato en CPU)
+   ============================================================ */
+(function(){
+  const cv = document.getElementById('chartC');
+  const hero = document.getElementById('inicio');
+  if (!cv || !hero) return;
+  const ctx = cv.getContext('2d');
+  const DPR = Math.min(devicePixelRatio || 1, 1.5);
+  let W = 0, H = 0, grid = null;
+
+  function buildGrid(){
+    grid = document.createElement('canvas');
+    grid.width = W * DPR; grid.height = H * DPR;
+    const g = grid.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    /* retícula de puntos */
+    g.fillStyle = 'rgba(34,63,131,.14)';
+    for (let y = 28; y < H; y += 54)
+      for (let x = 28; x < W; x += 54)
+        g.fillRect(x, y, 1.6, 1.6);
+    /* cruces de carta cada pocas celdas */
+    g.strokeStyle = 'rgba(176,141,87,.32)'; g.lineWidth = 1;
+    for (let y = 28 + 54*3; y < H; y += 54*4)
+      for (let x = 28 + 54*2; x < W; x += 54*5){
+        g.beginPath(); g.moveTo(x-5, y); g.lineTo(x+5, y);
+        g.moveTo(x, y-5); g.lineTo(x, y+5); g.stroke();
+      }
+    /* paralelos sutiles */
+    g.strokeStyle = 'rgba(34,63,131,.07)';
+    for (let y = H*0.22; y < H; y += H*0.26){
+      g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+    }
+  }
+  function resize(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildGrid();
+    if (REDUCED) drawStatic();
+  }
+
+  const ROUTES = [
+    [[-.04,.84],[.16,.7],[.34,.78],[.55,.6],[.74,.68],[1.04,.5]],
+    [[-.04,.26],[.2,.36],[.46,.24],[.72,.34],[1.04,.22]]
+  ];
+  function routePts(r){ return r.map(p => [p[0]*W, p[1]*H]); }
+  function routeLen(pts){
+    const seg = []; let tot = 0;
+    for (let i = 1; i < pts.length; i++){
+      const d = Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
+      seg.push(d); tot += d;
+    }
+    return {seg, tot};
+  }
+  function pointAt(pts, info, d){
+    let acc = 0;
+    for (let i = 0; i < info.seg.length; i++){
+      if (d <= acc + info.seg[i]){
+        const k = (d - acc) / info.seg[i];
+        return [pts[i][0] + (pts[i+1][0]-pts[i][0])*k, pts[i][1] + (pts[i+1][1]-pts[i][1])*k];
+      }
+      acc += info.seg[i];
+    }
+    return pts[pts.length-1];
+  }
+  function drawRoute(pts, dashOff, alpha){
+    ctx.strokeStyle = `rgba(176,141,87,${alpha})`;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 8]); ctx.lineDashOffset = dashOff;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke(); ctx.setLineDash([]);
+    /* waypoints */
+    ctx.fillStyle = 'rgba(34,63,131,.4)';
+    for (let i = 1; i < pts.length-1; i++){
+      ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 2.4, 0, 7); ctx.fill();
+    }
+  }
+  function drawStatic(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(grid, 0, 0, W, H);
+    ROUTES.forEach(r => drawRoute(routePts(r), 0, .4));
+  }
+
+  resize(); addEventListener('resize', resize);
+  if (REDUCED){ drawStatic(); return; }
+
+  let active = true;
+  new IntersectionObserver(es => es.forEach(en => active = en.isIntersecting), {threshold:.02}).observe(hero);
+
+  (function loop(t){
+    requestAnimationFrame(loop);
+    if (!active || W < 2) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(grid, 0, 0, W, H);
+    ROUTES.forEach((r, idx) => {
+      const pts = routePts(r), info = routeLen(pts);
+      drawRoute(pts, -t * 0.012, .42);
+      /* punto que navega la derrota */
+      const d = ((t * (0.028 + idx*0.012)) % info.tot);
+      const [px, py] = pointAt(pts, info, d);
+      const pulse = 3 + Math.sin(t*0.004 + idx*2) * 1.2;
+      ctx.fillStyle = '#223f83';
+      ctx.beginPath(); ctx.arc(px, py, 3, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(34,63,131,.3)';
+      ctx.beginPath(); ctx.arc(px, py, 6 + pulse, 0, 7); ctx.stroke();
+    });
+  })(0);
+})();
+
+/* ============================================================
+   LA EXPEDICIÓN — motor de partículas (1519 → nao → 1522 → G&G)
+   ============================================================ */
+(function(){
+  const wrap = document.getElementById('expedicion');
+  const stage = document.getElementById('expStage');
+  const cv = document.getElementById('expCanvas');
+  if (!wrap || !cv) return;
+  /* reduced-motion: sin canvas ni pin, pero la historia se queda como contenido estático
+     (el CSS de @media (prefers-reduced-motion) apila los .exp-cap) */
+  if (REDUCED){ cv.remove(); wrap.style.height = 'auto'; return; }
+  const ctx = cv.getContext('2d');
+  let MOBILE = innerWidth < 880;
+  const N = MOBILE ? 1100 : 2200;
+  const DPR = Math.min(devicePixelRatio || 1, 1.5);
+  let W = 0, H = 0, cx = 0, cy = 0, scale = 1;
+
+  /* paleta náutica por capítulo: pergamino → noche → abismo → azul marca */
+  const CH_BG = [[244,239,226],[16,28,60],[7,13,32],[34,63,131]];
+  const CH_FG = ['#223f83', '#c9b07e', '#d8c294', '#f4efe2'];
+  const CH_DARK = [false, true, true, true];
+
+  /* ---------- formas de capítulo (offscreen 360x300) ---------- */
+  const OW = 360, OH = 300;
+  function shapeText(t, size, font){
+    return o => {
+      o.font = `bold ${size}px ${font}`;
+      o.textAlign = 'center'; o.textBaseline = 'middle';
+      o.fillText(t, OW/2, OH/2);
+    };
+  }
+  /* nao Victoria: casco + castillos + 3 mástiles + velas + bauprés */
+  function shapeNao(o){
+    /* casco (proa a la derecha) */
+    o.beginPath();
+    o.moveTo(52,198); o.lineTo(308,198); o.lineTo(282,244); o.lineTo(84,244); o.closePath(); o.fill();
+    /* castillo de popa (izquierda, alto) y de proa */
+    o.fillRect(56,162,62,36);
+    o.fillRect(252,172,52,26);
+    /* bauprés inclinado en proa */
+    o.save(); o.translate(300,178); o.rotate(-0.38); o.fillRect(0,-4,58,8); o.restore();
+    /* mástiles: mayor, trinquete (proa), mesana (popa) */
+    o.fillRect(176,58,9,140);   /* mayor */
+    o.fillRect(243,86,8,112);   /* trinquete */
+    o.fillRect(112,92,8,106);   /* mesana */
+    /* vela mayor (cuadra, con panza) */
+    o.beginPath();
+    o.moveTo(136,78); o.quadraticCurveTo(181,66,226,78);
+    o.lineTo(232,148); o.quadraticCurveTo(181,164,130,148); o.closePath(); o.fill();
+    /* vela del trinquete */
+    o.beginPath();
+    o.moveTo(214,98); o.quadraticCurveTo(247,90,280,98);
+    o.lineTo(284,150); o.quadraticCurveTo(247,160,210,150); o.closePath(); o.fill();
+    /* vela latina de mesana (triángulo) */
+    o.beginPath();
+    o.moveTo(86,104); o.lineTo(142,110); o.lineTo(112,176); o.closePath(); o.fill();
+    /* grímpola en el mayor */
+    o.beginPath(); o.moveTo(180,46); o.lineTo(208,53); o.lineTo(180,60); o.closePath(); o.fill();
+  }
+  /* logo G&G: marco + letras (cierre de la historia) */
+  function shapeLogo(o){
+    o.lineWidth = 13;
+    o.strokeRect(102,44,156,156);
+    o.font = 'bold 76px Arial, Helvetica, sans-serif';
+    o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.fillText('G&G', 180, 120);
+    o.font = 'bold 38px Arial, Helvetica, sans-serif';
+    o.fillText('ELCANO', 180, 246);
+  }
+  const SHAPES = [
+    shapeText('1519', 128, 'Georgia, serif'),
+    shapeNao,
+    shapeText('1522', 128, 'Georgia, serif'),
+    shapeLogo
+  ];
+  function sample(draw){
+    const oc = document.createElement('canvas'); oc.width = OW; oc.height = OH;
+    const o = oc.getContext('2d');
+    o.fillStyle = '#000'; o.strokeStyle = '#000';
+    draw(o);
+    const d = o.getImageData(0, 0, OW, OH).data, pts = [];
+    for (let y = 0; y < OH; y += 3)
+      for (let x = 0; x < OW; x += 3)
+        if (d[(y*OW + x)*4 + 3] > 128) pts.push([x - OW/2, y - OH/2]);
+    if (!pts.length) pts.push([0, 0]); /* canvas readback bloqueado: evita TypeError en setTargets */
+    return pts;
+  }
+  const targets = SHAPES.map(sample);
+
+  /* ---------- poses del barco para el tránsito (dibujadas, sin sprites) ---------- */
+  function poseVelaHinchada(o){
+    /* casco */
+    o.beginPath();
+    o.moveTo(92,206); o.lineTo(268,206); o.lineTo(244,248); o.lineTo(114,248); o.closePath(); o.fill();
+    /* mástil */
+    o.fillRect(174,76,9,132);
+    /* vela mayor hinchada hacia proa (derecha) */
+    o.beginPath();
+    o.moveTo(184,86); o.quadraticCurveTo(262,108,252,184);
+    o.lineTo(184,176); o.closePath(); o.fill();
+    /* foque */
+    o.beginPath();
+    o.moveTo(172,96); o.lineTo(112,182); o.lineTo(172,182); o.closePath(); o.fill();
+    /* grímpola */
+    o.beginPath(); o.moveTo(178,64); o.lineTo(204,71); o.lineTo(178,78); o.closePath(); o.fill();
+  }
+  function poseEscorado(o){
+    /* mismo barco, escorado sobre una ola */
+    o.save();
+    o.translate(180,170); o.rotate(0.17); o.translate(-180,-170);
+    o.beginPath();
+    o.moveTo(96,202); o.lineTo(264,202); o.lineTo(242,242); o.lineTo(118,242); o.closePath(); o.fill();
+    o.fillRect(174,74,9,130);
+    o.beginPath();
+    o.moveTo(184,86); o.quadraticCurveTo(250,112,244,180);
+    o.lineTo(184,172); o.closePath(); o.fill();
+    o.beginPath();
+    o.moveTo(172,96); o.lineTo(118,178); o.lineTo(172,178); o.closePath(); o.fill();
+    o.restore();
+    /* ola bajo el casco: tres crestas */
+    o.beginPath(); o.arc(112,262,24,Math.PI,0); o.fill();
+    o.beginPath(); o.arc(182,266,26,Math.PI,0); o.fill();
+    o.beginPath(); o.arc(252,262,24,Math.PI,0); o.fill();
+  }
+  const boatPts = [sample(poseVelaHinchada), sample(poseEscorado)];
+
+  /* ---------- timeline de segmentos (scroll 0..1) ---------- */
+  const SEG = [
+    {type:'ch',  i:0, a:0,    b:.15},
+    {type:'fly', i:0, a:.15,  b:.28},
+    {type:'ch',  i:1, a:.28,  b:.42},
+    {type:'fly', i:1, a:.42,  b:.55},
+    {type:'ch',  i:2, a:.55,  b:.69},
+    {type:'fly', i:2, a:.69,  b:.82},
+    {type:'ch',  i:3, a:.82,  b:1.01}
+  ];
+  function segAt(p){ for (const s of SEG) if (p >= s.a && p < s.b) return s; return SEG[SEG.length-1]; }
+  function wantAt(p){
+    const sg = segAt(p);
+    return sg.type === 'ch' ? sg.i
+      : (((p - sg.a)/(sg.b - sg.a)) > .5 ? Math.min(3, sg.i + 1) : sg.i);
+  }
+
+  /* ---------- partículas ---------- */
+  const P = Array.from({length:N}, () => ({
+    x:(Math.random()-.5)*600, y:(Math.random()-.5)*500,
+    vx:0, vy:0, tx:0, ty:0,
+    s:.7 + Math.random()*1.7,
+    ph:Math.random()*6.28
+  }));
+  let curKey = '', dispCh = -1, flying = false, flyT0 = 0, flyDir = 1;
+  const gcd = (a,b) => b ? gcd(b, a % b) : a;
+  function setTargets(pts, mirror){
+    /* paso coprimo con pts.length: si no, solo se cubre una fracción de los puntos
+       del glifo (p. ej. '1519' muestrea 903 = 7×129 puntos → con paso 7 fijo solo
+       129 objetivos y la cifra queda ilegible) */
+    let st = 7;
+    while (gcd(st, pts.length) !== 1) st++;
+    P.forEach((p,i) => {
+      const t = pts[(i*st) % pts.length];
+      p.tx = mirror ? -t[0] : t[0]; p.ty = t[1];
+    });
+  }
+  const dots = document.querySelectorAll('#expDots span');
+  function setDots(ch){ dots.forEach((s,i) => s.classList.toggle('on', i <= ch)); }
+
+  /* ---------- resize / gating ---------- */
+  function resize(){
+    MOBILE = innerWidth < 880; /* el CSS cambia el layout en 880px: recalcular siempre */
+    W = stage.clientWidth; H = stage.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cx = W * (MOBILE ? .5 : .58);
+    cy = H * (MOBILE ? .42 : .5);
+    scale = Math.min(W/(MOBILE ? 420 : 760), H/520) * (MOBILE ? 1.05 : 1.35);
+  }
+  resize(); addEventListener('resize', resize);
+  let active = false;
+  new IntersectionObserver(es => es.forEach(en => active = en.isIntersecting), {threshold:.02}).observe(wrap);
+
+  /* ---------- fondo interpolado ----------
+     stops con un azul intermedio saturado para que el pergamino→noche
+     no atraviese grises desaturados, y con la transición acortada */
+  const lerp = (a,b,k) => a + (b-a)*k;
+  const BG_STOPS = [
+    [0,   CH_BG[0]],        /* pergamino */
+    [.10, CH_BG[0]],        /* el capítulo I entero sobre pergamino (contraste del 1519) */
+    [.20, [90,112,176]],    /* azul medio saturado (keyframe anti-gris) */
+    [.30, CH_BG[1]],        /* noche */
+    [.62, CH_BG[2]],        /* abismo */
+    [1,   CH_BG[3]]         /* azul marca */
+  ];
+  function bgAt(p){
+    let i = 0;
+    while (i < BG_STOPS.length - 2 && p > BG_STOPS[i+1][0]) i++;
+    const A = BG_STOPS[i], B = BG_STOPS[i+1];
+    const k = Math.max(0, Math.min(1, (p - A[0]) / (B[0] - A[0])));
+    return [lerp(A[1][0],B[1][0],k), lerp(A[1][1],B[1][1],k), lerp(A[1][2],B[1][2],k)];
+  }
+
+  /* ---------- loop ---------- */
+  const caps = [...document.querySelectorAll('.exp-cap')];
+  const hint = document.getElementById('expHint');
+  (function loop(t){
+    requestAnimationFrame(loop);
+    if (!active) return;
+    if (W < 2 || H < 2) resize();
+    const r = wrap.getBoundingClientRect();
+    const total = r.height - H;
+    const p = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
+
+    const want = wantAt(p);
+    if (dispCh === -1) dispCh = want;
+
+    /* cambio de capítulo → tránsito navegado (700 ms reales) */
+    if (!flying && want !== dispCh){
+      flying = true; flyT0 = t; flyDir = want > dispCh ? 1 : -1;
+      dispCh = want;
+    }
+
+    let ax = cx, ay = cy, as = scale, fg = CH_FG[dispCh], k = .07, damp = .84, trail = false;
+    if (flying){
+      const ft = (t - flyT0) / 700;
+      if (ft >= 1){
+        flying = false;
+        const nowW = wantAt(p);
+        if (nowW !== dispCh){ dispCh = nowW; curKey = ''; }
+      } else {
+        /* cabeceo: alterna vela hinchada / escorado a mitad del tránsito (350 ms cada pose) */
+        const pose = Math.floor((t - flyT0) / 350) % 2;
+        const mirror = flyDir < 0;
+        const key = 'fly' + pose + (mirror ? 'm' : '');
+        if (key !== curKey){ curKey = key; setTargets(boatPts[pose], mirror); }
+        ax = cx + Math.sin(ft*Math.PI) * W * .13 * flyDir;
+        ay = cy - Math.sin(ft*Math.PI*2) * H * .04 + Math.sin(t*.009) * 7;
+        as = scale * .72; k = .12; damp = .86; trail = true;
+        fg = CH_FG[dispCh];
+      }
+    }
+    if (!flying){
+      const key = 'ch' + dispCh;
+      if (key !== curKey){ curKey = key; setTargets(targets[dispCh], false); }
+    }
+    setDots(dispCh);
+
+    /* fondo */
+    const [br, bg2, bb] = bgAt(p);
+    stage.style.background = `rgb(${br|0},${bg2|0},${bb|0})`;
+    stage.classList.toggle('dark-ch', CH_DARK[dispCh]);
+    hint.style.opacity = p < .045 ? 1 : 0;
+
+    /* captions: visibles solo en el centro de su capítulo */
+    caps.forEach((c,i) => {
+      const sc = SEG.find(x => x.type === 'ch' && x.i === i);
+      const center = (sc.a + sc.b) / 2, d = Math.abs(p - center);
+      const a2 = Math.max(0, 1 - d*9);
+      c.style.opacity = a2;
+      c.style.transform = (MOBILE ? '' : 'translateY(-50%) ') + `translateY(${(1-a2)*18}px)`;
+    });
+
+    /* partículas (estela durante el tránsito) */
+    if (trail){ ctx.fillStyle = `rgba(${br|0},${bg2|0},${bb|0},.28)`; ctx.fillRect(0,0,W,H); }
+    else ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = fg;
+    const time = t * .001;
+    for (const q of P){
+      const wob = Math.sin(time*1.4 + q.ph) * 1.6;
+      q.vx = (q.vx + (q.tx*as + ax - q.x) * k) * damp;
+      q.vy = (q.vy + (q.ty*as + ay - q.y) * k) * damp;
+      q.x += q.vx; q.y += q.vy;
+      ctx.fillRect(q.x + wob, q.y + Math.cos(time + q.ph)*1.6, q.s, q.s);
+    }
+  })(0);
+})();
+</script>
+</body>
+</html>
