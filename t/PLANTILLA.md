@@ -26,7 +26,7 @@ Cada tarjeta es una carpeta con un único `index.html` autocontenido (HTML + CSS
 
    Atajo: `sed -i 's/Jonan/María/g; s|/t/jonan/|/t/maria/|g' t/maria/index.html` y repasar el cargo a mano.
 
-4. **Publica** (commit + deploy a Pages). La tarjeta queda en `https://ggelcano-web.pages.dev/t/maria/` y el QR apunta ahí automáticamente.
+4. **Publica** (commit + deploy a Pages). La tarjeta queda en `https://www.ggelcano.com/t/maria/` y el QR apunta ahí automáticamente.
 
 ## Notas
 
