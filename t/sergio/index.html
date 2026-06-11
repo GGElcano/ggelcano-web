@@ -265,7 +265,7 @@ function vcard(){
   const L = [
     'BEGIN:VCARD',
     'VERSION:3.0',
-    'N:;' + NOMBRE + ';;;',
+    'N:' + NOMBRE.split(' ').slice(1).join(' ') + ';' + NOMBRE.split(' ')[0] + ';;;',
     'FN:' + NOMBRE,
     'ORG:G&G Elcano',
     'TITLE:' + CARGO,
