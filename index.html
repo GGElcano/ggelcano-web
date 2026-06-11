@@ -57,7 +57,7 @@
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
   font-family:var(--sans);color:var(--ink);background:var(--paper);
   line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
@@ -121,10 +121,13 @@ body.nav-open #burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg
 #mnav{
   position:fixed;inset:0;z-index:125;background:var(--noche);
   display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,9vw,80px);gap:6px;
-  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+  opacity:0;visibility:hidden;
+  /* visibility se esconde tras el fade al cerrar, pero aparece al instante al
+     abrir: si no, el focus() del primer enlace falla (el menú aún computa hidden) */
+  transition:opacity .45s var(--ease),visibility 0s .45s;
 }
 body.nav-open{overflow:hidden}
-body.nav-open #mnav{opacity:1;visibility:visible}
+body.nav-open #mnav{opacity:1;visibility:visible;transition:opacity .45s var(--ease),visibility 0s}
 #mnav a{
   color:var(--cream);text-decoration:none;font-family:var(--serif);
   font-size:clamp(30px,8vw,44px);font-weight:560;padding:8px 0;
@@ -394,7 +397,9 @@ h2.display em,h1 em{font-style:italic;font-weight:560;color:var(--azul)}
 .con-small b{color:var(--gold-light);font-weight:600}
 
 /* ============ FOOTER ============ */
-footer{background:var(--abismo);color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 36px}
+/* un punto más claro que el --abismo de #contacto: el footer-reveal necesita
+   separación tonal entre los dos planos para leerse */
+footer{background:#0b1430;color:#aeb6cf;padding:70px clamp(20px,5vw,64px) 36px}
 .f-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1.4fr;gap:clamp(28px,4vw,60px)}
 .f-brand .brand-mark{width:42px;height:42px}
 .f-brand .brand-mark span{font-size:16px}
@@ -479,6 +484,10 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
   #burger{display:block}
 }
 @media (max-width:980px){
+  /* los reveals laterales inflan el layout viewport móvil (translateX cuenta
+     como overflow) y dejaban el burger medio fuera de pantalla: en móvil
+     entran en vertical */
+  .rv-l,.rv-r{transform:translateY(38px)}
   .hero-grid{grid-template-columns:1fr}
   .hero-side{flex-direction:row;justify-content:flex-start;align-items:center;gap:30px}
   .rosa{width:110px}
@@ -532,6 +541,105 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
     margin:0 auto 60px;max-width:560px;pointer-events:auto}
   #expDots,#expHint{display:none}
 }
+
+/* ============================================================
+   ULTRAMOTION — capa de movimiento premium.
+   TODO cuelga de html.um-on / html.um-foot: clases que solo pone
+   el JS en desktop con puntero fino y sin reduced-motion.
+   Sin esas clases, la hoja anterior manda tal cual.
+   ============================================================ */
+
+/* P1.1 — el motor inercial llama a scrollTo() por frame: el smooth nativo
+   crearía gelatina, se neutraliza solo cuando el motor está vivo */
+html.um-on{scroll-behavior:auto}
+
+/* ---------- P1.2 cursor personalizado ---------- */
+#cc{position:fixed;inset:0;pointer-events:none;z-index:500;opacity:0;transition:opacity .35s}
+#cc.cc-live{opacity:1}
+#cc.cc-hidden{opacity:0}
+.cc-dot{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--azul)}
+.cc-ring{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--gold);display:grid;place-items:center;
+  transition:width .35s var(--ease-out),height .35s var(--ease-out),border-color .3s,background .3s}
+.cc-glyph{font-size:12px;color:var(--gold-light);opacity:0;transition:opacity .25s}
+#cc.cc-anchor .cc-ring{width:48px;height:48px}
+#cc.cc-anchor .cc-glyph{opacity:1}
+#cc.cc-link .cc-ring{width:56px;height:56px;background:rgba(176,141,87,.1)}
+#cc.cc-link .cc-glyph{opacity:0}
+#cc.cc-dark .cc-dot{background:var(--gold-light)}
+#cc.cc-dark .cc-ring{border-color:var(--gold-light)}
+/* ocultar el nativo solo donde toca */
+html.um-on body,html.um-on a,html.um-on button,html.um-on summary{cursor:none}
+html.um-on input,html.um-on textarea,html.um-on select{cursor:auto}
+/* UM_ON se decide en carga: si la ventana se estrecha después, devolver el
+   cursor nativo y esconder el custom */
+@media (max-width:880px){
+  html.um-on body,html.um-on a,html.um-on button,html.um-on summary{cursor:auto}
+  #cc{display:none}
+}
+
+/* ---------- P1.3a titulares display por palabras (con blur en desktop) ---------- */
+.lw{display:inline-block;opacity:.2;transform:translateY(.18em);
+  transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),filter .9s var(--ease-out)}
+html.um-on .lw{filter:blur(7px)}
+/* en secciones oscuras las palabras fantasma parecían manchas blancas */
+html.um-on .dark .lw,html.um-on #contacto .lw{opacity:.08}
+h2.display.lr-in .lw{opacity:1;transform:none;filter:none}
+/* el blur sangra por arriba/lados: ampliar la ventana del clip (compensada) */
+html.um-on .lr{padding:.12em .14em .14em;margin:-.12em -.14em -.14em}
+@media (prefers-reduced-motion:reduce){.lw{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ---------- P1.3b label y lead más marcados ---------- */
+html.um-on .label.rv{transform:translateY(26px);transition-duration:.8s}
+html.um-on .lead.rv{transform:translateY(52px);transition-duration:1.1s}
+html.um-on .label.rv.in,html.um-on .lead.rv.in{opacity:1;transform:none}
+html.um-on .label.rv::before{transform:scaleX(0);transform-origin:left;
+  transition:transform .9s var(--ease-out) .25s}
+html.um-on .label.rv.in::before{transform:scaleX(1)}
+
+/* ---------- P1.3c flota con entrada 3D escalonada ---------- */
+html.um-on .fleet{perspective:1100px}
+html.um-on .ship.rv{opacity:0;transform:translateY(40px) rotateX(4deg);transform-origin:50% 100%;
+  transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out),border-color .4s,background .4s}
+html.um-on .ship.rv.in{opacity:1;transform:none}
+/* re-declarar el offset decorativo de la tarjeta central (su transform vive en CSS) */
+html.um-on .ship.rv.in:nth-child(2){transform:translateY(30px)}
+/* P2.10: el hover lo compone el JS de tilt (lift + rotateX/Y) */
+html.um-on .ship.rv.in:hover{transform:none}
+html.um-on .ship.rv.in:nth-child(2):hover{transform:translateY(30px)}
+@media (max-width:980px){
+  html.um-on .ship.rv.in:nth-child(2),
+  html.um-on .ship.rv.in:nth-child(2):hover{transform:none}
+}
+
+/* ---------- P1.6 botones magnéticos de doble capa + relleno líquido ---------- */
+html.um-on .um-mag{position:relative;overflow:hidden}
+html.um-on .um-mag-i{display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1;
+  transition:transform .2s var(--ease-out),color .3s}
+html.um-on .con-actions .um-mag-i{width:100%;justify-content:space-between}
+html.um-on .um-mag::before{content:'';position:absolute;inset:-2%;border-radius:50% 50% 0 0;
+  background:var(--noche);transform:translateY(102%);
+  transition:transform .5s var(--ease-out),border-radius .5s var(--ease-out);z-index:0}
+html.um-on .um-mag:hover::before{transform:translateY(0);border-radius:0}
+html.um-on .btn-azul.um-mag:hover{background:var(--azul)}      /* el ::before pone el noche */
+html.um-on .btn-ghost.um-mag::before{background:var(--azul)}
+html.um-on .btn-ghost.um-mag:hover{color:#fff}
+html.um-on .btn-cream.um-mag::before{background:var(--gold-light)}
+html.um-on .btn-gold.um-mag::before{background:rgba(201,176,126,.16)}
+html.um-on a.nav-cta.um-mag::before{background:var(--noche)}
+html.um-on a.nav-cta.um-mag:hover{background:var(--azul)}
+
+/* ---------- P1.7 marquesina reactiva (la mueve el rAF) ---------- */
+html.um-on .mq-track{animation:none}
+
+/* ---------- P1.8 footer reveal ---------- */
+html.um-foot footer{position:fixed;left:0;right:0;bottom:0;z-index:1;
+  border-top:1px solid var(--line-dark)}
+html.um-foot main{position:relative;z-index:2;background:var(--paper);
+  box-shadow:0 36px 70px rgba(7,13,32,.4)}
+
+/* ---------- P2.12 hint "Navegar" imantado ---------- */
+html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
 </style>
 </head>
 <body>
@@ -556,7 +664,16 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
   }catch(e){ if (el && el.parentNode) el.parentNode.removeChild(el); }
 })();
 </script>
-<noscript><style>#intro{display:none}</style></noscript>
+<noscript><style>
+/* sin JS: todo el contenido visible y la expedición como historia estática */
+#intro{display:none}
+.rv{opacity:1;transform:none}
+.lw{opacity:1;transform:none;filter:none}
+#expedicion{height:auto}
+.exp-stage{position:static;height:auto;padding:80px 24px}
+.exp-cap{position:static;opacity:1;transform:none;margin:0 auto 60px;max-width:560px;pointer-events:auto}
+#expDots,#expHint,#expCanvas{display:none}
+</style></noscript>
 
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -661,7 +778,7 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
       <p class="label">01 · Bitácora</p>
       <h2 class="display" id="quienes-t">Un estudio pequeño con una ambición <em>enorme</em>.</h2>
       <div class="q-rule" aria-hidden="true"></div>
-      <div class="coords">
+      <div class="coords" data-px=".4">
         <span>43°15′N · 2°55′O <i>— Bizkaia, España</i></span>
         <span>G&amp;G ELCANO <i>— estudio digital</i></span>
       </div>
@@ -730,7 +847,7 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
         <span class="badge">Web hoy · Voz en lanzamiento</span>
       </article>
     </div>
-    <p class="fleet-note rv">Lo que <b>no</b> hacemos (todavía): campañas de anuncios, SEO “mágico”
+    <p class="fleet-note rv" data-px=".3">Lo que <b>no</b> hacemos (todavía): campañas de anuncios, SEO “mágico”
       ni gestión de redes sociales. Preferimos hacer pocas cosas y hacerlas de verdad.</p>
   </div>
 </section>
@@ -810,7 +927,7 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
         <p>Cuota mensual sin permanencia y, según el plan, un único pago inicial de puesta en marcha. El precio exacto, contigo y por adelantado.</p>
       </div>
     </div>
-    <p class="metodo-pull rv">«Trabajamos antes de cobrar. Solo pagas cuando la ves,
+    <p class="metodo-pull rv" data-px=".35">«Trabajamos antes de cobrar. Solo pagas cuando la ves,
       la tocas y la apruebas.»</p>
   </div>
 </section>
@@ -852,7 +969,7 @@ nav.main a:not(.nav-cta):focus-visible::before{opacity:1;transform:scale(1) rota
       </div>
     </div>
     <!-- globo terráqueo de puntos con la ruta de la primera circunnavegación (1519-1522) -->
-    <div class="con-globe rv" aria-hidden="true">
+    <div class="con-globe rv" data-px=".5" aria-hidden="true">
       <canvas id="globeC"></canvas>
       <p class="globe-cap">Primus circumdedisti me · 1519–1522</p>
     </div>
@@ -933,11 +1050,15 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (REDUCED) document.documentElement.classList.add('no-motion');
 const FINE = matchMedia('(pointer: fine)').matches;
 
+/* cada módulo aislado: un fallo puntual no debe abortar el resto del bloque
+   (p. ej. dejar sin instalar el observer de reveals → página en blanco) */
+function ggSafe(fn){ try{ fn(); }catch(e){ console.error('GG módulo:', e); } }
+
 /* ---------- año del footer ---------- */
-document.getElementById('anio').textContent = new Date().getFullYear();
+ggSafe(function(){ document.getElementById('anio').textContent = new Date().getFullYear(); });
 
 /* ---------- header inteligente ---------- */
-(function(){
+ggSafe(function(){
   const hdr = document.getElementById('hdr');
   let lastY = 0;
   function onScroll(){
@@ -948,10 +1069,12 @@ document.getElementById('anio').textContent = new Date().getFullYear();
   }
   addEventListener('scroll', onScroll, {passive:true});
   onScroll();
-})();
+  /* si el foco de teclado entra al header oculto, que reaparezca */
+  hdr.addEventListener('focusin', () => hdr.classList.remove('hide'));
+});
 
 /* ---------- menú móvil ---------- */
-(function(){
+ggSafe(function(){
   const burger = document.getElementById('burger');
   const mnav = document.getElementById('mnav');
   function setOpen(open){
@@ -959,7 +1082,11 @@ document.getElementById('anio').textContent = new Date().getFullYear();
     document.body.classList.toggle('nav-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    if (open) mnav.querySelector('a').focus();
+    /* el focus se difiere: en el mismo frame #mnav aún computa visibility:hidden
+       y el focus() fallaría en silencio */
+    if (open) requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.body.classList.contains('nav-open')) mnav.querySelector('a').focus();
+    }));
     else burger.focus();
   }
   burger.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
@@ -973,19 +1100,21 @@ document.getElementById('anio').textContent = new Date().getFullYear();
     if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
-})();
+});
 
 /* ---------- intro de carga (si sigue en el DOM: primera visita) ---------- */
 const INTRO_HOLD = (function(){
-  const el = document.getElementById('intro');
-  if (!el) return 0;
-  setTimeout(() => el.classList.add('out'), 1150);
-  setTimeout(() => el.remove(), 1650);
-  return 950; /* el hero arranca cuando la intro empieza a fundirse */
+  try{
+    const el = document.getElementById('intro');
+    if (!el) return 0;
+    setTimeout(() => el.classList.add('out'), 1150);
+    setTimeout(() => el.remove(), 1650);
+    return 950; /* el hero arranca cuando la intro empieza a fundirse */
+  }catch(e){ console.error('GG intro:', e); return 0; }
 })();
 
 /* ---------- titular del hero: entrada por palabras ---------- */
-(function(){
+ggSafe(function(){
   const h1 = document.getElementById('heroTitle');
   if (!h1 || REDUCED) { document.getElementById('inicio').classList.add('loaded'); return; }
   const parts = h1.innerHTML.trim().split(/(<em>.*?<\/em>)/).flatMap(seg => {
@@ -997,10 +1126,10 @@ const INTRO_HOLD = (function(){
   h1.querySelectorAll('.w > span').forEach((s,i) => s.style.transitionDelay = (0.25 + i*0.075) + 's');
   setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() =>
     document.getElementById('inicio').classList.add('loaded'))), INTRO_HOLD);
-})();
+});
 
 /* ---------- titulares display: revelado por líneas ---------- */
-(function(){
+ggSafe(function(){
   if (REDUCED || !('IntersectionObserver' in window)) return;
   const hs = [...document.querySelectorAll('h2.display')];
   if (!hs.length) return;
@@ -1018,15 +1147,23 @@ const INTRO_HOLD = (function(){
       });
     });
     h.innerHTML = words.map(w => `<span class="lw">${w}</span>`).join(' ');
-    /* agrupar por línea visual midiendo offsetTop */
+    /* agrupar por línea visual midiendo offsetTop (conservando los spans .lw
+       de palabra: el ultramotion les da stagger y blur propios) */
     const lines = []; let top = null;
     h.querySelectorAll('.lw').forEach(w => {
       if (top === null || Math.abs(w.offsetTop - top) > 4){ lines.push([]); top = w.offsetTop; }
-      lines[lines.length - 1].push(w.outerHTML.replace(' class="lw"',''));
+      lines[lines.length - 1].push(w.outerHTML);
     });
     h.innerHTML = lines.map((ln,i) =>
       `<span class="lr"><span class="lr-i" style="transition-delay:${(i*0.09).toFixed(2)}s">${ln.join(' ')}</span></span>`
     ).join('');
+    /* stagger por palabra (acumulado sobre el delay de su línea) */
+    let wi = 0;
+    h.querySelectorAll('.lr-i').forEach((ln,i) => {
+      ln.querySelectorAll('.lw').forEach(w => {
+        w.style.transitionDelay = (i*0.09 + (wi++)*0.035).toFixed(2)+'s';
+      });
+    });
   }
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting){ en.target.classList.add('lr-in'); io.unobserve(en.target); }
@@ -1043,10 +1180,10 @@ const INTRO_HOLD = (function(){
     if (innerWidth === pw) return; pw = innerWidth;
     hs.forEach(h => { if (!h.classList.contains('lr-in')) build(h); });
   });
-})();
+});
 
 /* ---------- reveals on-scroll ---------- */
-(function(){
+ggSafe(function(){
   const els = document.querySelectorAll('.rv');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
   /* stagger automático entre hermanos .rv del mismo contenedor */
@@ -1061,10 +1198,10 @@ const INTRO_HOLD = (function(){
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, {rootMargin:'0px 0px -10% 0px'});
   els.forEach(el => io.observe(el));
-})();
+});
 
 /* ---------- botones magnéticos ---------- */
-(function(){
+ggSafe(function(){
   if (REDUCED || !FINE) return;
   document.querySelectorAll('.btn, .nav-cta').forEach(b => {
     b.addEventListener('mousemove', e => {
@@ -1078,10 +1215,10 @@ const INTRO_HOLD = (function(){
       b.style.transform = '';
     });
   });
-})();
+});
 
 /* ---------- brújula de progreso (01–06, solo desktop) ---------- */
-(function(){
+ggSafe(function(){
   const el = document.getElementById('sprog');
   if (!el) return;
   const num = el.querySelector('.sp-num');
@@ -1090,28 +1227,38 @@ const INTRO_HOLD = (function(){
   const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
   const exp = document.getElementById('expedicion');
   let cur = -1;
+  /* el motor inercial dispara scroll en cada frame: las lecturas de layout
+     (offsetTop/scrollHeight) se cachean y solo se recalculan si cambia la altura */
+  let tops = [], expTop = 0, maxS = 0;
+  function measure(){
+    tops = secs.map(s => s.offsetTop);
+    expTop = exp ? exp.offsetTop : 0;
+    maxS = document.documentElement.scrollHeight - innerHeight;
+  }
   function up(){
     const mid = scrollY + innerHeight * .5;
     let i = 0;
-    secs.forEach((s,k) => { if (s.offsetTop <= mid) i = k; });
+    tops.forEach((t,k) => { if (t <= mid) i = k; });
     if (i !== cur){ cur = i; num.textContent = String(i+1).padStart(2,'0'); }
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    const p = maxS > 0 ? Math.min(1, scrollY / maxS) : 0;
     bar.style.transform = `translateX(${(p * 46).toFixed(1)}px)`; /* track 64px − marcador 18px */
     const id = ids[i];
     const dark = id === 'servicios' || id === 'contacto' ||
-      (id === 'expedicion-intro' && exp && mid > exp.offsetTop + innerHeight * .6);
+      (id === 'expedicion-intro' && exp && mid > expTop + innerHeight * .6);
     el.classList.toggle('sp-dark', dark);
   }
   addEventListener('scroll', up, {passive:true});
-  addEventListener('resize', up);
-  up();
-})();
+  addEventListener('resize', () => { measure(); up(); });
+  addEventListener('load', () => { measure(); up(); });
+  if ('ResizeObserver' in window)
+    new ResizeObserver(() => { measure(); up(); }).observe(document.body);
+  measure(); up();
+});
 
 /* ============================================================
    CANVAS DEL HERO — carta de derrota animada (barato en CPU)
    ============================================================ */
-(function(){
+ggSafe(function(){
   const cv = document.getElementById('chartC');
   const hero = document.getElementById('inicio');
   if (!cv || !hero) return;
@@ -1217,12 +1364,12 @@ const INTRO_HOLD = (function(){
       ctx.beginPath(); ctx.arc(px, py, 6 + pulse, 0, 7); ctx.stroke();
     });
   })(0);
-})();
+});
 
 /* ============================================================
    LA EXPEDICIÓN — motor de partículas (1519 → nao → 1522 → G&G)
    ============================================================ */
-(function(){
+ggSafe(function(){
   const wrap = document.getElementById('expedicion');
   const stage = document.getElementById('expStage');
   const cv = document.getElementById('expCanvas');
@@ -1492,7 +1639,7 @@ const INTRO_HOLD = (function(){
       ctx.fillRect(q.x + wob, q.y + Math.cos(time + q.ph)*1.6, q.s, q.s);
     }
   })(0);
-})();
+});
 
 /* ============================================================
    GLOBO TERRÁQUEO DE PUNTOS — sección contacto
@@ -1502,7 +1649,7 @@ const INTRO_HOLD = (function(){
    https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg
    Encima, la ruta de la primera circunnavegación (Magallanes–Elcano, 1519-1522).
    ============================================================ */
-(function(){
+ggSafe(function(){
   const cv = document.getElementById('globeC');
   if (!cv || !cv.getContext) return;
   const ctx = cv.getContext('2d');
@@ -1637,7 +1784,10 @@ const INTRO_HOLD = (function(){
   function frame(t){
     ctx.clearRect(0, 0, SZ, SZ);
     ctx.drawImage(bg, 0, 0, SZ, SZ);
-    const th = TH0 + (REDUCED ? 0 : t * Math.PI*2 / 80000); /* una vuelta cada ~80 s */
+    /* oscilación ±60° alrededor del Atlántico (ciclo ~80 s): la tierra y la
+       derrota dorada siempre miran al espectador; la vuelta completa dejaba
+       20-30 s de Pacífico vacío que parecía un canvas roto */
+    const th = TH0 + (REDUCED ? 0 : Math.sin(t * Math.PI*2 / 80000) * 1.05);
 
     /* puntos de tierra: latón, más tenues y pequeños hacia el limbo */
     ctx.fillStyle = '#b08d57';
@@ -1647,8 +1797,8 @@ const INTRO_HOLD = (function(){
       const x = d.r * Math.sin(a), z = d.r * Math.cos(a);
       const y2 = d.y*cT - z*sT, z2 = d.y*sT + z*cT;
       if (z2 < 0) continue; /* cara oculta: invisible */
-      const s = ds * (.55 + z2*.8);
-      ctx.globalAlpha = .13 + z2*.65;
+      const s = ds * (.7 + z2*.7);
+      ctx.globalAlpha = .25 + z2*.55;   /* suelo de alpha más alto: la esfera se lee siempre */
       ctx.fillRect(C + R*x - s/2, C - R*y2 - s/2, s, s);
     }
     ctx.globalAlpha = 1;
@@ -1702,6 +1852,458 @@ const INTRO_HOLD = (function(){
     if (SZ < 2) return;
     frame(t);
   })(0);
+});
+</script>
+<script>
+/* ============================================================
+   ULTRAMOTION — motor de movimiento premium (un solo rAF maestro)
+   Kill-switch: si UM no arranca, no existe .um-on y la web queda
+   EXACTAMENTE como antes (canvas, intro, .rv, sticky y brújula intactos).
+   Solo desktop con puntero fino, hover real y sin reduced-motion.
+   ============================================================ */
+'use strict';
+(function(){
+  /* REDUCED y FINE vienen del script anterior (scope global) */
+  const UM_ON = !REDUCED && FINE && matchMedia('(hover: hover)').matches
+    && !('ontouchstart' in window) && innerWidth > 880;
+  if (!UM_ON) return;
+
+  const UM = {
+    on: true,
+    S: {                                  /* estado compartido por todos los módulos */
+      y: scrollY, target: scrollY,        /* smooth scroll */
+      vy: 0,                              /* velocidad suavizada (px/frame a 60fps) */
+      mx: innerWidth/2, my: innerHeight/2, moved: false,
+      t: 0, dt: 1
+    },
+    mods: [],
+    add(m){ if (m) this.mods.push(m); },
+    _rz: [],
+    onResize(fn){ this._rz.push(fn); },
+    hover: []                             /* handlers del mouseover delegado único */
+  };
+
+  /* ---------- P1.1 smooth scroll inercial (scroll NATIVO, sin transform) ---------- */
+  function modSmooth(){
+    const S = UM.S;
+    let lastApplied = scrollY;
+    /* el scrollHeight se cachea: leerlo cada frame era un read de layout
+       redundante; se recalcula en resize y cuando cambia la altura del body */
+    let maxS = document.documentElement.scrollHeight - innerHeight;
+    const measure = () => { maxS = document.documentElement.scrollHeight - innerHeight; };
+    UM.measure = measure;
+    UM.onResize(measure);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+
+    addEventListener('wheel', e => {
+      if (e.ctrlKey) return;                                    /* zoom del navegador */
+      if (document.body.classList.contains('nav-open')) return; /* menú abierto */
+      e.preventDefault();
+      /* con la intro de carga aún viva, la rueda no mueve nada: que nadie
+         aterrice en mitad de la página con el hero sin estrenar */
+      const intro = document.getElementById('intro');
+      if (intro && !intro.classList.contains('out')) return;
+      const d = e.deltaMode === 2 ? e.deltaY * innerHeight      /* páginas → px */
+        : e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;         /* líneas → px (Firefox) */
+      S.target = Math.max(0, Math.min(maxS, S.target + d));
+    }, {passive:false});
+
+    /* teclado, barra, focus jumps: el navegador mueve el scroll → re-sincronizar */
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - lastApplied) > 1){ S.target = S.y = lastApplied = scrollY; }
+    }, {passive:true});
+
+    /* anclas: con scroll-behavior:auto el salto sería seco → las animamos nosotros
+       (el skip-link se deja nativo para no romper el movimiento del foco) */
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.classList.contains('skip-link')) return;
+      const el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      e.preventDefault();
+      measure();
+      S.target = Math.max(0, Math.min(maxS,
+        el.getBoundingClientRect().top + scrollY - 80)); /* = scroll-margin-top */
+      history.pushState(null, '', a.getAttribute('href'));
+      el.setAttribute('tabindex','-1');                  /* el tab continúa en el destino */
+      el.focus({preventScroll:true});
+    });
+
+    return { update(){
+      S.target = Math.max(0, Math.min(maxS, S.target));
+      S.y += (S.target - S.y) * Math.min(1, 0.11 * S.dt);
+      if (Math.abs(S.target - S.y) < 0.4) S.y = S.target;
+      const r = Math.round(S.y);
+      if (r !== lastApplied){ lastApplied = r; scrollTo(0, r); }
+    }};
+  }
+
+  /* ---------- P1.2 cursor personalizado (punto + aro con retardo) ---------- */
+  function modCursor(){
+    const cc = document.createElement('div');
+    cc.id = 'cc'; cc.setAttribute('aria-hidden','true');
+    cc.innerHTML = '<div class="cc-dot"></div><div class="cc-ring"><span class="cc-glyph">⚓</span></div>';
+    document.body.appendChild(cc);
+    const dot = cc.querySelector('.cc-dot'), ring = cc.querySelector('.cc-ring');
+    let dx = UM.S.mx, dy = UM.S.my, rx = dx, ry = dy;
+    let live = false, out = false, fpT = 0, fpY = -1;
+
+    function applyState(el){
+      if (!el || !el.closest) return;
+      cc.classList.toggle('cc-link', !!el.closest('a,button,summary,.btn,#burger,.scroll-cue'));
+      cc.classList.toggle('cc-dark', !!el.closest('#servicios,#contacto,footer,.exp-stage.dark-ch,#mnav'));
+      cc.classList.toggle('cc-anchor', !!el.closest('#servicios,#contacto'));
+    }
+    UM.hover.push(applyState);
+    document.documentElement.addEventListener('mouseleave', () => { out = true; });
+    document.documentElement.addEventListener('mouseenter', () => { out = false; });
+
+    return { write(){
+      const S = UM.S;
+      if (!live){ if (!S.moved) return; live = true; cc.classList.add('cc-live'); dx = rx = S.mx; dy = ry = S.my; }
+      cc.classList.toggle('cc-hidden', out || document.body.classList.contains('nav-open'));
+      dx += (S.mx - dx) * Math.min(1, .55 * S.dt);
+      dy += (S.my - dy) * Math.min(1, .55 * S.dt);
+      rx += (S.mx - rx) * Math.min(1, .16 * S.dt);
+      ry += (S.my - ry) * Math.min(1, .16 * S.dt);
+      dot.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) translate(-50%,-50%)`;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0) translate(-50%,-50%)`;
+      /* el fondo de la expedición cambia bajo el cursor quieto: refrescar
+         el estado a ~6 Hz y solo si hubo scroll */
+      if (S.t - fpT > 160 && Math.abs(S.y - fpY) > 1){
+        fpT = S.t; fpY = S.y;
+        applyState(document.elementFromPoint(S.mx, S.my));
+      }
+    }};
+  }
+
+  /* ---------- P1.5 skew por velocidad de scroll (lista cerrada) ---------- */
+  function modSkew(){
+    /* NUNCA: #expedicion ni ancestros de .exp-stage (mataría el sticky),
+       #inicio (canvas+parallax), header, footer, .mq (transform propio) */
+    const targets = [
+      '#quienes .sec-inner',
+      '#servicios .fleet',
+      '#metodo .route',
+      '#sectores .ports',
+      '#contacto .con-left'
+    ].map(s => document.querySelector(s)).filter(Boolean);
+    if (!targets.length) return null;
+    let sk = 0, idle = true, rects = null;
+    return {
+      read(){                            /* fase 1: solo lecturas de layout */
+        const want = Math.max(-1.5, Math.min(1.5, UM.S.vy * 0.045));
+        sk += (want - sk) * 0.12 * UM.S.dt;
+        idle = Math.abs(sk) < 0.02 && Math.abs(want) < 0.02;
+        rects = idle ? null : targets.map(el => el.getBoundingClientRect());
+      },
+      write(){                           /* fase 2: solo escrituras de estilo */
+        if (idle){
+          if (sk !== 0){ sk = 0; targets.forEach(el => el.style.transform = ''); }
+          return;                        /* en reposo: sin transform → sin capa extra */
+        }
+        const v = `skewY(${sk.toFixed(3)}deg)`;
+        targets.forEach((el,i) => {
+          const r = rects[i];
+          el.style.transform = (r.bottom < 0 || r.top > innerHeight) ? '' : v;
+        });
+      }
+    };
+  }
+
+  /* ---------- P1.4 parallax multicapa (propiedad `translate`: compone con
+       las animaciones/transiciones de transform de .rosa y los .rv) ---------- */
+  function modParallax(){
+    const hero = document.getElementById('inicio');
+    if (!hero) return null;
+    /* [el, rate scroll, rate ratón, cap px] */
+    const L = [
+      [document.getElementById('chartC'), .16, 6, 120],
+      [document.querySelector('.hero-grid'), .05, 0, 1e4],
+      [document.querySelector('.rosa'), -.10, -14, 1e4],
+      [document.querySelector('.hero-card'), -.05, 8, 1e4]
+    ].filter(x => x[0]);
+    const cue = document.querySelector('.scroll-cue');
+    const decor = [...document.querySelectorAll('[data-px]')];
+    let heroOn = false, nx = 0, ny = 0, decoK = null;
+    return {
+      read(){
+        const S = UM.S;
+        if (S.calm){ heroOn = false; decoK = null; return; } /* reposo: nada cambia */
+        heroOn = S.y < hero.offsetHeight;
+        nx = S.mx/innerWidth - .5; ny = S.my/innerHeight - .5;
+        decoK = decor.map(el => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return null;
+          return (r.top + r.height/2 - innerHeight/2) / innerHeight;
+        });
+      },
+      write(){
+        const S = UM.S;
+        if (heroOn){                     /* hero solo mientras es visible */
+          L.forEach(([el, sr, mr, cap]) => {
+            const sy = Math.max(-cap, Math.min(cap, S.y * sr));
+            el.style.translate = `${(nx*mr).toFixed(1)}px ${(sy + ny*mr).toFixed(1)}px`;
+          });
+          if (cue){
+            const op = Math.max(0, 1 - S.y/300);
+            cue.style.opacity = op;
+            cue.style.visibility = op <= 0 ? 'hidden' : ''; /* invisible ⇒ fuera del tab order */
+          }
+        }
+        if (decoK) decor.forEach((el,i) => { /* parallax sutil de sección */
+          if (decoK[i] === null) return;
+          el.style.translate = `0 ${(decoK[i] * parseFloat(el.dataset.px) * 60).toFixed(1)}px`;
+        });
+      }
+    };
+  }
+
+  /* ---------- P1.7 marquesina reactiva al scroll ---------- */
+  function modMarquee(){
+    const tr = document.querySelector('.mq-track');
+    if (!tr) return null;
+    let x = 0, half = 0, vis = true;
+    const measure = () => { half = tr.scrollWidth / 2; };
+    measure();
+    UM.onResize(measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(tr.parentElement);
+    return { write(){
+      if (!vis || half < 2) return;
+      const S = UM.S;
+      /* base ≈ velocidad CSS original; el scroll suma módulo Y dirección */
+      x += (0.9 + Math.min(14, Math.abs(S.vy) * 0.55)) * Math.sign(S.vy || 1) * S.dt;
+      x = ((x % half) + half) % half;
+      tr.style.transform = `translate3d(${-x}px,0,0)`;
+    }};
+  }
+
+  /* ---------- P1.6 doble capa magnética + P2.12 hint imantado ----------
+     El imán del botón entero ya existe (script anterior); aquí solo se
+     contra-mueve el CONTENIDO (.um-mag-i) y se imanta el hint "Navegar". */
+  function modMagnet(){
+    document.querySelectorAll('.btn, .nav-cta').forEach(b => {
+      b.classList.add('um-mag');
+      b.innerHTML = '<span class="um-mag-i">' + b.innerHTML + '</span>';
+    });
+    let cur = null, prevInner = null;
+    UM.hover.push(el => { cur = el.closest ? el.closest('.um-mag') : null; });
+
+    const cue = document.querySelector('.scroll-cue');
+    const quienes = document.getElementById('quienes');
+    if (cue && quienes){
+      /* al volverse clicable deja de ser decoración: control real también para teclado/AT */
+      cue.style.pointerEvents = 'auto';
+      cue.removeAttribute('aria-hidden');
+      cue.setAttribute('role','button');
+      cue.setAttribute('tabindex','0');
+      cue.setAttribute('aria-label','Bajar a Quiénes somos');
+      const go = () => {
+        UM.S.target = Math.max(0, quienes.getBoundingClientRect().top + scrollY - 80);
+      };
+      cue.addEventListener('click', go);
+      cue.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); }
+      });
+    }
+    let curRect = null, cueRect = null, lastCue = '';
+    return {
+      read(){
+        const S = UM.S;
+        curRect = (cur && !S.calm) ? cur.getBoundingClientRect() : null;
+        cueRect = (cue && !S.calm && S.y < innerHeight) ? cue.getBoundingClientRect() : null;
+      },
+      write(){
+        const S = UM.S;
+        if (prevInner && (!cur || cur.firstElementChild !== prevInner)){
+          prevInner.style.transform = ''; prevInner = null;
+        }
+        if (cur && curRect){
+          const i = cur.firstElementChild, r = curRect;
+          const dx = S.mx - (r.left + r.width/2), dy = S.my - (r.top + r.height/2);
+          i.style.transform = `translate(${(dx*.07).toFixed(1)}px,${(dy*.1).toFixed(1)}px)`;
+          prevInner = i;
+        }
+        if (cueRect){                     /* imán del hint, radio 80px */
+          const r = cueRect;
+          const dx = S.mx - (r.left + r.width/2), dy = S.my - (r.top + r.height/2);
+          const near = Math.hypot(dx, dy) < 80;
+          const v = near ? `${(dx*.3).toFixed(1)}px ${(dy*.3).toFixed(1)}px` : '0px 0px';
+          if (v !== lastCue){ lastCue = v; cue.style.translate = v; }
+        }
+      }
+    };
+  }
+
+  /* ---------- P2.9 velo de transición claro→oscuro (clip-path propio) ---------- */
+  function modVeil(){
+    const secs = ['servicios','contacto'].map(id => document.getElementById(id)).filter(Boolean);
+    if (!secs.length) return null;
+    let prs = null;
+    return {
+      read(){
+        if (UM.S.calm){ prs = null; return; } /* sin scroll no cambia el clip */
+        prs = secs.map(sec => {
+          const r = sec.getBoundingClientRect();
+          if (r.top > innerHeight || r.bottom < 0) return -1;
+          return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .9)));
+        });
+      },
+      write(){
+        if (!prs) return;
+        secs.forEach((sec,i) => {
+          const pr = prs[i];
+          if (pr < 0 || pr >= 1){ if (sec.style.clipPath) sec.style.clipPath = ''; return; }
+          sec.style.clipPath =
+            `inset(0 ${((1-pr)*4).toFixed(2)}% 0 ${((1-pr)*4).toFixed(2)}% round ${((1-pr)*24)|0}px)`;
+        });
+      }
+    };
+  }
+
+  /* ---------- P2.10 tilt 3D con ratón (.ship + .hero-card) ---------- */
+  function modTilt(){
+    const els = [...document.querySelectorAll('.ship'), document.querySelector('.hero-card')].filter(Boolean);
+    if (!els.length) return null;
+    const heroSide = document.querySelector('.hero-side');
+    if (heroSide) heroSide.style.perspective = '900px';
+    const st = new Map();
+    els.forEach(el => st.set(el, {rx:0, ry:0, lift:0, on:false}));
+    let cur = null;
+    UM.hover.push(el => {
+      const t = el.closest ? el.closest('.ship,.hero-card') : null;
+      cur = (t && st.has(t)) ? t : null;
+    });
+    let curRect = null, settled = true;
+    return {
+      read(){
+        settled = !cur;
+        if (settled) st.forEach(o => {
+          if (o.on || Math.abs(o.rx) > .02 || Math.abs(o.ry) > .02 || Math.abs(o.lift) > .05) settled = false;
+        });
+        curRect = cur ? cur.getBoundingClientRect() : null;
+      },
+      write(){
+        if (settled) return;             /* nada en hover ni asentándose */
+        const S = UM.S;
+        st.forEach((o, el) => {
+          const hov = el === cur;
+          let trx = 0, tryy = 0, tl = 0;
+          if (hov && curRect){
+            const r = curRect;
+            tryy = ((S.mx - r.left)/r.width - .5) * 8;     /* rotateY ±4° */
+            trx  = -((S.my - r.top)/r.height - .5) * 8;    /* rotateX ±4° */
+            tl = el.classList.contains('ship') ? -9 : 0;   /* lift del hover original */
+          }
+          const k = Math.min(1, .12 * S.dt);
+          o.rx += (trx - o.rx) * k; o.ry += (tryy - o.ry) * k; o.lift += (tl - o.lift) * k;
+          if (!hov && Math.abs(o.rx) < .02 && Math.abs(o.ry) < .02 && Math.abs(o.lift) < .05){
+            if (o.on){ o.on = false; el.style.transform = ''; el.style.transition = ''; }
+            return;
+          }
+          /* no pisar la entrada .rv si aún no se ha revelado */
+          if (el.classList.contains('rv') && !el.classList.contains('in')) return;
+          if (!o.on){ o.on = true; el.style.transition = 'transform 0s, border-color .4s, background .4s'; }
+          const base = (el.matches('.ship:nth-child(2)') && innerWidth > 980) ? 30 : 0;
+          el.style.transform = `translateY(${(base + o.lift).toFixed(2)}px) rotateX(${o.rx.toFixed(2)}deg) rotateY(${o.ry.toFixed(2)}deg)`;
+        });
+      }
+    };
+  }
+
+  /* ---------- P1.8 footer reveal (footer fijo que main "descubre") ---------- */
+  function footerReveal(){
+    const f = document.querySelector('footer'), m = document.getElementById('contenido');
+    if (!f || !m) return;
+    const apply = () => {
+      const h = f.offsetHeight;
+      if (h > innerHeight * 0.85){       /* footer más alto que el viewport: abortar */
+        document.documentElement.classList.remove('um-foot');
+        m.style.marginBottom = '';
+        return;
+      }
+      document.documentElement.classList.add('um-foot');
+      m.style.marginBottom = h + 'px';   /* hueco que el scroll descubre */
+      if (UM.measure) UM.measure();      /* la altura de la página acaba de cambiar */
+    };
+    apply();
+    new ResizeObserver(apply).observe(f); /* cubre los <details> de Legal */
+    UM.onResize(apply);
+  }
+
+  /* ---------- P2.11 coordenadas con scramble ---------- */
+  function scrambleInit(){
+    const els = [...document.querySelectorAll('.coords span')];
+    if (!els.length) return;
+    const CHARS = '0123456789°′NSO·';
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const tn = en.target.firstChild;   /* solo el nodo de texto; el <i> queda intacto */
+      if (!tn || tn.nodeType !== 3) return;
+      const orig = tn.nodeValue, t0 = performance.now();
+      (function step(t){
+        const k = (t - t0) / 700;
+        if (k >= 1){ tn.nodeValue = orig; return; }
+        requestAnimationFrame(step);
+        tn.nodeValue = orig.split('').map((c, i) =>
+          (c === ' ' || i / orig.length < k) ? c : CHARS[(Math.random()*CHARS.length)|0]).join('');
+      })(t0);
+    }), {rootMargin:'0px 0px -10% 0px'});
+    els.forEach(e => io.observe(e));
+  }
+
+  /* ===== arranque (cualquier fallo ⇒ kill-switch limpio) ===== */
+  try{
+    document.documentElement.classList.add('um-on');
+
+    /* listeners únicos compartidos */
+    addEventListener('mousemove', e => {
+      UM.S.mx = e.clientX; UM.S.my = e.clientY; UM.S.moved = true;
+    }, {passive:true});
+    document.addEventListener('mouseover', e => {
+      if (e.target && e.target.closest) UM.hover.forEach(f => f(e.target));
+    });
+    let rzT;
+    addEventListener('resize', () => {
+      clearTimeout(rzT); rzT = setTimeout(() => UM._rz.forEach(f => f()), 150);
+    });
+
+    UM.add(modSmooth());     /* 1º: produce S.y; el resto consume el mismo frame */
+    UM.add(modCursor());
+    UM.add(modSkew());
+    UM.add(modParallax());
+    UM.add(modMarquee());
+    UM.add(modMagnet());
+    UM.add(modVeil());
+    UM.add(modTilt());
+    footerReveal();          /* sin tick: solo eventos */
+    scrambleInit();
+
+    /* ===== rAF maestro: update (scroll) → reads (layout) → writes (estilos).
+       Separar las fases evita los forced reflows de intercalar rect+style,
+       y S.calm permite a los módulos saltarse el frame en reposo total ===== */
+    let prevT = 0, prevY = UM.S.y, pmx = -1, pmy = -1;
+    (function tick(t){
+      requestAnimationFrame(tick);
+      const S = UM.S;
+      S.dt = Math.min(2.5, (t - prevT) / 16.7 || 1); prevT = t; S.t = t;
+      const mouseStill = S.mx === pmx && S.my === pmy; pmx = S.mx; pmy = S.my;
+      S.calm = mouseStill && Math.abs(S.target - S.y) < 0.5 && Math.abs(S.vy) < 0.05;
+      for (const m of UM.mods) if (m.update) m.update();
+      for (const m of UM.mods) if (m.read) m.read();
+      for (const m of UM.mods) if (m.write) m.write();
+      const vy = (S.y - prevY) / S.dt; prevY = S.y;
+      S.vy += (vy - S.vy) * 0.15;        /* velocidad suavizada compartida */
+    })(0);
+  }catch(err){
+    /* sin .um-on/.um-foot la hoja original manda: web exactamente como antes */
+    document.documentElement.classList.remove('um-on','um-foot');
+    const m = document.getElementById('contenido');
+    if (m) m.style.marginBottom = '';
+    console.error('Ultramotion desactivado:', err);
+  }
 })();
 </script>
 </body>
