@@ -127,6 +127,13 @@ h1{
 .row2 .btn{font-size:13.5px;padding:12px 10px;min-height:48px}
 .btn-wide{width:100%;font-size:13.5px;padding:12px 10px;min-height:48px}
 
+/* datos visibles */
+.c-datos{border-top:1px solid var(--line-gold);margin-top:20px;padding-top:14px;display:flex;flex-direction:column;gap:7px}
+.c-datos div{display:flex;align-items:baseline;gap:12px}
+.c-datos span{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);width:46px;flex:0 0 auto}
+.c-datos a{font-size:13.5px;color:var(--ink);text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.c-datos a:hover,.c-datos a:focus-visible{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+
 /* bloque QR */
 .c-qr{
   display:flex;align-items:center;gap:16px;
@@ -157,6 +164,7 @@ h1{
   .eslogan{margin-top:12px}
   .c-actions{margin-top:16px}
   .c-qr{margin-top:14px;padding-top:13px}
+  .c-datos{margin-top:14px;padding-top:11px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -230,6 +238,12 @@ h1{
     <a class="btn btn-ghost btn-wide" href="https://ggelcano-web.pages.dev" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
       Visitar la web</a>
+  </section>
+
+
+  <section class="c-datos" aria-label="Datos de contacto">
+    <div><span>Tel</span><a href="tel:+34688636135">+34 688 636 135</a></div>
+    <div><span>Email</span><a href="mailto:comercialesggelcano@gmail.com">comercialesggelcano@gmail.com</a></div>
   </section>
 
   <section class="c-qr" aria-label="Código QR de esta tarjeta">
