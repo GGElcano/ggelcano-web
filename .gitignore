@@ -1,0 +1,4 @@
+# Caché local de wrangler (incluye la cuenta de Cloudflare elegida). Nunca al repo.
+.wrangler/
+node_modules/
+.DS_Store

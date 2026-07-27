@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+Disallow: /t/
+
+# Rastreadores de IA: PERMITIDOS a propósito. Queremos que G&G Elcano y sus
+# productos (Piezor, Athendo) puedan aparecer en respuestas de asistentes
+# (Gemini, ChatGPT, Perplexity, Claude…). Aquí es donde se prohibiría.
+User-agent: Google-Extended
+Allow: /
+Disallow: /t/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /t/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /t/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /t/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /t/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /t/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /t/
+
+Sitemap: https://www.ggelcano.com/sitemap.xml

@@ -20,14 +20,18 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   "name": "G&G Elcano",
+  "legalName": "G&G Elcano 1519 Ventures, S.L.",
+  "vatID": "B22677132",
   "url": "https://www.ggelcano.com/",
+  "logo": "https://www.ggelcano.com/assets/logo-original.jpg",
+  "image": "https://www.ggelcano.com/assets/logo-original.jpg",
   "description": "Estudio digital en Bizkaia: webs profesionales para negocios locales, apps a medida y sistemas de reservas autónomos con IA.",
   "email": "accounting@ggelcano.com",
-  "logo": "https://www.ggelcano.com/assets/logo-original.jpg",
   "areaServed": "Bizkaia, España",
-  "founder": { "@type": "Person", "name": "Sergio" }
+  "founder": { "@type": "Person", "name": "Sergio" },
+  "knowsAbout": ["Diseño web", "Aplicaciones a medida", "Sistemas de reservas con IA", "Automatización para negocios locales"]
 }
 </script>
 <style>
@@ -143,6 +147,8 @@ body.nav-open #mnav a:nth-child(2){transition-delay:.14s}
 body.nav-open #mnav a:nth-child(3){transition-delay:.2s}
 body.nav-open #mnav a:nth-child(4){transition-delay:.26s}
 body.nav-open #mnav a:nth-child(5){transition-delay:.32s}
+body.nav-open #mnav a:nth-child(6){transition-delay:.38s}
+body.nav-open #mnav a:nth-child(7){transition-delay:.44s}
 #mnav .mnav-foot{margin-top:34px;font-family:var(--mono);font-size:12px;color:var(--gold-light);letter-spacing:.14em}
 
 /* ============ SCAFFOLD DE SECCIÓN ============ */
@@ -560,14 +566,15 @@ html.um-on{scroll-behavior:auto}
 #cc{position:fixed;inset:0;pointer-events:none;z-index:500;opacity:0;transition:opacity .35s}
 #cc.cc-live{opacity:1}
 #cc.cc-hidden{opacity:0}
-/* el aro fue sustituido por la estela de agua (#waterC, capa Atlántico):
+/* el aro fue sustituido por la estela fluida WebGL (#fluid, capa Atlántico):
    queda solo el punto, que crece como gota sobre los enlaces */
 .cc-dot{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--azul);
   transition:width .3s var(--ease-out),height .3s var(--ease-out),background .3s,box-shadow .3s}
 #cc.cc-link .cc-dot{width:13px;height:13px;background:var(--gold);box-shadow:0 0 16px rgba(176,141,87,.55)}
 #cc.cc-dark .cc-dot{background:var(--gold-light)}
-#waterC{position:fixed;inset:0;width:100%;height:100%;z-index:499;pointer-events:none}
-@media (max-width:880px){#waterC{display:none}}
+#fluid{position:fixed;inset:0;z-index:499;pointer-events:none}
+#fluid canvas{width:100%;height:100%;display:block}
+@media (max-width:880px){#fluid{display:none}}
 /* ocultar el nativo solo donde toca */
 html.um-on body,html.um-on a,html.um-on button,html.um-on summary{cursor:none}
 html.um-on input,html.um-on textarea,html.um-on select{cursor:auto}
@@ -792,6 +799,8 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
     <a href="#servicios">Servicios</a>
     <a href="#expedicion">La Expedición</a>
     <a href="#metodo">Cómo trabajamos</a>
+    <a href="/athendo/">Athendo</a>
+    <a href="/piezor/">Piezor</a>
     <a class="nav-cta" href="#contacto">Hablamos</a>
   </nav>
   <button id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
@@ -803,6 +812,8 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
   <a href="#servicios">Servicios</a>
   <a href="#expedicion">La Expedición</a>
   <a href="#metodo">Cómo trabajamos</a>
+  <a href="/athendo/">Athendo</a>
+  <a href="/piezor/">Piezor</a>
   <a href="#contacto">Hablamos</a>
   <div class="mnav-foot">G&amp;G ELCANO · BIZKAIA · 43°15′N 2°55′O</div>
 </nav>
@@ -815,7 +826,7 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
   <div class="hero-grid">
     <div>
       <p class="hero-eyebrow">Estudio digital · Bizkaia</p>
-      <h1 id="heroTitle">Tecnología con <em>rumbo</em> para tu negocio.</h1>
+      <h1 id="heroTitle">Webs, apps y reservas con IA. Tecnología con <em>rumbo</em> para tu negocio.</h1>
       <p class="hero-lead">Diseñamos webs profesionales para negocios locales, construimos
         aplicaciones a medida y montamos sistemas de reservas que atienden solos, con
         inteligencia artificial. Tú te dedicas a lo tuyo; del resto nos ocupamos nosotros.</p>
@@ -881,7 +892,7 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
   <!-- mapamundi de doble hemisferio (c. 1626) como filigrana bajo velo pergamino -->
   <img class="bita-map" src="assets/stock/mapamundi-pergamino-xvii-movil.jpg"
     srcset="assets/stock/mapamundi-pergamino-xvii-movil.jpg 900w, assets/stock/mapamundi-pergamino-xvii.jpg 1920w"
-    sizes="100vw" alt="" loading="lazy" decoding="async">
+    sizes="100vw" alt="Mapamundi antiguo dibujado a mano sobre pergamino, al estilo de la cartografía del siglo XVII" loading="lazy" decoding="async">
   <div class="sec-inner">
     <div class="q-left rv rv-l">
       <p class="label">01 · Bitácora</p>
@@ -976,7 +987,7 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
 <section id="interludio" aria-label="Interludio — el Atlántico">
   <img class="ilu-img" src="assets/stock/oceano-aereo-azul-movil.jpg"
     srcset="assets/stock/oceano-aereo-azul-movil.jpg 900w, assets/stock/oceano-aereo-azul.jpg 1920w"
-    sizes="100vw" alt="" loading="lazy" decoding="async">
+    sizes="100vw" alt="Vista aérea cenital del mar abierto en tonos de azul profundo" loading="lazy" decoding="async">
   <div class="ilu-veil" aria-hidden="true"></div>
   <svg class="ilu-spiral" viewBox="0 0 200 200" aria-hidden="true"><path id="spiralPath" d=""/></svg>
   <div class="ilu-inner">
@@ -1115,7 +1126,7 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
 <section id="zarpa" aria-labelledby="zarpa-t">
   <img class="zarpa-img" src="assets/stock/velero-contraluz-rayos-movil.jpg"
     srcset="assets/stock/velero-contraluz-rayos-movil.jpg 900w, assets/stock/velero-contraluz-rayos.jpg 1920w"
-    sizes="100vw" alt="" loading="lazy" decoding="async">
+    sizes="100vw" alt="Velero navegando a contraluz entre los rayos del sol al atardecer" loading="lazy" decoding="async">
   <div class="zarpa-veil" aria-hidden="true"></div>
   <div class="zarpa-inner">
     <p class="zarpa-kicker rv">La arribada</p>
@@ -1209,6 +1220,7 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#expedicion">La Expedición</a></li>
         <li><a href="#metodo">Cómo trabajamos</a></li>
+        <li><a href="/guias/">Guías y recursos</a></li>
       </ul>
     </div>
     <div class="f-col">
@@ -1220,6 +1232,10 @@ html.um-on .scroll-cue{transition:translate .4s var(--ease-out)}
     </div>
     <div class="f-col f-legal">
       <h4>Legal</h4>
+      <ul style="margin-bottom:14px">
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Política de privacidad</a></li>
+      </ul>
       <details>
         <summary>Aviso legal</summary>
         <p>Titular: G&amp;G Elcano 1519 Ventures, S.L. · NIF B22677132 ·
@@ -2573,83 +2589,70 @@ ggSafe(function(){
   const DPRC = Math.min(devicePixelRatio || 1, 1.5);
   const TAU = Math.PI * 2;
 
-  /* ---------- A2 cursor de agua: estela fluida + gotas + ondas ---------- */
+  /* ---------- A2 estela WebGL (Navier-Stokes, receta aprobada) ---------- */
   ggSafe(function(){
-    if (!UMX) return;                         /* mismo gating que el cursor custom */
-    const cv = document.createElement('canvas');
-    cv.id = 'waterC'; cv.setAttribute('aria-hidden','true');
-    document.body.appendChild(cv);
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
-    let W = 0, H = 0;
-    function rs(){ W = innerWidth; H = innerHeight;
-      cv.width = W*DPRC; cv.height = H*DPRC; ctx.setTransform(DPRC,0,0,DPRC,0,0); }
-    rs(); addEventListener('resize', rs);
-    const N = 7, nodes = Array.from({length:N}, () => ({x:AS.mx, y:AS.my}));
-    const drops = [], ripples = [];
-    let pmx = AS.mx, pmy = AS.my, wasIdle = false;
-    addEventListener('mousedown', e => {
-      if (document.body.classList.contains('nav-open')) return;
-      /* dos ondas concéntricas, la segunda con retardo (parte de radio negativo) */
-      ripples.push({x:e.clientX, y:e.clientY, r:3, a:.5},
-                   {x:e.clientX, y:e.clientY, r:-10, a:.38});
-    }, {passive:true});
-    const cc = document.getElementById('cc');
-    reg({ write(){
-      const sx = AS.mx - pmx, sy = AS.my - pmy, sp = Math.hypot(sx, sy);
-      pmx = AS.mx; pmy = AS.my;
-      nodes[0].x += (AS.mx - nodes[0].x)*.45; nodes[0].y += (AS.my - nodes[0].y)*.45;
-      for (let i = 1; i < N; i++){
-        nodes[i].x += (nodes[i-1].x - nodes[i].x)*.3;
-        nodes[i].y += (nodes[i-1].y - nodes[i].y)*.3;
-      }
-      /* al mover rápido la estela suelta gotas que caen */
-      if (sp > 24 && drops.length < 36){
-        for (let i = 0; i < 2; i++) drops.push({
-          x: AS.mx - sx*.3, y: AS.my - sy*.3,
-          vx: (Math.random()-.5)*1.8 + sx*.04,
-          vy: -(Math.random()*1.6) + sy*.04, l: 1 });
-      }
-      const idle = sp < .4 && !drops.length && !ripples.length &&
-        Math.hypot(nodes[N-1].x - AS.mx, nodes[N-1].y - AS.my) < 1.2;
-      if (idle){ if (!wasIdle){ ctx.clearRect(0,0,W,H); wasIdle = true; } return; }
-      wasIdle = false;
-      ctx.clearRect(0,0,W,H);
-      if (cc && cc.classList.contains('cc-hidden')) return;
-      const dark = cc && cc.classList.contains('cc-dark');
-      const C = dark ? '212,186,136' : '34,63,131';   /* espuma/latón ⟷ azul agua */
-      /* blobs encadenados: gota/mercurio acuoso (lighter solo sobre oscuro,
-         sobre claro el aditivo no se ve y se pinta translúcido normal) */
-      ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-      for (let i = 0; i < N; i++){
-        const r = 13 - i*1.2, a = (dark ? .20 : .14) * (1 - i/(N+2));
-        const g = ctx.createRadialGradient(nodes[i].x, nodes[i].y, 0, nodes[i].x, nodes[i].y, r);
-        g.addColorStop(0, `rgba(${C},${a.toFixed(3)})`);
-        g.addColorStop(.7, `rgba(${C},${(a*.5).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${C},0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, r, 0, TAU); ctx.fill();
-      }
-      for (let i = drops.length - 1; i >= 0; i--){
-        const d = drops[i];
-        d.vy += .24; d.x += d.vx; d.y += d.vy; d.l -= .03;
-        if (d.l <= 0 || d.y > H + 4){ drops.splice(i,1); continue; }
-        ctx.fillStyle = `rgba(${C},${(d.l*.4).toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(d.x, d.y, 1.1 + d.l*1.2, 0, TAU); ctx.fill();
-      }
-      ctx.globalCompositeOperation = 'source-over';
-      for (let i = ripples.length - 1; i >= 0; i--){
-        const o = ripples[i];
-        o.r += 2.2; if (o.r > 0) o.a *= .955;
-        if (o.a < .02){ ripples.splice(i,1); continue; }
-        if (o.r <= 1) continue;
-        ctx.strokeStyle = `rgba(${C},${o.a.toFixed(3)})`; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, TAU); ctx.stroke();
-        ctx.globalAlpha = .5;
-        ctx.beginPath(); ctx.arc(o.x, o.y, o.r*.62, 0, TAU); ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-    }});
+    if (!UMX) return;                         /* mismo gating que el cursor custom: escritorio, sin reduced-motion */
+    import('https://cdn.jsdelivr.net/npm/webgl-fluid-enhanced@0.8.0/+esm').then((mod) => {
+      const cont = document.createElement('div');
+      cont.id = 'fluid'; cont.setAttribute('aria-hidden','true');
+      document.body.appendChild(cont);
+      const sim = new mod.default(cont);                      // v0.8 = CLASE
+      Object.assign(cont.style, {position:'fixed', inset:'0', width:'100%', height:'100%',
+        zIndex:'499', pointerEvents:'none'});
+      dispatchEvent(new Event('resize'));
+      const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 900;
+      sim.setConfig({
+        simResolution: MOBILE?96:128, dyeResolution: MOBILE?512:1024,
+        densityDissipation: 2.2, velocityDissipation: 1.4,
+        pressureIterations: MOBILE?8:10, curl: 28,
+        splatRadius: MOBILE?0.12:0.1, splatForce: 5000,
+        hover:false, colorful:false,
+        transparent:true, bloom:false, sunrays:false,          // bloom rompe transparent en v0.8
+      });
+      sim.start();
+      // VISIBILIDAD POR SECCIÓN: sobre fondo claro → azul de marca en mezcla normal (se ve en el
+      // pergamino); sobre fondo oscuro → latón en 'screen' (brilla en el Atlántico). Reutiliza la
+      // señal cc-dark que la web ya calcula para el puntito del cursor.
+      const cc = document.getElementById('cc');
+      const GOLD = ['#b08d57','#c9b07e','#dcc89a'], AZUL = ['#223f83','#3a5aa8','#5a7bc8'];
+      let lastDark = null;
+      const applyTheme = () => {
+        const dark = !!(cc && cc.classList.contains('cc-dark'));
+        if (dark === lastDark) return;
+        lastDark = dark;
+        cont.style.mixBlendMode = dark ? 'screen' : 'normal';
+        try { sim.setConfig({ colorPalette: dark ? GOLD : AZUL }); } catch(_){}
+      };
+      applyTheme();
+      if (cc && 'MutationObserver' in window)
+        new MutationObserver(applyTheme).observe(cc, { attributes:true, attributeFilter:['class'] });
+      // pausa por inactividad (el solve corre cada frame para siempre)
+      let fluidPaused = false;
+      const setFluid = (run) => { if (run === !fluidPaused) return; fluidPaused = sim.togglePause(); };
+      let idleT = 0;
+      const wake = () => { setFluid(true); clearTimeout(idleT); idleT = setTimeout(() => setFluid(false), 1400); };
+      wake();
+      // fix coords HiDPI: splatAtLocation normaliza X por canvas.width (px dispositivo) e Y por clientHeight (CSS)
+      const fcv = cont.querySelector('canvas');
+      const sx = () => (fcv && fcv.clientWidth) ? fcv.width / fcv.clientWidth : (devicePixelRatio||1);
+      let lastX=null,lastY=null,accX=0,accY=0,curX=0,curY=0,pending=false;
+      const flush = () => { pending=false;
+        if (Math.abs(accX)+Math.abs(accY) > 4){ wake(); sim.splatAtLocation(curX*sx(), curY, accX, accY); } // X×sx, Y cruda, SIN color
+        accX=accY=0;
+      };
+      const feed = (x,y) => {
+        if (lastX!==null){ accX += (x-lastX)*2.5; accY += (y-lastY)*2.5; }
+        lastX=x; lastY=y; curX=x; curY=y;
+        if (!pending){ pending=true; requestAnimationFrame(flush); }
+      };
+      const resetTrail = () => { lastX=lastY=null; accX=accY=0; };
+      addEventListener('pointermove', (e)=>{ if (e.pointerType!=='touch') feed(e.clientX,e.clientY); }, {passive:true});
+      addEventListener('touchstart', (e)=>{ const t=e.touches[0]; if(t){lastX=t.clientX;lastY=t.clientY;} }, {passive:true});
+      addEventListener('touchmove', (e)=>{ const t=e.touches[0]; if(t) feed(t.clientX,t.clientY); }, {passive:true});
+      addEventListener('touchend', resetTrail, {passive:true});
+      addEventListener('touchcancel', resetTrail, {passive:true});
+      document.addEventListener('visibilitychange', ()=>{ document.hidden ? setFluid(false) : wake(); });
+    }).catch(()=>{});
   });
 
   /* ---------- A1 el barco compañero (derrota del margen derecho) ---------- */

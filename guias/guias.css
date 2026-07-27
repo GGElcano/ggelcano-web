@@ -1,0 +1,376 @@
+/* ============================================================
+   G&G ELCANO — Guías y recursos · hoja compartida
+   Estética: publireportaje náutico sobre pergamino.
+   Hereda la paleta y tipografías de la portada (index.html raíz):
+   Fraunces (display serif) · Inter (texto) · JetBrains Mono (rótulos).
+   Sin frameworks. Cada página carga esta hoja con ../guias.css
+   (índice: ./guias.css no — el índice vive en /guias/, usa guias.css).
+   ============================================================ */
+
+:root{
+  --azul:#223f83;
+  --azul-soft:#3a5aa8;
+  --noche:#101c3c;
+  --abismo:#070d20;
+  --paper:#f4efe2;
+  --paper-2:#ebe4d1;
+  --cream:#faf7ee;
+  --ink:#1b2238;
+  --mute:#4c536b;
+  --gold:#b08d57;
+  --gold-deep:#73592f;   /* latón AA sobre pergamino, para texto pequeño */
+  --gold-light:#c9b07e;
+  --line:rgba(34,63,131,.18);
+  --line-gold:rgba(176,141,87,.35);
+  --line-dark:rgba(201,176,126,.22);
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'Inter', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --medida:68ch;         /* ancho de lectura del cuerpo */
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+::selection{background:var(--azul);color:var(--cream)}
+img{max-width:100%;display:block}
+a{color:var(--azul)}
+a:hover{color:var(--noche)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ CABECERA MÍNIMA ============ */
+.g-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,4vw,52px);height:64px;
+  background:var(--paper);border-bottom:1px solid var(--line);
+  position:relative;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{width:32px;height:32px;background:var(--azul);display:grid;place-items:center;flex:0 0 auto}
+.brand-mark span{color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:12.5px;letter-spacing:-.5px;transform:scaleX(.92)}
+.brand-name{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--azul);font-size:15px;letter-spacing:.22em}
+.g-header .g-header-cta{
+  font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;
+  color:var(--azul);border:1px solid var(--line-gold);padding:8px 16px;border-radius:3px;
+  transition:background .3s,color .3s;
+}
+.g-header .g-header-cta:hover{background:var(--azul);color:#fff}
+
+/* ============ MIGAS ============ */
+.g-migas{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+  color:var(--gold-deep);text-transform:uppercase;
+  padding:14px clamp(20px,4vw,52px) 0;
+}
+.g-migas a{color:var(--gold-deep);text-decoration:none}
+.g-migas a:hover{color:var(--azul);text-decoration:underline}
+.g-migas span[aria-hidden]{margin:0 6px;color:var(--line-gold)}
+/* en héroes oscuros las migas van dentro del hero, en claro */
+.g-hero .g-migas{color:var(--gold-light);padding:0 0 18px}
+.g-hero .g-migas a{color:var(--gold-light)}
+.g-hero .g-migas a:hover{color:var(--cream)}
+
+/* ============ HERO EDITORIAL (foto + scrim) ============ */
+.g-hero{
+  position:relative;display:flex;align-items:flex-end;
+  min-height:min(72vh,640px);background:var(--abismo);color:var(--cream);
+  isolation:isolate;overflow:hidden;
+}
+.g-hero-media{position:absolute;inset:0;z-index:-2}
+.g-hero-media img{width:100%;height:100%;object-fit:cover}
+/* scrim obligatorio: bajo la zona de texto la opacidad NUNCA baja de .6 */
+.g-hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,
+    rgba(7,13,32,.42) 0%,
+    rgba(7,13,32,.60) 45%,
+    rgba(7,13,32,.86) 100%);
+}
+.g-hero-inner{
+  width:100%;max-width:1060px;margin:0 auto;
+  padding:clamp(90px,14vh,150px) clamp(20px,4vw,52px) clamp(40px,6vh,64px);
+}
+.g-kicker{
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+}
+.g-kicker::before{content:'';width:44px;height:1px;background:var(--gold-light);flex:0 0 auto}
+.g-hero h1{
+  font-family:var(--serif);font-weight:560;color:var(--cream);
+  font-size:clamp(32px,5.4vw,58px);line-height:1.15;
+  max-width:19ch;text-wrap:balance;
+}
+.g-hero .g-standfirst{
+  margin-top:20px;max-width:52ch;color:#d5dcee;
+  font-size:clamp(16px,1.9vw,19px);line-height:1.6;
+}
+.g-hero .g-firma{
+  margin-top:26px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;color:#98a3c4;text-transform:uppercase;
+}
+
+/* ============ CUERPO DE LECTURA (~68ch) ============ */
+.g-body{
+  max-width:calc(var(--medida) + 2 * clamp(20px,4vw,52px));
+  margin:0 auto;padding:clamp(44px,7vh,72px) clamp(20px,4vw,52px) clamp(56px,8vh,88px);
+}
+.g-body > *{max-width:var(--medida)}
+.g-body p{margin:0 0 1.35em;color:var(--ink)}
+.g-body p strong{font-weight:600}
+
+/* entradilla: primer párrafo, en serif italic */
+.g-entradilla{
+  font-family:var(--serif);font-style:italic;font-weight:420;
+  font-size:clamp(19px,2.3vw,22px);line-height:1.55;color:var(--mute);
+  border-bottom:1px solid var(--line-gold);padding-bottom:1.35em;
+  margin-bottom:1.6em !important;
+}
+
+/* capitular en el primer párrafo tras la entradilla */
+.g-entradilla + p::first-letter{
+  font-family:var(--serif);font-weight:640;color:var(--azul);
+  float:left;font-size:3.35em;line-height:.86;padding:.06em .12em 0 0;
+}
+
+.g-body h2{
+  font-family:var(--serif);font-weight:560;color:var(--noche);
+  font-size:clamp(24px,3vw,31px);line-height:1.2;
+  margin:2.1em 0 .75em;scroll-margin-top:80px;text-wrap:balance;
+}
+.g-body h2::before{
+  content:'';display:block;width:44px;height:2px;background:var(--gold);margin-bottom:16px;
+}
+.g-body h3{
+  font-family:var(--serif);font-weight:560;color:var(--azul);
+  font-size:clamp(19px,2.2vw,22px);line-height:1.25;margin:1.7em 0 .55em;
+}
+.g-body ul,.g-body ol{margin:0 0 1.35em;padding-left:1.25em}
+.g-body li{margin-bottom:.45em}
+.g-body li::marker{color:var(--gold-deep)}
+
+/* ============ PULL-QUOTE ============ */
+.g-pullquote{
+  font-family:var(--serif);font-style:italic;font-weight:560;
+  font-size:clamp(21px,2.8vw,27px);line-height:1.35;color:var(--azul);
+  border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);
+  padding:1.1em 0 1.1em 1.4em;margin:2em 0;position:relative;
+}
+.g-pullquote::before{
+  content:'“';position:absolute;left:0;top:.42em;
+  font-size:1.9em;line-height:1;color:var(--gold);font-style:normal;
+}
+.g-pullquote footer{
+  font-family:var(--mono);font-style:normal;font-weight:500;font-size:11.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-top:.9em;
+}
+
+/* ============ CAJA DESTACADA (pergamino-2, esquinas de carta) ============ */
+.g-destacado{
+  background:var(--paper-2);border:1px solid var(--line-gold);
+  padding:clamp(22px,3.4vw,34px);margin:2em 0;position:relative;
+}
+.g-destacado::before,.g-destacado::after{
+  content:'';position:absolute;width:12px;height:12px;border:1px solid var(--gold);
+}
+.g-destacado::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.g-destacado::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.g-destacado .g-caja-titulo{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);
+  margin-bottom:14px;
+}
+.g-destacado p:last-child,.g-destacado ul:last-child{margin-bottom:0}
+.g-destacado ul{list-style:none;padding-left:0}
+.g-destacado li{
+  padding-left:26px;position:relative;margin-bottom:.55em;
+}
+.g-destacado li::before{
+  content:'';position:absolute;left:0;top:.58em;width:14px;height:1px;background:var(--gold);
+}
+
+/* ============ CAJA DE DATOS (fondo noche) ============ */
+.g-datos{
+  background:var(--noche);color:#c3cbe2;border:1px solid var(--line-dark);
+  padding:clamp(22px,3.4vw,34px);margin:2em 0;
+}
+.g-datos .g-caja-titulo{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);
+  margin-bottom:16px;
+}
+.g-datos dl{display:grid;gap:12px}
+.g-datos dt{
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold-light);
+}
+.g-datos dd{margin:2px 0 6px;color:var(--cream)}
+.g-datos p:last-child{margin-bottom:0}
+.g-datos a{color:var(--gold-light)}
+.g-datos a:hover{color:var(--cream)}
+
+/* ============ FAQ ============ */
+.g-faq{border-top:1px solid var(--line);margin-top:1em}
+.g-faq details{border-bottom:1px solid var(--line)}
+.g-faq summary{
+  cursor:pointer;list-style:none;position:relative;
+  font-family:var(--serif);font-weight:560;font-size:18.5px;line-height:1.3;
+  color:var(--noche);padding:18px 44px 18px 0;
+}
+.g-faq summary::-webkit-details-marker{display:none}
+.g-faq summary::after{
+  content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:20px;color:var(--gold);transition:transform .3s var(--ease);
+}
+.g-faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.g-faq details p{padding:0 0 20px;color:var(--mute);max-width:60ch}
+.g-faq details p:last-of-type{padding-bottom:22px}
+
+/* ============ BLOQUE CTA ============ */
+.g-cta{
+  background:linear-gradient(160deg,var(--azul) 0%,var(--noche) 78%);
+  color:var(--cream);padding:clamp(52px,9vh,88px) clamp(20px,4vw,52px);
+  text-align:center;position:relative;overflow:hidden;
+}
+.g-cta::before{ /* meridiano decorativo */
+  content:'';position:absolute;left:50%;top:-40px;bottom:-40px;width:1px;
+  background:var(--line-dark);
+}
+.g-cta > *{position:relative}
+.g-cta .g-kicker{justify-content:center;color:var(--gold-light)}
+.g-cta .g-kicker::before{background:var(--gold-light)}
+.g-cta .g-kicker::after{content:'';width:44px;height:1px;background:var(--gold-light);flex:0 0 auto}
+.g-cta h2{
+  font-family:var(--serif);font-weight:560;font-size:clamp(26px,4vw,40px);
+  line-height:1.18;max-width:24ch;margin:0 auto 16px;text-wrap:balance;color:var(--cream);
+}
+.g-cta p{max-width:52ch;margin:0 auto 30px;color:#c3cbe2}
+.g-cta .btn-cta{
+  display:inline-block;background:var(--gold);color:var(--abismo);
+  font-weight:600;font-size:15px;letter-spacing:.03em;text-decoration:none;
+  padding:15px 34px;border-radius:3px;transition:background .3s,transform .3s var(--ease);
+}
+.g-cta .btn-cta:hover{background:var(--gold-light);transform:translateY(-2px);color:var(--abismo)}
+.g-cta .g-cta-nota{
+  margin:18px auto 0;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:#98a3c4;
+}
+
+/* ============ GUÍAS HERMANAS (enlaces internos) ============ */
+.g-hermanas{
+  border-top:1px solid var(--line);padding-top:1.6em;margin-top:2.4em;
+}
+.g-hermanas .g-caja-titulo{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px;
+}
+.g-hermanas ul{list-style:none;padding:0;margin:0}
+.g-hermanas li{margin-bottom:.5em;padding-left:26px;position:relative}
+.g-hermanas li::before{
+  content:'';position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--gold);
+}
+.g-hermanas a{text-decoration:none;font-weight:500;border-bottom:1px solid var(--line-gold)}
+.g-hermanas a:hover{border-bottom-color:var(--azul)}
+
+/* ============ ÍNDICE: REJILLA DE TARJETAS ============ */
+.g-index-hero{
+  position:relative;background:var(--abismo);color:var(--cream);
+  isolation:isolate;overflow:hidden;
+}
+.g-index-hero .g-hero-media{position:absolute;inset:0;z-index:-2}
+.g-index-hero .g-hero-media img{width:100%;height:100%;object-fit:cover}
+.g-index-hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(7,13,32,.66),rgba(7,13,32,.88));
+}
+.g-index-hero .g-hero-inner{padding:clamp(70px,11vh,110px) clamp(20px,4vw,52px) clamp(52px,8vh,80px)}
+.g-index-hero h1{
+  font-family:var(--serif);font-weight:560;color:var(--cream);
+  font-size:clamp(34px,5.6vw,60px);line-height:1.15;max-width:18ch;text-wrap:balance;
+}
+.g-index-hero .g-standfirst{margin-top:18px;max-width:54ch;color:#d5dcee;font-size:clamp(16px,1.9vw,18.5px)}
+
+.g-grid{
+  max-width:1180px;margin:0 auto;
+  padding:clamp(44px,7vh,72px) clamp(20px,4vw,52px) clamp(64px,9vh,96px);
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:clamp(22px,3vw,36px);
+}
+.g-card{
+  background:var(--cream);border:1px solid var(--line);
+  display:flex;flex-direction:column;position:relative;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;
+}
+.g-card:hover{
+  transform:translateY(-4px);border-color:var(--line-gold);
+  box-shadow:0 18px 40px -18px rgba(16,28,60,.35);
+}
+.g-card-media{aspect-ratio:3/2;overflow:hidden;background:var(--noche)}
+.g-card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.g-card:hover .g-card-media img{transform:scale(1.045)}
+.g-card-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.g-card-num{
+  font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:.2em;color:var(--gold-deep);margin-bottom:10px;
+}
+.g-card h2{
+  font-family:var(--serif);font-weight:560;font-size:21px;line-height:1.25;
+  color:var(--noche);margin-bottom:10px;text-wrap:balance;
+}
+.g-card h2 a{color:inherit;text-decoration:none}
+/* toda la tarjeta clicable sin sacrificar accesibilidad */
+.g-card h2 a::after{content:'';position:absolute;inset:0}
+.g-card p{font-size:14.5px;color:var(--mute);line-height:1.6;margin-bottom:16px}
+.g-card .g-card-leer{
+  margin-top:auto;font-family:var(--mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--azul);
+  display:flex;align-items:center;gap:10px;
+}
+.g-card .g-card-leer::after{
+  content:'';width:22px;height:1px;background:var(--gold);
+  transition:width .35s var(--ease);
+}
+.g-card:hover .g-card-leer::after{width:40px}
+
+/* ============ PIE BREVE ============ */
+.g-footer{
+  background:var(--abismo);color:#aeb6cf;
+  padding:44px clamp(20px,4vw,52px) 30px;font-size:13.5px;
+}
+.g-footer-top{
+  display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:space-between;
+  padding-bottom:22px;border-bottom:1px solid var(--line-dark);margin-bottom:20px;
+}
+.g-footer .brand-name{color:var(--cream)}
+.g-footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.g-footer nav a{color:#aeb6cf;text-decoration:none}
+.g-footer nav a:hover{color:var(--gold-light)}
+.g-footer-base{
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  font-size:12.5px;color:#8a93b3;
+}
+.g-footer-base .mono{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--gold-light);
+}
+.g-footer a{color:#aeb6cf}
+.g-footer a:hover{color:var(--gold-light)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:720px){
+  body{font-size:16px}
+  .g-hero{min-height:78vh}
+  .g-hero-inner{padding-top:110px}
+  .g-pullquote{padding-left:1.1em}
+  .g-footer-top,.g-footer-base{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .g-card,.g-card-media img,.g-card-leer::after,.btn-cta{transition:none!important}
+  .g-card:hover{transform:none}
+}

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athendo · Web, carta y reservas para tu restaurante, con una recepcionista de IA que coge el teléfono</title>
+<meta name="description" content="Todo lo digital de tu restaurante, resuelto: web, SEO, carta digital y reservas online, más una recepcionista con inteligencia artificial que coge el teléfono 24/7 con voz humana en español. Sin comisión por reserva. Hecho en Euskadi.">
+<meta property="og:title" content="Athendo · Tu restaurante digital, con recepcionista de IA al teléfono">
+<meta property="og:description" content="Web, SEO, carta y reservas + una recepcionista de IA que coge el teléfono por ti. Para restaurantes y hostelería.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/athendo-emblema-96.png">
+<link rel="apple-touch-icon" href="assets/athendo-emblema-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#1f50e5;
+  --accent-hover:#1740c2;
+  --bg:#f4f5f3;
+  --surface:#ffffff;
+  --text:#1a1d1a;
+  --muted:#5c635b;
+  --dark:#16181a;
+  --dark-soft:#1f2225;
+  --line:#e4e7e1;
+  --radius:13px;
+  --radius-lg:22px;
+  --shadow-sm:0 1px 3px rgba(20,24,18,.06),0 6px 16px rgba(20,24,18,.05);
+  --shadow-md:0 10px 30px rgba(20,24,18,.10);
+  --shadow-lg:0 24px 60px rgba(20,24,18,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+section{position:relative}
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-weight:600;font-size:1rem;
+  padding:14px 24px;border-radius:var(--radius);
+  border:1.5px solid transparent;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(31,80,229,.35)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 10px 26px rgba(31,80,229,.42)}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--text);transform:translateY(-2px)}
+.btn-ghost-dark{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18)}
+.btn-ghost-dark:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn-lg{padding:17px 32px;font-size:1.06rem}
+
+/* ---------- Navbar ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,245,243,.82);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid rgba(228,231,225,.7);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.18rem;letter-spacing:-.02em}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),#4d7bff);
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.05rem;
+  box-shadow:0 4px 12px rgba(31,80,229,.4);
+}
+.logo-img{height:34px;width:auto;display:block}
+footer .logo-img{height:30px}
+.logo-emblema{height:34px;width:34px;display:block}
+.logo-word{font-weight:700;font-size:1.28rem;letter-spacing:-.02em;color:#242c37}
+.ficon svg,.wi svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wi svg{width:24px;height:24px}
+
+/* ---------- Preloader (vídeo logo) ---------- */
+#preloader{
+  position:fixed;inset:0;z-index:999;background:#fff;
+  display:grid;place-items:center;transition:opacity .55s ease;
+}
+#preloader.hide{opacity:0;pointer-events:none}
+#preloader video{width:min(52vw,320px);height:auto;display:block}
+@media(prefers-reduced-motion:reduce){#preloader{display:none}}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:var(--muted);font-weight:500;font-size:.96rem;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px}
+.menu-toggle span{display:block;width:24px;height:2px;background:var(--text);margin:5px 0;border-radius:2px}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav-cta .btn-secondary{display:none}
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.84,.44,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:74px 0 90px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;top:-220px;right:-160px;width:560px;height:560px;
+  background:radial-gradient(circle,rgba(31,80,229,.22),transparent 65%);
+  filter:blur(10px);z-index:0;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(31,80,229,.13);color:#173fa9;
+  font-weight:600;font-size:.84rem;padding:7px 14px;border-radius:100px;margin-bottom:22px;
+  border:1px solid rgba(31,80,229,.25);
+}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(31,80,229,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,80,229,.55)}70%{box-shadow:0 0 0 9px rgba(31,80,229,0)}100%{box-shadow:0 0 0 0 rgba(31,80,229,0)}}
+h1{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.07;letter-spacing:-.03em;font-weight:700;margin-bottom:20px}
+h1 .hl{color:var(--accent)}
+.hero p.lead{font-size:1.18rem;color:var(--muted);max-width:540px;margin-bottom:32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-trust{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;font-weight:500}
+.hero-trust .check{color:var(--accent);font-weight:700}
+
+/* ---------- Mockup panel ---------- */
+.mockup{
+  background:var(--surface);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  overflow:hidden;position:relative;transform:rotate(.4deg);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:rotate(.4deg) translateY(0)}50%{transform:rotate(.4deg) translateY(-10px)}}
+.mock-top{display:flex;align-items:center;gap:7px;padding:13px 16px;background:var(--dark);border-bottom:1px solid rgba(255,255,255,.06)}
+.mock-top i{width:11px;height:11px;border-radius:50%;display:block}
+.mock-top i:nth-child(1){background:#ff5f57}.mock-top i:nth-child(2){background:#febc2e}.mock-top i:nth-child(3){background:#28c840}
+.mock-url{margin-left:10px;color:#7c8479;font-size:.78rem;font-weight:500;background:rgba(255,255,255,.06);padding:3px 12px;border-radius:7px}
+.mock-body{padding:20px}
+.mock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mock-head h4{font-size:1.05rem;font-weight:600}
+.mock-pill{font-size:.72rem;font-weight:600;color:#173fa9;background:rgba(31,80,229,.14);padding:4px 11px;border-radius:100px}
+.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.mstat{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px}
+.mstat b{display:block;font-size:1.35rem;letter-spacing:-.02em;line-height:1}
+.mstat span{font-size:.72rem;color:var(--muted);font-weight:500}
+.mres{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:9px;background:#fff;transition:transform .2s}
+.mres:hover{transform:translateX(3px)}
+.mavatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.85rem;color:#16223a;flex:none}
+.mres .minfo{flex:1;min-width:0}
+.mres .mname{font-weight:600;font-size:.9rem}
+.mres .mmeta{font-size:.76rem;color:var(--muted)}
+.mtag{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:100px;flex:none}
+.mtag.voz{background:rgba(31,80,229,.14);color:#173fa9}
+.mtag.web{background:#eef1ff;color:#4a57c4}
+.mtag.wa{background:#e3f7ea;color:#1f9d52}
+
+/* ---------- Sectores chips ---------- */
+.sectores{padding:30px 0 6px}
+.sectores p.kicker{text-align:center;color:var(--muted);font-weight:500;font-size:.92rem;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.chip{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--surface);border:1px solid var(--line);
+  padding:11px 18px;border-radius:100px;font-weight:600;font-size:.95rem;
+  box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s;
+}
+.chip:hover{transform:translateY(-3px);border-color:var(--accent)}
+.chip .em{font-size:1.15rem}
+
+/* ---------- Section headings ---------- */
+.sec{padding:88px 0}
+.sec-head{max-width:680px;margin:0 auto 54px;text-align:center}
+.sec-tag{display:inline-block;color:var(--accent);font-weight:600;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.1;font-weight:700;margin-bottom:14px}
+.sec-head p{color:var(--muted);font-size:1.1rem}
+
+/* ---------- Problema / solución ---------- */
+.ps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ps-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;
+}
+.ps-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.ps-prob{display:flex;gap:11px;align-items:flex-start;margin-bottom:16px;color:var(--muted)}
+.ps-prob .x{flex:none;width:26px;height:26px;border-radius:8px;background:#fdecec;color:#d8473f;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.ps-prob b{color:var(--text);font-weight:600}
+.ps-sol{display:flex;gap:11px;align-items:flex-start;padding-top:16px;border-top:1px dashed var(--line)}
+.ps-sol .v{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(31,80,229,.16);color:#173fa9;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+
+/* ---------- Características ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 26px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden;
+}
+.feat:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(31,80,229,.5)}
+.feat .ficon{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.55rem;
+  background:linear-gradient(135deg,rgba(31,80,229,.16),rgba(31,80,229,.06));margin-bottom:18px;
+}
+.feat h3{font-size:1.18rem;font-weight:600;margin-bottom:9px;letter-spacing:-.01em}
+.feat p{color:var(--muted);font-size:.97rem}
+.feat .badge-star{position:absolute;top:18px;right:18px;font-size:.7rem;font-weight:600;color:#173fa9;background:rgba(31,80,229,.13);padding:3px 9px;border-radius:100px}
+
+/* ---------- Cómo funciona (dark) ---------- */
+.dark-sec{background:var(--dark);color:#fff}
+.dark-sec .sec-head h2{color:#fff}
+.dark-sec .sec-head p{color:#a8b0a4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.step{position:relative;padding:30px 24px;background:var(--dark-soft);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-5px);border-color:rgba(31,80,229,.45)}
+.step .num{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  font-weight:700;font-size:1.2rem;color:#fff;
+  background:linear-gradient(135deg,var(--accent),#4d7bff);margin-bottom:18px;
+}
+.step h3{font-size:1.2rem;font-weight:600;margin-bottom:9px;color:#fff}
+.step p{color:#a8b0a4;font-size:.97rem}
+
+/* ---------- Por qué nosotros ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);transition:transform .22s}
+.why:hover{transform:translateY(-3px)}
+.why .wi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(31,80,229,.13)}
+.why h3{font-size:1.04rem;font-weight:600;margin-bottom:5px}
+.why p{font-size:.92rem;color:var(--muted)}
+
+/* ---------- Testimonios ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.testi:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stars{color:#f5b50a;font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.testi blockquote{font-size:1.02rem;color:var(--text);margin-bottom:20px;flex:1}
+.testi .who{display:flex;align-items:center;gap:12px}
+.testi .who .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#16223a}
+.testi .who b{display:block;font-size:.95rem}
+.testi .who span{font-size:.82rem;color:var(--muted)}
+
+/* ---------- Precios ---------- */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:32px 28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s;
+}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.plan.featured{border:2px solid var(--accent);box-shadow:0 24px 50px rgba(31,80,229,.18);transform:scale(1.02)}
+.plan.featured:hover{transform:scale(1.02) translateY(-6px)}
+.plan .pop{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:600;font-size:.78rem;padding:6px 16px;border-radius:100px;box-shadow:0 6px 16px rgba(31,80,229,.4);white-space:nowrap}
+.plan h3{font-size:1.25rem;font-weight:600;margin-bottom:6px}
+.plan .ptag{color:var(--muted);font-size:.92rem;margin-bottom:20px;min-height:42px}
+.plan .price{display:flex;align-items:baseline;gap:5px;margin-bottom:4px}
+.plan .price .amt{font-size:2.7rem;font-weight:700;letter-spacing:-.03em}
+.plan .price .per{color:var(--muted);font-size:.95rem;font-weight:500}
+.plan .setup{font-size:.82rem;color:var(--muted);margin-bottom:24px}
+.plan ul{list-style:none;margin-bottom:28px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:.95rem;color:var(--text);border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:none}
+.plan li .tick{flex:none;color:var(--accent);font-weight:700;margin-top:1px}
+.plan li.off{color:#a3a9a0}
+.plan li.off .tick{color:#cfd3cc}
+.plan .btn{width:100%}
+.price-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
+.price-note b{color:var(--text)}
+/* Oferta flash */
+.flash-banner{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:linear-gradient(100deg,var(--accent),#3d6bff);color:#fff;border-radius:var(--radius);padding:16px 22px;margin-bottom:26px;box-shadow:0 12px 30px rgba(31,80,229,.28)}
+.flash-banner .flash-txt{font-size:1.05rem;line-height:1.5}
+.flash-banner .flash-badge{display:inline-block;background:rgba(255,255,255,.22);border-radius:100px;padding:3px 12px;font-weight:700;font-size:.82rem;margin-right:10px;vertical-align:middle}
+.flash-banner .flash-pct{font-size:1.9rem;font-weight:800;letter-spacing:-.01em;vertical-align:middle;margin-right:3px}
+.flash-banner .flash-sep{opacity:.7;margin:0 3px}
+.flash-banner .flash-timer{font-weight:700;white-space:nowrap;text-align:center;background:rgba(0,0,0,.2);border-radius:16px;padding:10px 22px}
+.flash-banner .flash-timer-lbl{display:block;font-size:.8rem;font-weight:500;opacity:.9;letter-spacing:.02em}
+.flash-banner #flash-count{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums}
+.plan .price .amt-old{font-size:1.35rem;font-weight:600;color:var(--muted);text-decoration:line-through;margin-right:7px}
+.plan .price.on-offer .amt{color:var(--accent)}
+@media(max-width:560px){.flash-banner{flex-direction:column;text-align:center}}
+/* ---------- Fotos ---------- */
+.sec-photo{max-width:900px;margin:0 auto 50px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.sec-photo img{width:100%;display:block}
+.photo-band{position:relative;min-height:360px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center}
+.photo-band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,18,32,.5),rgba(13,18,32,.7))}
+.photo-band .pb-in{position:relative;max-width:800px;padding:60px 24px;color:#fff}
+.photo-band .pb-in span{display:inline-block;color:#bcd0ff;font-weight:600;font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+.photo-band .pb-in p{font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.browser-frame{max-width:880px;margin:52px auto 0;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:#fff}
+.browser-frame .bf-bar{display:flex;gap:7px;padding:12px 16px;background:#f1f3f0;border-bottom:1px solid var(--line)}
+.browser-frame .bf-bar span{width:11px;height:11px;border-radius:50%;background:#d3d7ce}
+.browser-frame img{width:100%;display:block}
+.browser-frame .bf-cap{padding:14px 18px;font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);text-align:center}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{max-width:780px;margin:0 auto}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;transition:box-shadow .2s}
+.faq-item[open]{box-shadow:var(--shadow-sm)}
+.faq-item summary{
+  cursor:pointer;padding:22px 24px;font-weight:600;font-size:1.06rem;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .ico{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(31,80,229,.13);color:#173fa9;display:grid;place-items:center;font-weight:700;transition:transform .25s}
+.faq-item[open] summary .ico{transform:rotate(45deg)}
+.faq-item .ans{padding:0 24px 22px;color:var(--muted);font-size:.99rem}
+
+/* ---------- CTA final + form ---------- */
+.cta-final{background:var(--dark);color:#fff;border-radius:var(--radius-lg);padding:54px;margin:0 22px;position:relative;overflow:hidden}
+.cta-wrap{max-width:1180px;margin:0 auto;padding-top:88px;padding-bottom:30px}
+.cta-final::before{content:"";position:absolute;top:-120px;right:-90px;width:420px;height:420px;background:radial-gradient(circle,rgba(31,80,229,.28),transparent 65%);pointer-events:none}
+.cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.cta-inner h2{font-size:clamp(1.9rem,3.6vw,2.5rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:16px;color:#fff}
+.cta-inner p.sub{color:#b3bbaf;font-size:1.08rem;margin-bottom:24px}
+.cta-bullets{list-style:none}
+.cta-bullets li{display:flex;gap:10px;align-items:center;padding:7px 0;color:#d4dacd;font-size:.97rem}
+.cta-bullets li .c{color:var(--accent);font-weight:700}
+.form-card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-lg)}
+.form-card h3{color:var(--text);font-size:1.2rem;margin-bottom:6px}
+.form-card .fp{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.field input{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;
+  font-family:inherit;font-size:.97rem;color:var(--text);background:var(--bg);transition:border-color .15s,background .15s;
+}
+.field input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(31,80,229,.15)}
+.form-card .btn{width:100%;margin-top:6px}
+.form-card .legal-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:14px;line-height:1.45}
+.form-card .legal-note a{color:var(--accent);font-weight:600}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.form-status{margin-top:14px;text-align:center;font-size:.92rem;font-weight:600;padding:10px 12px;border-radius:10px}
+.form-status.ok{background:#e3f7ea;color:#1f7a44}
+.form-status.err{background:#fdecec;color:#d8473f}
+.btn[disabled]{opacity:.6;cursor:default;transform:none!important}
+
+/* ---------- Footer ---------- */
+footer{background:var(--bg);padding:70px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.foot-brand .logo{margin-bottom:14px}
+.foot-brand p{color:var(--muted);font-size:.94rem;max-width:300px}
+.foot-col h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text);margin-bottom:16px;font-weight:600}
+.foot-col a{display:block;color:var(--muted);font-size:.94rem;padding:5px 0;transition:color .15s}
+.foot-col a:hover{color:var(--accent)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.86rem}
+.foot-legal{display:flex;gap:20px;flex-wrap:wrap}
+.foot-legal a:hover{color:var(--accent)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero{padding:50px 0 64px}
+  .ps-grid,.feat-grid,.steps,.why-grid,.testi-grid,.pricing-grid{grid-template-columns:1fr 1fr}
+  .cta-inner{grid-template-columns:1fr;gap:34px}
+  .plan.featured{transform:none}
+  .plan.featured:hover{transform:translateY(-6px)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .sec{padding:62px 0}
+  .ps-grid,.feat-grid,.steps,.why-grid,.testi-grid,.pricing-grid{grid-template-columns:1fr}
+  .cta-final{padding:36px 26px;margin:0 16px}
+  .menu-toggle{display:block}
+  .mock-stats{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PRELOADER (logo animado) ===== -->
+<div id="preloader">
+  <video src="assets/athendo-logo.mp4" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
+</div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Athendo"><img src="assets/athendo-emblema-512.png" alt="" class="logo-emblema"><span class="logo-word">athendo</span></a>
+    <nav class="nav-links">
+      <a href="#caracteristicas">Características</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://gg-reservas-admin.pages.dev/login" class="btn btn-secondary">Iniciar sesión</a>
+      <a href="#demo" class="btn btn-primary">Pedir demo</a>
+      <button class="menu-toggle" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><span class="dot-live"></span> Web · SEO · carta · reservas + una recepcionista de IA que coge el teléfono</span>
+      <h1 class="reveal d1">Haz que la IA gestione las tareas <span class="hl">sencillas y repetitivas</span> por ti</h1>
+      <p class="lead reveal d2">Te dejamos resuelto todo lo digital de tu restaurante —<b>web, SEO, carta y reservas</b>— y, lo que más sorprende: una <b>recepcionista con inteligencia artificial que coge el teléfono</b>, apunta las reservas y nunca cuelga. Funcionando 24/7, sin que tengas que estar pendiente.</p>
+      <div class="hero-cta reveal d2">
+        <a href="#demo" class="btn btn-primary btn-lg">Pídenos una demo</a>
+        <a href="tel:+34946910280" class="btn btn-secondary btn-lg">Llámala y escúchala</a>
+      </div>
+      <div class="hero-trust reveal d3">
+        <span><span class="check">✓</span> Voz humana en español</span>
+        <span><span class="check">✓</span> Sin comisión por reserva</span>
+        <span><span class="check">✓</span> Hecho en Euskadi</span>
+      </div>
+    </div>
+
+    <!-- Mockup panel -->
+    <div class="mockup reveal d2" aria-hidden="true">
+      <div class="mock-top">
+        <i></i><i></i><i></i>
+        <span class="mock-url">athendo · panel</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-head">
+          <h4>Reservas de hoy</h4>
+          <span class="mock-pill">● En directo</span>
+        </div>
+        <div class="mock-stats">
+          <div class="mstat"><b>38</b><span>Reservas</span></div>
+          <div class="mstat"><b>112</b><span>Comensales</span></div>
+          <div class="mstat"><b>9</b><span>Por teléfono</span></div>
+        </div>
+        <div class="mres">
+          <div class="mavatar" style="background:#c5d2ff">LR</div>
+          <div class="info"><div class="mname">Lucía Reguera · 4 pers.</div><div class="mmeta">Hoy · 21:30 · Mesa 7</div></div>
+          <span class="mtag voz">Bot voz</span>
+        </div>
+        <div class="mres">
+          <div class="mavatar" style="background:#c8d4ff">MA</div>
+          <div class="info"><div class="mname">Mikel Aretxaga · 2 pers.</div><div class="mmeta">Hoy · 14:00 · Terraza</div></div>
+          <span class="mtag web">Web</span>
+        </div>
+        <div class="mres">
+          <div class="mavatar" style="background:#bcd0ff">CG</div>
+          <div class="info"><div class="mname">Carmen Gil · 6 pers.</div><div class="mmeta">Hoy · 22:00 · Salón</div></div>
+          <span class="mtag wa">WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VÍDEO ===== -->
+<section class="sec" id="video" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="text-align:center;max-width:1000px;margin-inline:auto">
+    <p class="kicker reveal">Míralo en 45 segundos</p>
+    <h2 class="reveal d1">Así funciona Athendo</h2>
+    <div class="reveal d2" style="margin-top:34px;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(20,40,90,.18);line-height:0">
+      <video controls preload="none" playsinline poster="assets/promo-poster.jpg" style="width:100%;display:block;background:#000;aspect-ratio:16/9">
+        <source src="assets/promo-athendo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTORES ===== -->
+<section class="sectores">
+  <div class="wrap">
+    <p class="kicker reveal">Pensado para restaurantes y hostelería</p>
+    <div class="chips">
+      <span class="chip reveal">Restaurantes</span>
+      <span class="chip reveal d1">Asadores</span>
+      <span class="chip reveal d1">Sidrerías</span>
+      <span class="chip reveal d2">Marisquerías</span>
+      <span class="chip reveal d2">Bares y cafeterías</span>
+      <span class="chip reveal d3">Y más hostelería</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMA / SOLUCIÓN ===== -->
+<section class="sec" id="problema">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">El día a día de tu negocio</span>
+      <h2>El teléfono no para. El servicio tampoco.</h2>
+      <p>Cada llamada perdida es una reserva que se va a otro sitio. Esto es lo que cambia con Athendo.</p>
+    </div>
+    <figure class="sec-photo reveal d1"><img src="assets/foto-telefono.jpg" alt="Camarera cogiendo una reserva por teléfono mientras atiende la barra del local" loading="lazy"></figure>
+    <div class="ps-grid">
+      <div class="ps-card reveal">
+        <div class="ps-prob"><span class="x">✕</span><span><b>No puedes coger el teléfono</b> mientras atiendes una mesa, llevas los platos o estás en plena cocina.</span></div>
+        <div class="ps-sol"><span class="v">✓</span><span>Un <b>bot de voz IA contesta cada llamada</b>, toma la reserva y, si hace falta, te la pasa a ti.</span></div>
+      </div>
+      <div class="ps-card reveal d1">
+        <div class="ps-prob"><span class="x">✕</span><span><b>Te quedan huecos vacíos</b> porque la gente que quiere reservar a las 23:00 no te encuentra abierto.</span></div>
+        <div class="ps-sol"><span class="v">✓</span><span>Una <b>página de reservas abierta 24/7</b>: tus clientes reservan cuando quieran, también de madrugada.</span></div>
+      </div>
+      <div class="ps-card reveal d2">
+        <div class="ps-prob"><span class="x">✕</span><span><b>La gente no aparece</b> (los famosos "no-shows") y pierdes la mesa toda la noche.</span></div>
+        <div class="ps-sol"><span class="v">✓</span><span><b>Recordatorios automáticos por WhatsApp y email</b> que reducen las ausencias de forma clara.</span></div>
+      </div>
+      <div class="ps-card reveal d3">
+        <div class="ps-prob"><span class="x">✕</span><span><b>Llevas la agenda en una libreta</b> o en mil sitios y nadie del equipo se entera de nada.</span></div>
+        <div class="ps-sol"><span class="v">✓</span><span>Un <b>único panel sencillo</b> con todas las reservas: vista de día, de mes, lista y plano de sala.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARACTERÍSTICAS ===== -->
+<section class="sec" id="caracteristicas" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Todo tu digital, resuelto</span>
+      <h2>Tu restaurante, completo por dentro</h2>
+      <p>No es solo una agenda de reservas: te montamos toda tu presencia digital y, encima, una recepcionista de IA que coge el teléfono por ti.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal" style="grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;background:linear-gradient(120deg,#eef2ff,#fff)">
+        <span class="badge-star">★ Lo que más sorprende</span>
+        <div class="ficon" style="margin:0"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
+        <div style="flex:1;min-width:260px">
+          <h3>Una recepcionista de IA coge tu teléfono</h3>
+          <p style="margin:0">Contesta cada llamada con <b>voz humana en español</b>, apunta la reserva, responde las dudas de siempre (horario, dónde estáis, si hay terraza) y te pasa la llamada a una persona cuando hace falta. 24/7, aunque tengas el local lleno.</p>
+        </div>
+        <a href="tel:+34946910280" class="btn btn-primary" style="white-space:nowrap">Llámala y escúchala</a>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.4 4 5.6 4 9s-1.3 6.6-4 9c-2.7-2.4-4-5.6-4-9s1.3-6.6 4-9z"/></svg></div>
+        <h3>Tu web profesional</h3>
+        <p>Te montamos la web de tu restaurante: bonita, rápida y lista para recibir reservas. Si ya tienes, integramos las reservas en ella.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="ficon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></div>
+        <h3>SEO: que te encuentren en Google</h3>
+        <p>Optimizamos tu presencia para que, cuando alguien busque dónde cenar en tu zona, aparezcas tú. Más visitas, más reservas.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></div>
+        <h3>Carta digital y códigos QR</h3>
+        <p>Tu carta con fotos y precios, accesible por QR en la mesa. La importas desde un PDF o una foto y la IA la ordena por ti.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Reservas online 24/7</h3>
+        <p>Tu página de reservas y un botón en tu web. Tus clientes reservan solos, a cualquier hora, también de madrugada.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 0 1-11.5 7.2L4 20.5l1.8-5.3A8 8 0 1 1 21 11.5z"/></svg></div>
+        <h3>WhatsApp y email automáticos</h3>
+        <p>Confirmación al instante y recordatorio 24 h antes por WhatsApp y email. Menos ausencias, más mesas aprovechadas.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M3 21h18M7 21v-7M12 21V6M17 21v-10"/></svg></div>
+        <h3>Panel sencillo e informes</h3>
+        <p>Todas las reservas en un sitio (día, mes, lista, plano de sala) y datos claros: cuántas, de dónde llegan y tus horas punta. Sin ser informático.</p>
+      </div>
+    </div>
+    <div class="browser-frame reveal">
+      <div class="bf-bar"><span></span><span></span><span></span></div>
+      <img src="assets/app-carta.png" alt="Carta digital de Athendo con platos, precios y alérgenos, accesible por QR en la mesa" loading="lazy">
+      <div class="bf-cap">Así ve tu cliente la carta digital: con QR en la mesa y siempre actualizada.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CÓMO FUNCIONA ===== -->
+<section class="sec dark-sec" id="como">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Simple de principio a fin</span>
+      <h2>En marcha en 3 pasos</h2>
+      <p>Sin obras, sin cambiar de número y sin papeleo técnico. Nosotros lo dejamos listo y tú solo recibes reservas.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>Lo configuramos contigo</h3>
+        <p>Nos dices cómo es tu restaurante (mesas, horarios y cierres) y lo dejamos montado por ti, con plantillas listas para hostelería.</p>
+      </div>
+      <div class="step reveal d1">
+        <div class="num">2</div>
+        <h3>Conectamos tus canales</h3>
+        <p>Activamos tu página de reservas, el botón en tu web, el WhatsApp y, si quieres, el bot de voz que cogerá tus llamadas.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="num">3</div>
+        <h3>Empiezas a recibir reservas</h3>
+        <p>Tus clientes reservan online y por teléfono, reciben sus recordatorios solos, y tú lo ves todo desde un único panel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POR QUÉ NOSOTROS ===== -->
+<div class="photo-band" style="background-image:url('assets/foto-restaurante.jpg')">
+  <div class="pb-in reveal">
+    <span>Tú, a lo tuyo</span>
+    <p>Céntrate en la cocina y en tus clientes. Athendo coge el teléfono, llena las mesas y te avisa de todo.</p>
+  </div>
+</div>
+
+<section class="sec" id="porque">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Por qué Athendo</span>
+      <h2>No es otra agenda online más</h2>
+      <p>Lo que de verdad nos diferencia de las herramientas que ya conoces.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><div class="wi"><svg viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 10v4"/></svg></div><div><h3>Bot de voz en español de España</h3><p>Coge el teléfono de verdad, con voz natural y cercana, no un contestador robótico.</p></div></div>
+      <div class="why reveal d1"><div class="wi"><svg viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 0 1-11.5 7.2L4 20.5l1.8-5.3A8 8 0 1 1 21 11.5z"/></svg></div><div><h3>WhatsApp integrado</h3><p>El canal donde tus clientes ya están. Confirmaciones y recordatorios donde sí los leen.</p></div></div>
+      <div class="why reveal d2"><div class="wi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M17 14a5.5 5.5 0 0 1 3.5 5"/></svg></div><div><h3>Soporte cercano</h3><p>Personas que cogen el teléfono y te ayudan en tu idioma. Nada de tickets que tardan días.</p></div></div>
+      <div class="why reveal"><div class="wi"><svg viewBox="0 0 24 24"><path d="m2 20 7-13 4.5 8M13 20l4-8 5 8z"/></svg></div><div><h3>Hecho en Euskadi</h3><p>Producto desarrollado aquí, pensado para negocios de aquí. Cumplimos TicketBAI y factura legal.</p></div></div>
+      <div class="why reveal d1"><div class="wi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div><h3>Cumplimiento RGPD</h3><p>Tus datos y los de tus clientes, tratados conforme a la normativa europea de protección de datos.</p></div></div>
+      <div class="why reveal d2"><div class="wi"><svg viewBox="0 0 24 24"><path d="M17.5 7A6 6 0 1 0 17.5 17M4 10.5h9M4 13.5h9"/></svg></div><div><h3>Sin comisión por reserva</h3><p>Pagas una cuota fija y clara. Cada reserva es tuya: no nos llevamos un porcentaje de tu mesa.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIOS ===== -->
+<section class="sec" id="testimonios" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Lo que dicen los negocios</span>
+      <h2>Negocios como el tuyo, con el teléfono más tranquilo</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"En hora punta ya no perdemos llamadas. El bot coge el teléfono, apunta la mesa y nosotros seguimos en cocina. Hemos llenado noches que antes se nos escapaban."</blockquote>
+        <div class="who"><div class="av" style="background:#c5d2ff">JU</div><div><b>Jon Uriarte</b><span>Restaurante · Bilbao</span></div></div>
+      </div>
+      <div class="testi reveal d1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Los recordatorios por WhatsApp nos han quitado un montón de mesas perdidas. La gente avisa o viene. En un viernes lleno, eso es dinero directo."</blockquote>
+        <div class="who"><div class="av" style="background:#c8d4ff">AM</div><div><b>Ane Martín</b><span>Asador · Donostia</span></div></div>
+      </div>
+      <div class="testi reveal d2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Pensé que sería un lío y en una tarde estaba funcionando. Las reservas entran solas, también de madrugada, y la web nos la dejaron montada ellos."</blockquote>
+        <div class="who"><div class="av" style="background:#bcd0ff">IZ</div><div><b>Iker Zubeldia</b><span>Restaurante · Vitoria-Gasteiz</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRECIOS ===== -->
+<section class="sec" id="precios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Inversión</span>
+      <h2>Cuesta menos que perder llamadas y mesas</h2>
+      <p>No es una "agenda barata": es tu presencia digital completa y una recepcionista que trabaja 24/7. Una cuota fija, <b>sin comisión por reserva</b> y <b>sin permanencia</b>.</p>
+    </div>
+    <div class="pricing-grid" style="grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:18px">
+      <div class="plan reveal">
+        <h3>Web + Carta</h3>
+        <p class="ptag">Tu web profesional y la carta digital, siempre al día.</p>
+        <div class="price"><span class="amt" style="font-size:1.7rem;letter-spacing:-.01em">A consultar</span></div>
+        <ul>
+          <li><span class="tick">✓</span> Web profesional + SEO</li>
+          <li><span class="tick">✓</span> Carta digital + QR para las mesas</li>
+          <li><span class="tick">✓</span> Mantenimiento y cambios incluidos</li>
+        </ul>
+        <a href="#demo" class="btn btn-secondary">Lo quiero</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Web + Reservas</h3>
+        <p class="ptag">Lo anterior + reservas online, sin coger el teléfono.</p>
+        <div class="price"><span class="amt" style="font-size:1.7rem;letter-spacing:-.01em">A consultar</span></div>
+        <ul>
+          <li><span class="tick">✓</span> Todo lo del plan Web + Carta</li>
+          <li><span class="tick">✓</span> Reservas online 24/7 (web + botón)</li>
+          <li><span class="tick">✓</span> Confirmaciones automáticas</li>
+        </ul>
+        <a href="#demo" class="btn btn-secondary">Lo quiero</a>
+      </div>
+      <div class="plan featured reveal">
+        <span class="pop">Más popular</span>
+        <h3>Recepcionista IA · 200 min</h3>
+        <p class="ptag">Una recepcionista de IA que coge el teléfono por ti.</p>
+        <div class="price"><span class="amt" style="font-size:1.7rem;letter-spacing:-.01em">A consultar</span></div>
+        <ul>
+          <li><span class="tick">✓</span> Todo lo anterior</li>
+          <li><span class="tick">✓</span> Bot de voz que atiende y reserva</li>
+          <li><span class="tick">✓</span> 200 min/mes de llamadas</li>
+          <li><span class="tick">✓</span> Avisos por WhatsApp y email</li>
+        </ul>
+        <a href="#demo" class="btn btn-primary">Lo quiero</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Recepcionista IA · 500 min</h3>
+        <p class="ptag">Para quien recibe muchas llamadas al día.</p>
+        <div class="price"><span class="amt" style="font-size:1.7rem;letter-spacing:-.01em">A consultar</span></div>
+        <ul>
+          <li><span class="tick">✓</span> Todo lo del plan de 200 min</li>
+          <li><span class="tick">✓</span> 500 min/mes de llamadas</li>
+        </ul>
+        <a href="#demo" class="btn btn-secondary">Lo quiero</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Ilimitado</h3>
+        <p class="ptag">Llamadas sin límite, tranquilidad total.</p>
+        <div class="price"><span class="amt" style="font-size:1.7rem;letter-spacing:-.01em">A consultar</span></div>
+        <ul>
+          <li><span class="tick">✓</span> Todo lo anterior</li>
+          <li><span class="tick">✓</span> Llamadas ilimitadas</li>
+        </ul>
+        <a href="#demo" class="btn btn-secondary">Lo quiero</a>
+      </div>
+    </div>
+    <p class="price-note reveal">Cuota fija, <b>sin comisión por reserva</b> y <b>sin permanencia</b>. El precio lo ajustamos a tu caso. <a href="#demo" style="color:var(--accent);font-weight:600">¿Dudas? Cuéntanos tu caso.</a></p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Dudas frecuentes</span>
+      <h2>Preguntas que nos hacéis siempre</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq-item reveal" open>
+        <summary>¿Necesito instalar algo?<span class="ico">+</span></summary>
+        <div class="ans">No. Athendo funciona en internet, desde cualquier ordenador, tablet o móvil con navegador. No hay que instalar programas ni comprar aparatos: entras con tu usuario y contraseña y ya está.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Y si no tengo web, o la que tengo es mala?<span class="ico">+</span></summary>
+        <div class="ans">No te preocupes: <b>te montamos nosotros la web</b> de tu restaurante, con su SEO para que te encuentren en Google, y las reservas ya integradas. Si ya tienes una web que te gusta, integramos las reservas en ella con un botón. Tú no tienes que pelearte con nada técnico.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Qué incluye exactamente el servicio?<span class="ico">+</span></summary>
+        <div class="ans">Tu presencia digital completa: <b>web + SEO + carta digital con QR + reservas online</b> y, como pieza estrella, una <b>recepcionista de inteligencia artificial que coge el teléfono</b> por ti, más los avisos por WhatsApp y email. Lo ajustamos a lo que necesites: puedes empezar solo con las reservas o llevarte el pack completo.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿El bot de voz habla español de España?<span class="ico">+</span></summary>
+        <div class="ans">Sí, con voz natural y cercana en español de España, no un contestador robótico. Coge la llamada, toma la reserva, responde a las dudas más habituales y, cuando hace falta, te pasa la llamada a una persona. Puedes elegir la voz y la frase de bienvenida.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Qué pasa con mis datos y los de mis clientes? (RGPD)<span class="ico">+</span></summary>
+        <div class="ans">Tratamos los datos conforme al RGPD y a la normativa europea de protección de datos. Tus datos son tuyos: ni los vendemos ni los usamos para otra cosa. Además, al ser un servicio hecho en Euskadi, cumplimos también con la facturación legal (TicketBAI).</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Tengo permanencia?<span class="ico">+</span></summary>
+        <div class="ans">No hay permanencia. Es una cuota mensual y puedes dejarlo cuando quieras. Confiamos en que te quedes porque te funciona, no porque estés atado a un contrato.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Cuánto se tarda en empezar?<span class="ico">+</span></summary>
+        <div class="ans">Muy poco. Nosotros te dejamos la cuenta configurada con una plantilla para tu restaurante (mesas, horarios y cierres) y en cuestión de un día puedes estar recibiendo reservas. Activar el WhatsApp y el bot de voz lo hacemos contigo en el alta.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL + FORM ===== -->
+<div class="cta-wrap" id="demo">
+  <div class="cta-final reveal">
+    <div class="cta-inner">
+      <div>
+        <h2>Que la IA se encargue de lo repetitivo</h2>
+        <p class="sub">Pide una demo y te enseñamos, con tu propio restaurante, cómo quedaría todo tu digital resuelto —web, carta y reservas— y cómo una recepcionista de IA cogería tus llamadas. O <a href="tel:+34946910280" style="color:#fff;text-decoration:underline">llámala ahora mismo</a> y escúchala.</p>
+        <ul class="cta-bullets">
+          <li><span class="c">✓</span> Te la enseñamos con tu propio restaurante</li>
+          <li><span class="c">✓</span> Sin permanencia y sin comisión por reserva</li>
+          <li><span class="c">✓</span> Soporte cercano, en tu idioma</li>
+        </ul>
+      </div>
+      <form class="form-card" id="demo-form" novalidate>
+        <h3>Pide tu demo gratis</h3>
+        <p class="fp">Te respondemos en menos de 24 h laborables.</p>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+        <div class="field">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" type="text" placeholder="Nombre y apellido" required>
+        </div>
+        <div class="field">
+          <label for="f-negocio">Tu negocio</label>
+          <input id="f-negocio" name="negocio" type="text" placeholder="Nombre de tu restaurante" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <div class="field">
+          <label for="f-tel">Teléfono</label>
+          <input id="f-tel" name="telefono" type="tel" placeholder="600 00 00 00" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" id="demo-submit">Pedir demo gratis</button>
+        <p class="form-status" id="demo-status" role="status" hidden></p>
+        <p class="legal-note">Al enviar aceptas nuestra <a href="#">Política de privacidad</a>. Usaremos tus datos solo para contactarte sobre la demo.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo" aria-label="Athendo"><img src="assets/athendo-logo.png" alt="Athendo" class="logo-img"></a>
+        <p>Reservas y llamadas para restaurantes y hostelería. Recibe reservas sin estar pendiente del teléfono.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Producto</h4>
+        <a href="#caracteristicas">Características</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <a href="#demo">Pedir demo</a>
+        <a href="#">Sobre G&amp;G Elcano</a>
+        <a href="mailto:hola@ggelcano.com">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="#">Aviso legal</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 G&amp;G Elcano · Athendo. Hecho en Euskadi.</span>
+      <div class="foot-legal">
+        <a href="#">Aviso legal</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Formulario "Pedir demo": envía los datos al buzón de Athendo, que avisa por email.
+(function(){
+  var ENDPOINT='https://gg-reservas-api.ggelcano.workers.dev/api/demo';
+  var form=document.getElementById('demo-form');
+  if(!form){return;}
+  var btn=document.getElementById('demo-submit');
+  var status=document.getElementById('demo-status');
+  function show(msg,kind){
+    status.textContent=msg;
+    status.className='form-status '+kind;
+    status.hidden=false;
+  }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var data={
+      nombre:(form.nombre.value||'').trim(),
+      negocio:(form.negocio.value||'').trim(),
+      email:(form.email.value||'').trim(),
+      telefono:(form.telefono.value||'').trim(),
+      website:(form.website.value||'')
+    };
+    if(!data.nombre||!data.negocio||!data.email||!data.telefono){
+      show('Rellena todos los campos, por favor.','err');return;
+    }
+    btn.disabled=true;
+    var prev=btn.textContent; btn.textContent='Enviando…';
+    status.hidden=true;
+    fetch(ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(res){
+        if(res&&res.ok){
+          form.reset();
+          show('¡Recibido! Te contactamos en menos de 24 h laborables.','ok');
+        }else{
+          show('No se pudo enviar. Llámanos al 946 91 02 80 o escríbenos a hola@ggelcano.com.','err');
+        }
+      })
+      .catch(function(){
+        show('No se pudo enviar. Llámanos al 946 91 02 80 o escríbenos a hola@ggelcano.com.','err');
+      })
+      .finally(function(){ btn.disabled=false; btn.textContent=prev; });
+  });
+})();
+
+// Preloader: el vídeo del logo se reproduce una vez y se desvanece.
+// Failsafe triple: al terminar el vídeo, si play() falla, y un tope de 3 s pase lo que pase.
+(function(){
+  var p=document.getElementById('preloader');
+  if(!p){return;}
+  var v=p.querySelector('video');
+  var done=false;
+  function hide(){
+    if(done){return;} done=true;
+    p.classList.add('hide');
+    setTimeout(function(){if(p&&p.parentNode){p.parentNode.removeChild(p);}},650);
+  }
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches){hide();return;}
+  if(v){
+    // Deja terminar el vídeo (4 s) y, tras una pausa breve en el logo, se desvanece.
+    v.addEventListener('ended',function(){setTimeout(hide,450);});
+    var pr=v.play();
+    if(pr&&pr.catch){pr.catch(hide);}
+  }
+  setTimeout(hide,5400); // failsafe por encima de la duración real (4,04 s)
+})();
+
+// Reveal on scroll
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e);});
+  // Failsafe: pase lo que pase, nada se queda invisible (si el observador no dispara).
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},1400);
+})();
+</script>
+</body>
+</html>

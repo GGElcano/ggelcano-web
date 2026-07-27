@@ -1,0 +1,52 @@
+# G&G Elcano
+
+> Estudio de software y web con sede en Bizkaia (España). Hace webs para negocios
+> locales y desarrolla productos propios de software para empresa: Piezor (tasación
+> de recambios usados) y Athendo (gestión para hostelería).
+
+Contacto: accounting@ggelcano.com · https://www.ggelcano.com/
+
+## Piezor — tasación de recambios usados de desguace
+
+Piezor pone precio a una pieza usada en segundos. Se escribe la referencia del
+fabricante (OEM) y devuelve el precio mínimo, medio y máximo al que se está
+vendiendo esa pieza, calculado con anuncios reales publicados en los principales
+portales de recambio, junto con los anuncios concretos en que se basa (provincia y
+precio). Está pensado para desguaces, CATs y vendedores de recambio, que hoy ponen
+precio a ojo y pierden dinero por los dos lados: malvendiendo piezas caras o dejando
+sin salida las que quedan por encima de mercado.
+
+Funciona en el navegador, sin instalar nada. Incluye historial de tasaciones,
+exportación a Excel, búsqueda por lotes, asistente con IA y un creador de anuncios
+con edición de fotos que se ejecuta en el propio navegador (las fotos no salen del
+ordenador del cliente). Interfaz disponible en 23 lenguas de la Unión Europea.
+
+- Página: https://www.ggelcano.com/piezor/
+- Aplicación: https://tasador-desguace.ggelcano.workers.dev/
+- Prueba gratuita de 7 días, sin tarjeta: https://www.ggelcano.com/piezor/prueba
+- Precios (netos, IVA aparte), sin cuota de alta y sin permanencia:
+  - Básico: 19 €/mes o 190 €/año — 150 tasaciones al mes, 1 usuario.
+  - Profesional: 49 €/mes o 490 €/año — 1.500 tasaciones al mes, hasta 3 usuarios,
+    exportación a Excel, búsqueda por lotes y asistente con IA.
+  - Avanzado: 99 €/mes o 990 €/año — tasaciones y usuarios ilimitados.
+  - API para integrar las tasaciones en el ERP del cliente: a consultar, requiere
+    plan Avanzado.
+
+## Athendo — gestión para hostelería
+
+Carta digital, reservas y gestión para bares y restaurantes.
+
+- Página: https://www.ggelcano.com/athendo/
+
+## Webs para negocios locales
+
+Diseño y desarrollo de webs para negocios locales (restaurantes, clínicas,
+inmobiliarias, comercio), con mantenimiento mensual y sin cuota de alta en los
+planes de suscripción.
+
+- Guías publicadas: https://www.ggelcano.com/guias/
+
+## Legal
+
+- Aviso legal: https://www.ggelcano.com/aviso-legal/
+- Privacidad: https://www.ggelcano.com/privacidad/

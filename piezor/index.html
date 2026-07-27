@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Piezor · El valor real de cada pieza de desguace</title>
+  <meta name="description" content="Piezor tasa cualquier recambio usado por su referencia OEM: precio mínimo, medio y máximo del mercado en segundos. Para desguaces, CATs y vendedores de recambio. Deja de malvender piezas." />
+  <meta name="theme-color" content="#0ea372" />
+  <link rel="canonical" href="https://www.ggelcano.com/piezor/" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Piezor · El valor real de cada pieza" />
+  <meta property="og:description" content="Tasa cualquier recambio usado por su referencia OEM en segundos. Precio mínimo, medio y máximo del mercado." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --accent:#0ea372; --accent-7:#0b8460; --accent-bg:#e6f7f0;
+      --bg:#f3f6f4; --surface:#fff; --dark:#0f1714; --dark-2:#16201b;
+      --text:#16201b; --muted:#586b61; --line:#e3e9e5; --line-2:#d2dcd6;
+      --pos:#157a52; --neg:#b23b42;
+      --sans:'Inter',system-ui,-apple-system,sans-serif;
+      --display:'Space Grotesk','Inter',sans-serif;
+      --mono:'JetBrains Mono',ui-monospace,monospace;
+      --radius:14px; --radius-lg:22px;
+      --shadow-sm:0 1px 3px rgba(16,32,24,.07),0 6px 16px rgba(16,32,24,.05);
+      --shadow:0 10px 30px rgba(16,32,24,.10);
+      --shadow-lg:0 24px 60px rgba(16,32,24,.16);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.1}
+    .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+    .accent{color:var(--accent)}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+    /* ---- nav ---- */
+    nav{position:sticky;top:0;z-index:50;background:rgba(243,246,244,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+    .brand img{width:30px;height:30px}
+    .navlinks{display:flex;align-items:center;gap:28px}
+    .navlinks a{text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500}
+    .navlinks a:hover{color:var(--text)}
+    .navcta{display:flex;align-items:center;gap:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:14.5px;text-decoration:none;cursor:pointer;border-radius:10px;padding:11px 20px;border:1px solid transparent;transition:transform .08s,background .15s,box-shadow .15s}
+    .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent-7);box-shadow:0 4px 14px rgba(14,163,114,.28)}
+    .btn-primary:hover{background:var(--accent-7);transform:translateY(-1px)}
+    .btn-ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
+    .btn-ghost:hover{background:#fff}
+    .btn-lg{padding:14px 26px;font-size:15.5px}
+    .navlinks .login{color:var(--text);font-weight:600}
+    @media(max-width:860px){.navlinks{display:none}}
+
+    /* ---- hero ---- */
+    .hero{padding:74px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent-7);background:var(--accent-bg);border:1px solid #cdeede;border-radius:999px;padding:6px 14px;margin-bottom:22px}
+    .hero h1{font-size:52px;font-weight:700}
+    .hero p.lead{font-size:19px;color:var(--muted);margin:22px 0 30px;max-width:33ch}
+    .hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .hero .trust{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
+    .hero .trust div{font-size:13.5px;color:var(--muted)}
+    .hero .trust b{display:block;font-family:var(--display);font-size:22px;color:var(--text);font-weight:700}
+    @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero h1{font-size:38px}.hero p.lead{max-width:none}}
+
+    /* ---- mockup tasación ---- */
+    .mock{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+    .mock .bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:#fbfdfc}
+    .mock .bar .d{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+    .mock .bar .ref{margin-left:8px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+    .mock .body{padding:18px 20px 22px}
+    .mock .q{display:flex;gap:9px;margin-bottom:18px}
+    .mock .q input{flex:1;font-family:var(--mono);font-size:13.5px;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;color:var(--text);background:#fff}
+    .mock .q .go{background:var(--accent);color:#fff;border-radius:9px;padding:10px 16px;font-weight:600;font-size:13.5px;border:none}
+    .mmetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+    .mmetric{border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-align:center}
+    .mmetric .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+    .mmetric .v{font-family:var(--mono);font-weight:600;font-size:23px;margin-top:5px}
+    .mmetric.hl{background:var(--accent-bg);border-color:#cdeede}
+    .mmetric.hl .v{color:var(--accent-7)}
+    .mmetric.min .v{color:var(--pos)}.mmetric.max .v{color:var(--neg)}
+    .mbar{height:8px;border-radius:99px;background:linear-gradient(90deg,#d6efe3,var(--accent),#cfe6f7);position:relative;margin:4px 2px 6px}
+    .mbar i{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);transform:translateX(-50%);left:52%}
+    .mscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+    .mrows{margin-top:16px;border-top:1px solid var(--line)}
+    .mrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+    .mrow .s{color:var(--muted)}
+    .mrow .p{font-family:var(--mono);font-weight:600}
+    .pill{font-size:10px;font-weight:600;padding:1px 7px;border-radius:5px;background:#e8f3ec;color:#1f7a45;margin-left:6px}
+
+    /* ---- sources strip ---- */
+    .sources{padding:26px 0 8px;text-align:center}
+    .sources p{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:14px}
+    .sources .logos{display:flex;gap:14px 34px;justify-content:center;flex-wrap:wrap;font-family:var(--display);font-weight:600;font-size:18px;color:#9aa8a0}
+    .sources .logos span{opacity:.85}
+
+    /* ---- sections ---- */
+    section.block{padding:64px 0}
+    .shead{text-align:center;max-width:640px;margin:0 auto 44px}
+    .shead .tag{font-size:13px;font-weight:700;color:var(--accent-7);text-transform:uppercase;letter-spacing:.06em}
+    .shead h2{font-size:36px;font-weight:700;margin:12px 0 14px}
+    .shead p{font-size:17px;color:var(--muted)}
+    @media(max-width:860px){.shead h2{font-size:28px}}
+
+    /* problema/solución */
+    .ps{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:920px;margin:0 auto}
+    .ps .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px;box-shadow:var(--shadow-sm)}
+    .ps .card.bad{background:#fdf6f6;border-color:#f0dcdc}
+    .ps h3{font-size:18px;margin-bottom:14px}
+    .ps ul{list-style:none}
+    .ps li{display:flex;gap:10px;font-size:14.5px;color:var(--muted);margin-bottom:11px;line-height:1.5}
+    .ps li svg{flex:none;width:18px;height:18px;margin-top:2px}
+    @media(max-width:760px){.ps{grid-template-columns:1fr}}
+
+    /* features */
+    .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .feat .f{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow-sm)}
+    .feat .f .ic{width:42px;height:42px;border-radius:11px;background:var(--accent-bg);display:grid;place-items:center;margin-bottom:16px}
+    .feat .f .ic svg{width:22px;height:22px;color:var(--accent-7)}
+    .feat .f h3{font-size:17px;margin-bottom:8px}
+    .feat .f p{font-size:14px;color:var(--muted)}
+    @media(max-width:860px){.feat{grid-template-columns:1fr}}
+
+    /* how */
+    .how{background:var(--dark);color:#e9efeb;border-radius:var(--radius-lg);padding:54px 40px;max-width:1000px;margin:0 auto}
+    .how h2{color:#fff;text-align:center;font-size:32px;margin-bottom:40px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .step .n{font-family:var(--mono);font-size:13px;color:#5fcfa3;font-weight:600;margin-bottom:10px}
+    .step h3{color:#fff;font-size:18px;margin-bottom:8px}
+    .step p{color:#a9bab2;font-size:14px}
+    @media(max-width:760px){.steps{grid-template-columns:1fr;gap:24px}.how{padding:40px 24px}}
+
+    /* pricing */
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+    .plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+    .plan.pop{border-color:var(--accent);box-shadow:0 16px 40px rgba(14,163,114,.16);position:relative}
+    .plan .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px}
+    .plan h3{font-size:20px;margin-bottom:4px}
+    .plan .desc{font-size:13.5px;color:var(--muted);min-height:38px}
+    .plan .price{font-family:var(--display);font-weight:700;font-size:42px;margin:14px 0 2px;letter-spacing:-.03em}
+    .plan .price small{font-size:15px;color:var(--muted);font-weight:500}
+    .plan .yr{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+    .plan ul{list-style:none;margin-bottom:24px;flex:1}
+    .plan li{display:flex;gap:10px;font-size:14px;color:var(--text);margin-bottom:11px}
+    .plan li svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:2px}
+    .plan .btn{width:100%;justify-content:center}
+    .priced-note{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+    .apibox{margin-top:22px;background:#0e1a17;color:#fff;border-radius:var(--radius-lg);padding:30px 34px;display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center;box-shadow:var(--shadow-sm)}
+    .apibox h3{font-family:var(--display);font-size:30px;letter-spacing:.02em;margin-bottom:8px;color:var(--accent)}
+    .apibox p{font-size:14px;color:#c7d3cf;max-width:60ch;margin-bottom:14px;line-height:1.55}
+    .apibox ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+    .apibox li{font-size:12.5px;color:#dbe6e2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px}
+    .apibox-cta{text-align:center;flex:none}
+    .apibox-price{font-family:var(--display);font-weight:700;font-size:22px;margin-bottom:4px;white-space:nowrap}
+    .apibox-small{font-size:12px;color:#9fb0ab;margin-bottom:14px;max-width:22ch}
+    @media(max-width:860px){.plans{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+      .apibox{grid-template-columns:1fr;gap:20px;padding:26px 22px;max-width:420px;margin:22px auto 0}
+      .apibox-small{max-width:none}.apibox-cta{text-align:left}}
+
+    /* faq */
+    .faq{max-width:760px;margin:0 auto}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:2px 20px}
+    .faq summary{font-weight:600;font-size:15.5px;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:'+';font-size:22px;color:var(--accent);font-weight:400}
+    .faq details[open] summary::after{content:'–'}
+    .faq p{padding:0 0 18px;color:var(--muted);font-size:14.5px}
+
+    /* video */
+    .videowrap{max-width:920px;margin:0 auto;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:#000}
+    .videowrap video{width:100%;display:block}
+
+    /* cta + form */
+    .ctablock{background:var(--dark);border-radius:var(--radius-lg);padding:54px 44px;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+    .ctablock h2{color:#fff;font-size:32px;margin-bottom:14px}
+    .ctablock p{color:#a9bab2;font-size:16px}
+    .form{background:#fff;border-radius:var(--radius);padding:26px}
+    .form label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+    .form .fg{margin-bottom:14px}
+    .form input{width:100%;font-family:var(--sans);font-size:14.5px;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px}
+    .form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+    .form .btn{width:100%;justify-content:center;margin-top:4px}
+    .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .form .msg{font-size:13.5px;margin-top:12px;text-align:center;display:none}
+    .form .msg.show{display:block}
+    .form .msg.ok{color:var(--pos)}.form .msg.err{color:var(--neg)}
+    @media(max-width:860px){.ctablock{grid-template-columns:1fr;padding:36px 24px}}
+
+    /* footer */
+    footer.site{border-top:1px solid var(--line);padding:40px 0;margin-top:64px}
+    footer.site .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    footer.site .brand{font-size:17px}
+    footer.site .links{display:flex;gap:22px;font-size:13.5px;color:var(--muted)}
+    footer.site .links a{text-decoration:none}
+    footer.site .links a:hover{color:var(--accent)}
+    footer.site .copy{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center;width:100%}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+    /* faq */
+    .faq{max-width:760px;margin:0 auto}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:2px 20px}
+    .faq summary{font-weight:600;font-size:15.5px;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:'+';font-size:22px;color:var(--accent);font-weight:400}
+    .faq details[open] summary::after{content:'–'}
+    .faq p{padding:0 0 18px;color:var(--muted);font-size:14.5px}
+
+    /* video */
+    .videowrap{max-width:920px;margin:0 auto;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:#000}
+    .videowrap video{width:100%;display:block}
+
+    /* cta + form */
+    .ctablock{background:var(--dark);border-radius:var(--radius-lg);padding:54px 44px;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+    .ctablock h2{color:#fff;font-size:32px;margin-bottom:14px}
+    .ctablock p{color:#a9bab2;font-size:16px}
+    .form{background:#fff;border-radius:var(--radius);padding:26px}
+    .form label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+    .form .fg{margin-bottom:14px}
+    .form input{width:100%;font-family:var(--sans);font-size:14.5px;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px}
+    .form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+    .form .btn{width:100%;justify-content:center;margin-top:4px}
+    .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .form .msg{font-size:13.5px;margin-top:12px;text-align:center;display:none}
+    .form .msg.show{display:block}
+    .form .msg.ok{color:var(--pos)}.form .msg.err{color:var(--neg)}
+    @media(max-width:860px){.ctablock{grid-template-columns:1fr;padding:36px 24px}}
+
+    /* footer */
+    footer.site{border-top:1px solid var(--line);padding:40px 0;margin-top:64px}
+    footer.site .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    footer.site .brand{font-size:17px}
+    footer.site .links{display:flex;gap:22px;font-size:13.5px;color:var(--muted)}
+    footer.site .links a{text-decoration:none}
+    footer.site .links a:hover{color:var(--accent)}
+    footer.site .copy{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center;width:100%}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+  </style>
+  <!-- ggelcano-seo:inicio — generado, no editar a mano -->
+  <meta property="og:url" content="https://www.ggelcano.com/piezor/" />
+  <meta property="og:site_name" content="Piezor · G&amp;G Elcano" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="https://www.ggelcano.com/piezor/promo/piezor-poster.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:image:alt" content="Piezor · El valor real de cada pieza de desguace" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Piezor · El valor real de cada pieza de desguace" />
+  <meta name="twitter:description" content="Piezor tasa cualquier recambio usado por su referencia OEM: precio mínimo, medio y máximo del mercado en segundos. Para desguaces, CATs y vendedores de recambio. Deja de malvender piezas." />
+  <meta name="twitter:image" content="https://www.ggelcano.com/piezor/promo/piezor-poster.jpg" />
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://www.ggelcano.com/piezor/#piezor",
+    "name": "Piezor",
+    "url": "https://www.ggelcano.com/piezor/",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Tasación de recambios usados",
+    "operatingSystem": "Navegador web (Windows, macOS, Linux, Android, iOS)",
+    "inLanguage": "es-ES",
+    "image": "https://www.ggelcano.com/piezor/promo/piezor-poster.jpg",
+    "description": "Piezor tasa cualquier recambio usado por su referencia OEM: devuelve el precio mínimo, medio y máximo del mercado en segundos, a partir de anuncios reales publicados en los principales portales de piezas de desguace. Pensado para desguaces, CATs y vendedores de recambio que hoy ponen precio a ojo.",
+    "featureList": [
+      "Tasación por referencia del fabricante (OEM)",
+      "Precio mínimo, medio y máximo del mercado real",
+      "Anuncios en que se basa cada tasación, con provincia y precio",
+      "Búsqueda por lote de varias referencias",
+      "Exportación a Excel del historial de tasaciones",
+      "Asistente con IA para interpretar los precios",
+      "Creador de anuncios con edición de fotos en el navegador"
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Plan Básico (mensual)",
+        "description": "150 tasaciones al mes · 1 usuario",
+        "price": "19",
+        "priceCurrency": "EUR",
+        "url": "https://www.ggelcano.com/piezor/#precios",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "19",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Plan Básico (anual)",
+        "description": "150 tasaciones al mes · 1 usuario",
+        "price": "190",
+        "priceCurrency": "EUR",
+        "url": "https://www.ggelcano.com/piezor/#precios",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "190",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "ANN",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "ANN"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Plan Profesional (mensual)",
+        "description": "1.500 tasaciones al mes · hasta 3 usuarios · asistente con IA",
+        "price": "49",
+        "priceCurrency": "EUR",
+        "url": "https://www.ggelcano.com/piezor/#precios",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "49",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Plan Profesional (anual)",
+        "description": "1.500 tasaciones al mes · hasta 3 usuarios · asistente con IA",
+        "price": "490",
+        "priceCurrency": "EUR",
+        "url": "https://www.ggelcano.com/piezor/#precios",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "490",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "ANN",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "ANN"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Plan Avanzado (mensual)",
+        "description": "Tasaciones y usuarios ilimitados",
+        "price": "99",
+        "priceCurrency": "EUR",
+        "url": "https://www.ggelcano.com/piezor/#precios",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "99",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Plan Avanzado (anual)",
+        "description": "Tasaciones y usuarios ilimitados",
+        "price": "990",
+        "priceCurrency": "EUR",
+        "url": "https://www.ggelcano.com/piezor/#precios",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "990",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": false,
+          "unitCode": "ANN",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "ANN"
+          }
+        }
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.ggelcano.com/#organizacion",
+      "name": "G&G Elcano",
+      "url": "https://www.ggelcano.com/",
+      "email": "accounting@ggelcano.com",
+      "areaServed": "ES"
+    },
+    "isAccessibleForFree": false,
+    "softwareHelp": "https://www.ggelcano.com/piezor/#faq"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.ggelcano.com/piezor/#faq",
+    "inLanguage": "es-ES",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo funciona la prueba gratuita?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Te registras con los datos de tu desguace y tienes 7 días de acceso completo, con todas las funciones y tasaciones sin límite. Sin tarjeta y sin compromiso: si no te convence, la cuenta se para sola. Pedimos el CIF/NIF de la empresa para evitar fraudes (una prueba por empresa) y para emitir tu factura si luego contratas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿De dónde sale el precio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "De los anuncios reales de piezas usadas publicados en los principales portales del mercado. Piezor busca tu referencia en varios a la vez, en tiempo real, y calcula el rango de precios a partir de lo que de verdad se está pidiendo por esa pieza."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesito instalar algo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Piezor funciona en el navegador, desde el ordenador del desguace o desde el móvil. Solo entras con tu usuario y contraseña."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Sirve para cualquier pieza?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Funciona con cualquier pieza que tenga referencia del fabricante (OEM) y que esté publicada en los portales de recambio. Cuantos más anuncios haya de esa referencia, más precisa es la tasación."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo dar de alta a mis empleados?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Cada desguace gestiona sus propios usuarios: das de alta a tu equipo con su cuenta y decides quién puede tasar. Hay distintos planes según el número de usuarios."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hay permanencia o cuota de alta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. No cobramos cuota de alta (a diferencia de los programas de gestión del sector) y no hay permanencia. Pagas por meses o por año, con descuento si eliges el año."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cumple con la protección de datos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Piezor solo muestra datos de vendedores que son empresa; los anuncios de particulares se anonimizan. Tienes el aviso legal y la política de privacidad enlazados en todo momento."
+        }
+      }
+    ]
+  }
+]
+  </script>
+  <!-- ggelcano-seo:fin -->
+</head>
+<body>
+  <nav>
+    <div class="wrap row">
+      <a class="brand" href="/piezor/"><img src="logo.svg" alt="" />Piezor</a>
+      <div class="navlinks">
+        <a href="#como">Cómo funciona</a>
+        <a href="#fuentes">Cobertura</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+      <div class="navcta">
+        <a class="navlinks login" href="https://tasador-desguace.ggelcano.workers.dev/login" style="display:inline">Iniciar sesión</a>
+        <a class="btn btn-primary" href="https://tasador-desguace.ggelcano.workers.dev/registro">Prueba gratis</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● Para desguaces, CATs y vendedores de recambio</span>
+        <h1>Pon precio a cada pieza <span class="accent">en segundos</span>.</h1>
+        <p class="lead">Deja de buscar pieza por pieza por medio internet. Pega la referencia del fabricante y Piezor te da el precio de mercado de la pieza usada —mínimo, medio y máximo— al instante. Tu equipo deja de perder tiempo poniendo precios.</p>
+        <div class="cta">
+          <a class="btn btn-primary btn-lg" href="https://tasador-desguace.ggelcano.workers.dev/registro">Prueba gratis 7 días</a>
+          <a class="btn btn-ghost btn-lg" href="#como">Ver cómo funciona</a>
+        </div>
+        <div class="trust">
+          <div><b>7 días</b> de prueba sin tarjeta</div>
+          <div><b>&lt;5 s</b> por tasación</div>
+          <div><b>0 €</b> de cuota de alta</div>
+        </div>
+      </div>
+
+      <div class="mock reveal" aria-hidden="true">
+        <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="ref">piezor · tasación</span></div>
+        <div class="body">
+          <div class="q"><input value="8200458160" readonly /><span class="go">Tasar</span></div>
+          <div class="mmetrics">
+            <div class="mmetric min"><div class="l">Mínimo</div><div class="v">42€</div></div>
+            <div class="mmetric hl"><div class="l">Medio</div><div class="v">78€</div></div>
+            <div class="mmetric max"><div class="l">Máximo</div><div class="v">119€</div></div>
+          </div>
+          <div class="mbar"><i></i></div>
+          <div class="mscale"><span>42 €</span><span>mediana 74 €</span><span>119 €</span></div>
+          <div class="mrows">
+            <div class="mrow"><span class="s">Desguace · Zamora</span><span class="p">42,00 €</span></div>
+            <div class="mrow"><span class="s">Vendedor · Vizcaya</span><span class="p">65,00 €</span></div>
+            <div class="mrow"><span class="s">Desguace · Sevilla</span><span class="p">89,00 €</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sources" id="fuentes">
+    <div class="wrap">
+      <p>Cruzamos en vivo los principales portales de recambio usado del mercado</p>
+      <div class="logos"><span>Decenas de miles de anuncios</span><span>Varios portales a la vez</span><span>Datos en vivo</span><span>Precios reales</span></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">El problema</span>
+        <h2>Poner precio a una pieza usada es una lotería</h2>
+        <p>Sin un precio de referencia, cada pieza se vende a ojo. Y a ojo se pierde dinero por los dos lados.</p>
+      </div>
+      <div class="ps">
+        <div class="card bad reveal">
+          <h3>Sin Piezor</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#b23b42" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>Malvendes un motor por 200 € que valía 450 €.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#b23b42" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>Pierdes la venta por pedir el doble que el de al lado.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#b23b42" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>Tardas 15 minutos buscando en cada web manualmente.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#b23b42" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>Cada empleado pone un precio distinto.</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Con Piezor</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0ea372" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Ves el precio mínimo, medio y máximo del mercado real.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0ea372" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Pones un precio competitivo y rentable, con criterio.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0ea372" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tasas en segundos, desde el móvil o el ordenador.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0ea372" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Todo el equipo tasa igual, con el mismo criterio.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Qué hace</span>
+        <h2>Una herramienta, una respuesta clara</h2>
+        <p>Pensada para el día a día del desguace, no para informáticos.</p>
+      </div>
+      <div class="feat">
+        <div class="f reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg></div>
+          <h3>Tasación por referencia OEM</h3>
+          <p>Escribe la referencia del fabricante y obtén al momento el rango de precios al que se vende esa pieza usada.</p>
+        </div>
+        <div class="f reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18" stroke-linecap="round"/><path d="M7 14l4-4 3 3 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Mínimo, medio y máximo</h3>
+          <p>No un número suelto: el rango completo del mercado y la mediana, para que decidas con contexto.</p>
+        </div>
+        <div class="f reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9" /></svg></div>
+          <h3>Anuncios reales detrás</h3>
+          <p>Cada tasación muestra los anuncios concretos en que se basa, con su provincia y su precio.</p>
+        </div>
+        <div class="f reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Varios usuarios por desguace</h3>
+          <p>Da de alta a tu equipo con su propia cuenta. Tú gestionas quién entra y quién no.</p>
+        </div>
+        <div class="f reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4M12 8a4 4 0 0 0-4 4v6h8v-6a4 4 0 0 0-4-4Z"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></div>
+          <h3>Asistente con IA</h3>
+          <p>Una ayuda integrada que resuelve tus dudas sobre cómo usar la herramienta y cómo interpretar los precios.</p>
+        </div>
+        <div class="f reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 0 3-3m-3 3L9 5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="10" width="16" height="11" rx="2"/></svg></div>
+          <h3>Histórico y uso</h3>
+          <p>Consulta tus últimas tasaciones y cuántas llevas este mes. Sin instalar nada: funciona en el navegador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="video" style="padding-top:0">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">En 40 segundos</span>
+        <h2>Así de rápido se tasa una pieza</h2>
+      </div>
+      <div class="videowrap reveal">
+        <video controls preload="none" poster="promo/piezor-poster.jpg" playsinline>
+          <source src="promo/piezor.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="como" style="padding-top:0">
+    <div class="wrap">
+      <div class="how reveal">
+        <h2>Cómo funciona</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="n">01</div>
+            <h3>Escribe la referencia</h3>
+            <p>Introduce la referencia OEM de la pieza, tal cual viene del fabricante.</p>
+          </div>
+          <div class="step">
+            <div class="n">02</div>
+            <h3>Piezor consulta el mercado</h3>
+            <p>Buscamos esa referencia en varios portales de recambio usado a la vez, en tiempo real.</p>
+          </div>
+          <div class="step">
+            <div class="n">03</div>
+            <h3>Recibes el precio</h3>
+            <p>Mínimo, medio, máximo, mediana y los anuncios reales. Decides con criterio en segundos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="precios">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Precios</span>
+        <h2>Sin cuota de alta. Sin permanencia.</h2>
+        <p>Una sola pieza bien tasada al mes ya paga la suscripción. Elige el plan según tu volumen.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Básico</h3>
+          <p class="desc">Para el desguace que empieza a tasar con criterio.</p>
+          <div class="price">19€<small> /mes</small></div>
+          <div class="yr">o 190 €/año · 2 meses gratis</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>150 tasaciones al mes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>1 usuario</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Mínimo, medio y máximo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico de 30 días</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://tasador-desguace.ggelcano.workers.dev/registro">Probar gratis</a>
+        </div>
+        <div class="plan pop reveal">
+          <span class="badge">El más elegido</span>
+          <h3>Profesional</h3>
+          <p class="desc">Para el desguace con volumen y varios empleados.</p>
+          <div class="price">49€<small> /mes</small></div>
+          <div class="yr">o 490 €/año · 2 meses gratis</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>1.500 tasaciones al mes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Hasta 3 usuarios</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico ilimitado + exportar a Excel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Búsqueda por lote (varias referencias)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Asistente con IA</li>
+          </ul>
+          <a class="btn btn-primary" href="https://tasador-desguace.ggelcano.workers.dev/registro">Probar gratis 7 días</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Avanzado</h3>
+          <p class="desc">Para grupos y quien quiere integrarlo en su ERP.</p>
+          <div class="price">99€<small> /mes</small></div>
+          <div class="yr">o 990 €/año · 2 meses gratis</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tasaciones ilimitadas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Usuarios ilimitados</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Historial y exportación</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Asistente IA</li>
+          </ul>
+          <a class="btn btn-ghost" href="#demo">Hablar con ventas</a>
+        </div>
+      </div>
+
+      <div class="apibox reveal">
+        <div class="apibox-txt">
+          <h3>API</h3>
+          <p>Para integrarlo en vuestro programa de gestión. Vuestro ERP consulta las tasaciones directamente, sin que nadie tenga que entrar en la web. La integración con vuestro sistema la montamos nosotros, a medida.</p>
+          <ul>
+            <li>Acceso por clave a las tasaciones</li>
+            <li>Integración a medida con vuestro ERP</li>
+            <li>Requiere plan Avanzado</li>
+          </ul>
+        </div>
+        <div class="apibox-cta">
+          <div class="apibox-price">Precio a consultar</div>
+          <p class="apibox-small">Cada programa es distinto: lo vemos con vosotros.</p>
+          <a class="btn btn-primary" href="#demo">Hablar con ventas</a>
+        </div>
+      </div>
+
+      <p class="priced-note">Pago seguro con tarjeta · Factura legal TicketBAI en cada cobro · Cancela cuando quieras</p>
+      <p class="priced-note">¿No sabes qué plan necesitas? Empieza la prueba gratis de 7 días y decide al terminarla, sin compromiso.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Preguntas</span>
+        <h2>Lo que suelen preguntarnos</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>¿Cómo funciona la prueba gratuita?</summary><p>Te registras con los datos de tu desguace y tienes 7 días de acceso completo, con todas las funciones y tasaciones sin límite. Sin tarjeta y sin compromiso: si no te convence, la cuenta se para sola. Pedimos el CIF/NIF de la empresa para evitar fraudes (una prueba por empresa) y para emitir tu factura si luego contratas.</p></details>
+        <details><summary>¿De dónde sale el precio?</summary><p>De los anuncios reales de piezas usadas publicados en los principales portales del mercado. Piezor busca tu referencia en varios a la vez, en tiempo real, y calcula el rango de precios a partir de lo que de verdad se está pidiendo por esa pieza.</p></details>
+        <details><summary>¿Necesito instalar algo?</summary><p>No. Piezor funciona en el navegador, desde el ordenador del desguace o desde el móvil. Solo entras con tu usuario y contraseña.</p></details>
+        <details><summary>¿Sirve para cualquier pieza?</summary><p>Funciona con cualquier pieza que tenga referencia del fabricante (OEM) y que esté publicada en los portales de recambio. Cuantos más anuncios haya de esa referencia, más precisa es la tasación.</p></details>
+        <details><summary>¿Puedo dar de alta a mis empleados?</summary><p>Sí. Cada desguace gestiona sus propios usuarios: das de alta a tu equipo con su cuenta y decides quién puede tasar. Hay distintos planes según el número de usuarios.</p></details>
+        <details><summary>¿Hay permanencia o cuota de alta?</summary><p>No. No cobramos cuota de alta (a diferencia de los programas de gestión del sector) y no hay permanencia. Pagas por meses o por año, con descuento si eliges el año.</p></details>
+        <details><summary>¿Cumple con la protección de datos?</summary><p>Sí. Piezor solo muestra datos de vendedores que son empresa; los anuncios de particulares se anonimizan. Tienes el aviso legal y la política de privacidad enlazados en todo momento.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="demo">
+    <div class="wrap">
+      <div class="ctablock reveal">
+        <div>
+          <h2>Pruébalo ahora mismo, gratis</h2>
+          <p>Sin citas y sin esperar a nadie: regístrate con los datos de tu desguace y en un minuto estás tasando piezas reales. 7 días gratis, sin tarjeta y sin compromiso.</p>
+          <p><a class="btn btn-primary btn-lg" href="https://tasador-desguace.ggelcano.workers.dev/registro">Empezar la prueba gratis</a></p>
+          <p style="margin-top:18px">¿Prefieres que te la enseñemos nosotros? Déjanos tus datos y te hacemos una demo guiada:</p>
+        </div>
+        <form class="form" id="demoForm" autocomplete="on">
+          <div class="fg"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" required placeholder="Nombre y apellidos" /></div>
+          <div class="fg"><label for="negocio">Desguace / empresa</label><input id="negocio" name="negocio" required placeholder="Nombre del desguace" /></div>
+          <div class="fg"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="tucorreo@desguace.com" /></div>
+          <div class="fg"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" placeholder="Para llamarte (opcional)" /></div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-ghost" type="submit" id="demoSubmit">Quiero una demo guiada</button>
+          <div class="msg" id="demoMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="row">
+        <a class="brand" href="/piezor/"><img src="logo.svg" alt="" />Piezor</a>
+        <div class="links">
+          <a href="#precios">Precios</a>
+          <a href="#faq">Preguntas</a>
+          <a href="https://tasador-desguace.ggelcano.workers.dev/login">Iniciar sesión</a>
+          <a href="https://tasador-desguace.ggelcano.workers.dev/legal.html">Aviso legal</a>
+          <a href="https://tasador-desguace.ggelcano.workers.dev/legal.html#privacidad">Privacidad</a>
+          <a href="https://tasador-desguace.ggelcano.workers.dev/legal.html#cookies">Cookies</a>
+        </div>
+      </div>
+      <div class="copy">Piezor es un producto de G&amp;G Elcano 1519 Ventures, S.L. · El valor real de cada pieza.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll (con failsafe).
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(function (e) { io.observe(e); });
+      setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 1600);
+    })();
+
+    // Formulario de demo → POST /api/demo
+    var ENDPOINT = '/api/piezor-demo';
+    var form = document.getElementById('demoForm');
+    var msg = document.getElementById('demoMsg');
+    var submit = document.getElementById('demoSubmit');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      msg.className = 'msg';
+      submit.disabled = true; submit.textContent = 'Enviando…';
+      try {
+        var res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre: document.getElementById('nombre').value,
+            negocio: document.getElementById('negocio').value,
+            email: document.getElementById('email').value,
+            telefono: document.getElementById('telefono').value,
+            website: form.website.value
+          })
+        });
+        if (res.ok) {
+          form.reset();
+          msg.textContent = '¡Gracias! Te escribimos enseguida para enseñarte Piezor.';
+          msg.className = 'msg ok show';
+        } else {
+          msg.textContent = 'No se ha podido enviar. Escríbenos a accounting@ggelcano.com.';
+          msg.className = 'msg err show';
+        }
+      } catch (err) {
+        msg.textContent = 'Error de conexión. Inténtalo de nuevo en un momento.';
+        msg.className = 'msg err show';
+      } finally {
+        submit.disabled = false; submit.textContent = 'Quiero una demo guiada';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Fuera de la carta de navegación · G&amp;G Elcano</title>
+<meta name="description" content="Esta página no existe. Vuelve a puerto: la web de G&G Elcano, estudio digital en Bizkaia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101c3c">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;1,9..144,420&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#223f83; --noche:#101c3c; --abismo:#070d20; --paper:#f4efe2; --cream:#faf7ee;
+  --gold:#b08d57; --gold-light:#c9b07e;
+  --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--sans);color:var(--cream);text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%, var(--noche) 0%, var(--abismo) 70%);
+  padding:48px 20px;-webkit-font-smoothing:antialiased;line-height:1.6;
+}
+::selection{background:var(--gold);color:var(--abismo)}
+.rosa{width:clamp(110px,16vw,160px);height:auto;opacity:.8;margin-bottom:34px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.rosa{animation:none}}
+.codigo{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.32em;color:var(--gold-light);text-transform:uppercase;margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:560;line-height:1.12;letter-spacing:-.01em;font-size:clamp(30px,5.4vw,54px);max-width:15em}
+p{color:#aeb6cf;max-width:44ch;margin-top:18px;font-size:16.5px}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:14.5px;
+  padding:13px 26px;border-radius:3px;border:1px solid transparent;transition:background .3s,color .3s,border-color .3s;
+}
+.btn-cream{background:var(--cream);color:var(--azul)}
+.btn-cream:hover{background:var(--gold-light);color:var(--noche)}
+.btn-gold{border-color:var(--gold-light);color:var(--gold-light);background:transparent}
+.btn-gold:hover{background:rgba(201,176,126,.12)}
+.coords{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;color:#5b6480;margin-top:56px;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+  <svg class="rosa" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="96" stroke="#b08d57" stroke-width="1" opacity=".5"/>
+    <circle cx="100" cy="100" r="78" stroke="#b08d57" stroke-width=".7" opacity=".35" stroke-dasharray="2 5"/>
+    <circle cx="100" cy="100" r="30" stroke="#c9b07e" stroke-width=".8" opacity=".5"/>
+    <g fill="#c9b07e">
+      <path d="M100 8 L107 93 L100 100 L93 93 Z" opacity=".9"/>
+      <path d="M100 192 L107 107 L100 100 L93 107 Z" opacity=".45"/>
+      <path d="M8 100 L93 93 L100 100 L93 107 Z" opacity=".45"/>
+      <path d="M192 100 L107 93 L100 100 L107 107 Z" opacity=".45"/>
+    </g>
+    <g fill="#b08d57" opacity=".6">
+      <path d="M165 35 L104 96 L100 100 L104 104 Z"/>
+      <path d="M35 35 L96 96 L100 100 L96 104 Z"/>
+      <path d="M35 165 L96 104 L100 100 L104 104 Z"/>
+      <path d="M165 165 L104 104 L100 100 L104 96 Z"/>
+    </g>
+    <circle cx="100" cy="100" r="4.5" fill="#c9b07e"/>
+  </svg>
+
+  <p class="codigo">Error 404 · Rumbo desconocido</p>
+  <h1>Te has salido de la carta de navegación.</h1>
+  <p>Esta página no existe, o el mapa que te trajo hasta aquí estaba mal dibujado.
+    Ninguna expedición seria continúa sin corregir el rumbo.</p>
+
+  <div class="ctas">
+    <a class="btn btn-cream" href="/">Volver a puerto
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-gold" href="/guias/">Guías y recursos</a>
+  </div>
+
+  <p class="coords">43°15′N 2°55′O — G&amp;G Elcano · Bizkaia</p>
+</body>
+</html>
