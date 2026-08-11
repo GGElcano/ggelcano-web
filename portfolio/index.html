@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G&G Elcano · Software que trae clientes</title>
+<style>
+  :root{
+    --fondo:#0b0f16; --panel:#101724; --linea:#1d2735;
+    --tinta:#eef2f8; --tinta2:#9aa7ba; --acento:#c8ad7f; --verde:#0ea372;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--fondo);color:var(--tinta);font-family:Helvetica,Arial,sans-serif;line-height:1.6}
+  .serif{font-family:Georgia,'Times New Roman',serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  .kicker{color:var(--acento);letter-spacing:.28em;font-size:13px;text-transform:uppercase}
+  .btn{display:inline-block;padding:15px 38px;background:var(--acento);color:#0b0f16;text-decoration:none;letter-spacing:.1em;font-size:14px;font-weight:700;text-transform:uppercase;border-radius:999px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,173,127,.25)}
+  .btn.fantasma{background:transparent;border:1px solid var(--acento);color:var(--acento);font-weight:400}
+
+  /* 1 · DOLOR + PROMESA */
+  header{padding:90px 0 70px;text-align:center}
+  header .dolor{color:var(--tinta2);font-size:clamp(17px,2.4vw,21px);max-width:620px;margin:0 auto 22px}
+  h1{font-size:clamp(38px,6vw,64px);font-weight:700;margin:10px 0 16px;letter-spacing:.5px}
+  header .sub{color:var(--tinta2);font-size:clamp(16px,2vw,19px);max-width:640px;margin:0 auto 34px}
+
+  section{padding:56px 0}
+  h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:10px}
+  .lead{color:var(--tinta2);max-width:680px;margin-bottom:28px}
+
+  .videocard{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+  .videocard video{display:block;width:100%;height:auto;background:#000}
+  .videocard .pie{padding:14px 18px;color:var(--tinta2);font-size:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:26px}
+  .card h3{font-size:21px;margin-bottom:8px}
+  .card .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:14px}
+  .card p{color:var(--tinta2);font-size:15.5px}
+  .card .mal{color:#e08484;font-size:14px;margin-bottom:10px}
+
+  .ctaband{text-align:center;padding:46px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:var(--panel)}
+  .ctaband p{color:var(--tinta2);margin-bottom:20px}
+
+  .rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rev.vivo{opacity:1;transform:none}
+
+  footer{padding:80px 0 90px;text-align:center;border-top:1px solid var(--linea);margin-top:40px}
+  footer .serif{font-size:clamp(24px,3.4vw,34px)}
+  footer p{color:var(--tinta2);margin:12px auto 0;max-width:560px}
+  footer .botones{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- 1 · EL DOLOR y la promesa -->
+<header>
+  <div class="wrap">
+    <div class="kicker">G&amp;G Elcano · Bilbao</div>
+    <p class="dolor" style="margin-top:26px">Llamadas que nadie coge. Procesos que se llevan a mano desde hace años. Una web que está ahí, pero no trae a nadie.</p>
+    <h1 class="serif">Software que trae clientes</h1>
+    <p class="sub">Aplicaciones a medida, automatizaciones, sistemas de inteligencia artificial y webs premium. Hecho en España, en cristiano y con primera versión en días.</p>
+    <a class="btn" href="#contacto">Cuéntanos tu caso</a>
+  </div>
+</header>
+
+<!-- 2 · AGITACIÓN → SOLUCIÓN -->
+<section>
+  <div class="wrap rev">
+    <h2 class="serif">Lo que se te escapa hoy, resuelto</h2>
+    <div class="grid">
+      <div class="card rev">
+        <p class="mal">«El teléfono suena mientras atiendo y el que llama se va al de al lado.»</p>
+        <span class="tag">Sistemas de IA</span>
+        <h3>Recepcionistas que no duermen</h3>
+        <p>Atienden el WhatsApp y el teléfono, responden dudas y agendan citas solos, veinticuatro horas. Ninguna llamada perdida.</p>
+      </div>
+      <div class="card rev">
+        <p class="mal">«Llevo el negocio con Excel, WhatsApp y memoria.»</p>
+        <span class="tag">Apps a medida</span>
+        <h3>Tu proceso, hecho aplicación</h3>
+        <p>Paneles, datos y usuarios a la medida del negocio, y no al revés. Lo repetitivo, automatizado.</p>
+      </div>
+      <div class="card rev">
+        <p class="mal">«Tengo web, pero no me llama nadie por ella.»</p>
+        <span class="tag">Webs premium</span>
+        <h3>Webs hechas para traer clientes</h3>
+        <p>No «una web bonita»: una que convierte visitas en llamadas, con la historia del negocio contada para que quien entra, contacte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LA PRUEBA -->
+<section style="border-top:1px solid var(--linea)">
+  <div class="wrap rev">
+    <div class="kicker" style="margin-bottom:14px">La prueba</div>
+    <h2 class="serif">Todo esto ya funciona. Míralo.</h2>
+    <p class="lead">Nada de promesas: proyectos reales, en producción, grabados tal y como trabajan.</p>
+    <div class="videocard">
+      <video src="videos/reel-gg-elcano.mp4" poster="img/poster-reel.jpg" controls preload="metadata"></video>
+      <div class="pie">Recorrido en tres minutos: web premium Boroa · e-commerce David Farré · Athendo · Piezor</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap rev">
+    <h2 class="serif">Piezor, nuestro SaaS</h2>
+    <p class="lead">Para el sector del desguace: teclea una referencia y ve el precio real del mercado al instante. Búsqueda inversa, creador de anuncios y un agente de IA que tasa hojas de Excel enteras.</p>
+    <div class="videocard">
+      <video src="videos/piezor.mp4" poster="img/poster-piezor.jpg" controls preload="metadata"></video>
+      <div class="pie">Grabado sobre la aplicación real, con datos vivos del mercado</div>
+    </div>
+  </div>
+</section>
+
+<div class="ctaband rev">
+  <div class="wrap">
+    <p>¿Algo de esto te suena a tu negocio?</p>
+    <a class="btn" href="#contacto">Hablemos de tu caso</a>
+  </div>
+</div>
+
+<!-- 4 · QUITAR EL MIEDO -->
+<section>
+  <div class="wrap rev">
+    <h2 class="serif">Cómo trabajamos</h2>
+    <div class="grid">
+      <div class="card rev">
+        <span class="tag">Paso 1</span>
+        <h3>Nos cuentas el problema</h3>
+        <p>En cristiano, sin jerga. Una llamada o un correo bastan: qué te quita tiempo, qué se te escapa, qué quieres conseguir.</p>
+      </div>
+      <div class="card rev">
+        <span class="tag">Paso 2</span>
+        <h3>Respuesta clara</h3>
+        <p>Te decimos si podemos resolverlo, en cuánto tiempo y por cuánto. Presupuesto cerrado, sin sorpresas.</p>
+      </div>
+      <div class="card rev">
+        <span class="tag">Paso 3</span>
+        <h3>Primera versión en días</h3>
+        <p>Verás algo funcionando pronto, no un informe. Se ajusta contigo sobre lo real y se entrega cuando hace lo que tiene que hacer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap rev" style="text-align:center">
+    <p class="kicker" style="margin-bottom:18px">En producción ahora mismo</p>
+    <p style="color:var(--tinta2);font-size:17px;max-width:720px;margin:0 auto">
+      Piezor, para el sector del desguace &nbsp;·&nbsp; Athendo, para hostelería &nbsp;·&nbsp;
+      Recepcionistas de WhatsApp y teléfono &nbsp;·&nbsp; Webs de clientes en comercio, automoción y servicios
+    </p>
+  </div>
+</section>
+
+<!-- 5 · CIERRE -->
+<footer id="contacto">
+  <div class="wrap rev">
+    <div class="serif">¿Hablamos?</div>
+    <p>Cuéntanos el problema y te decimos si podemos resolverlo, en cuánto tiempo y por cuánto. Sin compromiso y sin jerga.</p>
+    <div class="botones">
+      <a class="btn" href="mailto:sergio@ggelcano.com">Escríbenos</a>
+      <a class="btn fantasma" href="https://www.ggelcano.com">ggelcano.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vivo'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rev').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
